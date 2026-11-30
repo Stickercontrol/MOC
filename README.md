@@ -10,7 +10,7 @@ No build step. Any static web host works.
 **GitHub Pages**
 
 1. Create a repository and add every file and folder in this package at the repository root
-   (`index.html` must be at the top level).
+   (`index.html` must be at the top level). Every file sits in one folder; there are no subfolders.
 2. In the repository: **Settings › Pages › Build and deployment**, set **Source** to
    *Deploy from a branch*, choose your branch (for example `main`) and the `/ (root)` folder, then **Save**.
 3. After a minute or two the site is at `https://<your-account>.github.io/<repository>/`.
@@ -32,10 +32,10 @@ then open http://localhost:8000/ (it opens the Status screen).
 |---|---|
 | `index.html` | Opens the Status screen |
 | `StatusBoard.html`, `DailyLog.html` (Log, list view), `Log.html` (Log, grid view), `NewStatusEntry.html`, `ETICs.html`, `EticArchive.html`, `FlyingSchedule.html` (Sortie Schedule), `ImportSchedule.html`, `ScheduleTemplate.html`, `CannBall.html`, `EngJoap.html`, `AircraftHistory.html` | App screens |
-| `js/dc-lite.js` | Small runtime that renders each page's template (in the page's `text/x-dc-template` script) with its logic class (`text/x-dc` script) |
-| `ds/` | SC Tech design system: tokens and component bundle |
-| `vendor/` | React 18.3.1 (MIT licence included) |
-| `assets/` | SC Tech logo |
+| `dc-lite.js` | Small runtime that renders each page's template (in the page's `text/x-dc-template` script) with its logic class (`text/x-dc` script) |
+| `tokens.css`, `bundle.css`, `bundle.js` | SC Tech design system: tokens and component bundle |
+| `react.production.min.js`, `react-dom.production.min.js` | React 18.3.1 (licence: `REACT-LICENSE.txt`) |
+| `sctech-logo.png` | SC Tech logo |
 
 ## Editing a screen
 
