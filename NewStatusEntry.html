@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · new status entry</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111; position: relative;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">Maj T. Cole</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; background: rgba(16, 18, 35, 0.5);"></div>
+<div style="position: relative; padding: 48px 24px; display: flex; justify-content: center;">
+<div role="dialog" aria-labelledby="dlg-title" style="width: 100%; max-width: 800px; background: #ffffff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column;">
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #eeeeee;">
+<h1 id="dlg-title" style="margin: 0; font-size: 22px; font-weight: 700;">New log entry</h1>
+<a href="DailyLog.html" aria-label="Close" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 17px; text-decoration: none; color: #666666;">✕</a>
+</div>
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{true}}">
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+<div role="tablist" aria-label="Entry type" style="display: flex; flex-wrap: wrap; gap: 4px; background: #f0f0f0; padding: 4px; border-radius: 8px;">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="7">
+<button type="button" role="tab" onClick="{{t.pick}}" style="flex: 1 1 100px; height: 44px; border: 0; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; color: {{t.color}}; background: {{t.bg}};">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isStatus}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 18px;">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Aircraft
+<select style="height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff;"><option>5809 · E34 · PMC</option><option>5838 · E13 · FMC</option></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Time of change
+<input value="1045" style="height: 44px; box-sizing: border-box; border: 2px solid #3347ff; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+<span style="font-weight: 400; color: #666666;">Reads as 25 Nov / 1045. Also accepts 25 NOV 1045 or Julian 263291045.</span>
+</label>
+</div>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+<legend style="font-size: 13.5px; font-weight: 600; padding: 0; margin-bottom: 8px;">New status</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{statuses}}" as="s" hint-placeholder-count="3">
+<button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="height: 52px; border-radius: 8px; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; border: {{s.border}}; color: {{s.text}}; background: {{s.bg}};">{{s.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Discrepancy
+<input value="VHF #2 reads invalid CIK on power-on" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">System code
+<input value="RA" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">ETIC
+<input value="30 Nov / 2300" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Or parts required
+<input placeholder="PTS + number" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+</div>
+
+<sc-if value="{{showConflict}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="warning" title="5809 is scheduled to fly at 1300 (sortie PHTM27)" detail="A downgrade at 1045 falls inside the 2.5 hr preflight window. Confirm with Ops before signing."></x-import>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; cursor: pointer;">
+<input type="checkbox" checked="{{ack}}" onChange="{{toggleAck}}" style="width: 20px; height: 20px; accent-color: #3347ff;">
+Ops notified of schedule conflict
+</label>
+</div>
+</sc-if>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="info" title="Signing sets the ETIC on 5809's VHF #2 item to 30 Nov / 2300" detail="The aircraft ETIC on the Status and ETICs pages follows the latest open item that counts."></x-import>
+
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Sign-off · 2 required</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.SignatureField" signed-name="SSgt J. Ramirez"></x-import>
+<span style="font-size: 13.5px; color: #666666;">You · signs on save</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.SignatureField"></x-import>
+<span style="font-size: 13.5px; color: #666666;">Second signer · here or from the Log list view, on their own login</span>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isOther}}" hint-placeholder-val="{{false}}">
+<div style="background: #f0f0f0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">{{otherLabel}} fields</span>
+<span style="font-size: 15px; font-weight: 600;">{{otherFields}}</span>
+<span style="font-size: 13.5px; color: #666666;">{{otherNote}}</span>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid #eeeeee;">
+<a href="DailyLog.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font-size: 17px; font-weight: 600; text-decoration: none; margin-right: auto;">Cancel</a>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.SecondaryButton" on-click="{{saveDraft}}">Save Draft</x-import>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.PrimaryButton" disabled="{{blocked}}" on-click="{{saveSign}}">Save and Sign</x-import>
+</div>
+</sc-if>
+<sc-if value="{{saved}}" hint-placeholder-val="{{false}}">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div role="status" style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 10px; background: {{savedBg}};">
+<span style="font-size: 17px; font-weight: 700; color: {{savedInk}};">{{savedTitle}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #111111;">{{savedDetail}}</span>
+</div>
+<span style="font-size: 13.5px; color: #666666;">{{savedNote}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid #eeeeee;">
+<button type="button" onClick="{{another}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Add Another Entry</button>
+<a href="DailyLog.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; background: #3347ff; color: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none;">Back to Log</a>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { type: 'Status', status: 'PMC', ack: false, saved: null };
+  }
+  renderVals() {
+    const other = {
+      Tow: ['Aircraft · To spot or E-code (12 → E12, XC) · Time', 'Signing updates the spot on the status board. XC clears the non-fly category.'],
+      Sortie: ['Sortie · Aircraft · Scheduled takeoff · Actual takeoff · Landing', 'Signing a sortie with an actual takeoff time sets the last-flown date and resets the non-fly count.'],
+      ETIC: ['Aircraft · Revised ETIC · Reason', 'Signing updates the ETIC on the status board and the ETIC board.'],
+      'Engine Run': ['Aircraft · Spot · MAN# · MAN#2 · Reason', 'Also shown on the ENG-JOAP page. Editing a signed entry asks first and needs a new sign-off.'],
+      'Red Ball': ['Aircraft · SYM · WUC · Shop · Position · RB JCN · ETIC · As of · Discrepancy', 'Also shown on the CANN / Red Ball page. Signing a Red Ball with SYM X adds an NMCMC status entry for sign-off.'],
+      CANN: ['CANN authority · Employee # · From aircraft · To aircraft · JCN · Document # · NSN · Nomenclature', 'Also shown on the CANN / Red Ball page.']
+    };
+    const PAL = {
+      FMC: ['#2c6e31', '#bcd682'],
+      PMC: ['#7a5200', '#fff3d6'],
+      NMC: ['#c62828', '#fdecea']
+    };
+    const t = this.state.type;
+    const st = this.state.status;
+    const showConflict = st !== 'FMC';
+    return {
+      types: ['Status', 'Tow', 'Sortie', 'ETIC', 'Engine Run', 'Red Ball', 'CANN'].map((x) => ({
+        label: x,
+        color: x === t ? '#ffffff' : '#111111',
+        bg: x === t ? '#3347ff' : 'transparent',
+        pick: () => this.setState({ type: x })
+      })),
+      statuses: ['FMC', 'PMC', 'NMC'].map((x) => ({
+        label: x,
+        on: x === st,
+        text: PAL[x][0],
+        bg: x === st ? PAL[x][1] : '#ffffff',
+        border: x === st ? '2px solid ' + PAL[x][0] : '1px solid #dddddd',
+        pick: () => this.setState({ status: x })
+      })),
+      isStatus: t === 'Status',
+      isOther: t !== 'Status',
+      otherLabel: t,
+      otherFields: other[t] ? other[t][0] : '',
+      otherNote: other[t] ? other[t][1] : '',
+      showConflict,
+      ack: this.state.ack,
+      toggleAck: () => this.setState({ ack: !this.state.ack }),
+      blocked: t === 'Status' && showConflict && !this.state.ack,
+      // Save Draft keeps the entry unsigned; Save and Sign adds the first sign-off (signed-in user, now).
+      editing: !this.state.saved,
+      saved: !!this.state.saved,
+      saveDraft: () => this.setState({ saved: 'draft' }),
+      saveSign: () => { if (!(t === 'Status' && showConflict && !this.state.ack)) this.setState({ saved: 'signed' }); },
+      another: () => this.setState({ saved: null, ack: false }),
+      savedBg: this.state.saved === 'signed' ? '#bcd682' : '#e9f2ff',
+      savedInk: this.state.saved === 'signed' ? '#2c6e31' : '#1c3a9e',
+      savedTitle: this.state.saved === 'signed' ? '✓ Saved and signed · needs a second sign-off' : 'Draft saved · not signed',
+      savedDetail: this.state.saved === 'signed'
+        ? t + ' entry for 5809 signed by Maj T. Cole at 25 Nov / 1530. It is on the Log, in the List view\'s "Awaiting second sign-off" list and in the ' + t + ' block of the Grid view.'
+        : t + ' entry for 5809 saved as a draft. It is on the Log marked DRAFT / UNSIGNED; open it from the Grid view to finish it and choose Save and Sign.',
+      savedNote: this.state.saved === 'signed'
+        ? 'The Status page changes after the second sign-off. ' + (t === 'Status' ? 'The preflight warning and your Ops notification are kept with the entry.' : '')
+        : 'Nothing changes on the Status page until the entry is signed. Checks run when it is signed.'
+    };
+  }
+}
+</script>
+</body>
+</html>

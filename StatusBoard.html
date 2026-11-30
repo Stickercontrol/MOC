@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · status board</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">SSgt J. Ramirez</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<main style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600;">Status</h1>
+<span style="font-size: 13.5px; color: #666666;">Wed 25 Nov 2026 · Julian 26329 · Week of Mon 23 Nov</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="info" title="3 entries awaiting second sign-off" detail="5844 tow at 1110 · 5753 status change at 1133 · 4485 Red Ball at 1403" style="flex: 1 1 480px; min-width: 0;"></x-import>
+<a href="DailyLog.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #3347ff; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; box-sizing: border-box;">Review Sign-Offs</a>
+</div>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.FilterBar" placeholder="Search tail, LOC, remarks, JCN or WUC" query="{{query}}" on-query-change="{{setQuery}}"></x-import>
+<div role="group" aria-label="Counts and filters · select one or more" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{chipList}}" as="k" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{k.on}}" onClick="{{k.toggle}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; cursor: pointer; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; color: {{k.color}}; background: {{k.bg}}; border: {{k.border}};"><span style="font-weight: 600;">{{k.text}} -</span><span style="font-weight: 600; color: {{k.countColor}};">{{k.count}}</span></button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<section aria-label="{{g.name}}" style="background: #ffffff; border-radius: 10px; overflow: hidden;">
+<div style="background: #e9f2ff; border-bottom: 1px solid #dddddd;">
+<button type="button" aria-expanded="{{g.open}}" onClick="{{g.toggle}}" style="position: sticky; left: 0; display: inline-flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border: 0; background: transparent; font: inherit; cursor: pointer; color: #1c3a9e;">
+<span aria-hidden="true" style="display: inline-block; width: 20px; text-align: center; font-size: 17px; transform: {{g.rot}};">▾</span>
+<span style="font-size: 15px; font-weight: 600; text-transform: uppercase;">{{g.name}}</span>
+<span style="font-size: 13.5px;">{{g.summary}}</span>
+</button>
+</div>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{true}}">
+<div style="overflow-x: auto;">
+<div style="min-width: 2080px; font-size: 13.5px;">
+<div style="display: grid; grid-template-columns: {{gridCols}}; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase; border-bottom: 1px solid #dddddd;">
+<div style="grid-column: 1; grid-row: 1 / span 2; position: sticky; left: 0; background: #ffffff; padding: 10px 8px; display: flex; align-items: flex-end;">ACFT</div>
+<div style="grid-column: 2; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">LOC</div>
+<div style="grid-column: 3; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">PIC</div>
+<div style="grid-column: 4; grid-row: 1 / span 2; padding: 10px 8px; display: flex; flex-direction: column; justify-content: flex-end;"><span>Status</span><span style="color: #666666;">D code</span></div>
+<div style="grid-column: 5 / span 2; grid-row: 1 / span 2; padding: 10px 8px; display: flex; flex-direction: column; justify-content: flex-end;"><span>Remarks</span><span style="color: #666666; text-transform: none; font-weight: 400;">M: maintenance · S: supply</span></div>
+<div style="grid-column: 7; grid-row: 1 / span 2; padding: 10px 8px; display: flex; flex-direction: column; justify-content: flex-end;"><span>ETIC</span><span style="color: #666666;">Items</span></div>
+<div style="grid-column: 8; grid-row: 1 / span 2; padding: 10px 8px; display: flex; flex-direction: column; justify-content: flex-end;"><span>DD</span><span style="color: #666666;">M/P/O</span></div>
+<div style="grid-column: 9; grid-row: 1 / span 2; padding: 10px 8px; display: flex; flex-direction: column; justify-content: flex-end;"><span>HQ CAT</span><span style="color: #666666;">Non-fly</span></div>
+<div style="grid-column: 10 / span 7; grid-row: 1; background: #e9f2ff; border-left: 2px solid #ffffff;">
+<button type="button" aria-expanded="{{daysOpen}}" onClick="{{toggleDays}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #1c3a9e; text-transform: uppercase; cursor: pointer; white-space: nowrap;">
+<span aria-hidden="true" style="display: inline-block; width: 16px; text-align: center; font-size: 15px; transform: {{daysRot}};">▾</span>{{daysLabel}}
+</button>
+</div>
+<sc-if value="{{daysOpen}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{weekHead}}" as="h" hint-placeholder-count="7">
+<div style="grid-row: 2; padding: 6px 4px 10px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; background: {{h.bg}}; grid-column: {{h.col}};"><span>{{h.dow}}</span><span style="color: #111111;">{{h.date}}</span></div>
+</sc-for>
+</sc-if>
+<sc-if value="{{daysShut}}" hint-placeholder-val="{{false}}">
+<div style="grid-row: 2; grid-column: 10 / span 7; padding: 6px 8px 10px; display: flex; align-items: flex-end; color: #666666;">Hidden</div>
+</sc-if>
+<div style="grid-column: 17; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">Notes</div>
+<div style="grid-column: 18; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">Hangar queen manager</div>
+<div style="grid-column: 19; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">Last fly</div>
+<div style="grid-column: 20; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">JCN</div>
+<div style="grid-column: 21; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">WUC</div>
+<div style="grid-column: 22; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">As of</div>
+</div>
+<sc-for list="{{g.aircraft}}" as="a" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: {{gridCols}}; grid-template-rows: minmax(36px, auto) minmax(36px, auto); border-bottom: 1px solid #dddddd;">
+<div style="grid-column: 1; grid-row: 1 / span 2; position: sticky; left: 0; background: #ffffff; padding: 8px; display: flex; align-items: center; border-right: 1px solid #f3f3f3; z-index: 1;"><a href="AircraftHistory.html" style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; font-weight: 600;">{{a.tail}}</a></div>
+<div style="grid-column: 2; grid-row: 1 / span 2; padding: 8px; display: flex; align-items: center; font-weight: 600; border-right: 1px solid #f3f3f3;">{{a.loc}}</div>
+<div style="grid-column: 3; grid-row: 1 / span 2; padding: 8px; display: flex; align-items: center; font-weight: 600; border-right: 1px solid #f3f3f3;">{{a.pic}}</div>
+<div style="grid-column: 4; grid-row: 1; padding: 6px 8px; display: flex; align-items: center; border-right: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3;"><span style="padding: 3px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{a.badgeText}}; background: {{a.badgeBg}};">{{a.status}}</span></div>
+<div style="grid-column: 4; grid-row: 2; padding: 6px 8px; display: flex; align-items: center; font-weight: 600; color: #666666; border-right: 1px solid #f3f3f3;">{{a.dcode}}</div>
+<div style="grid-column: 5; grid-row: 1; padding: 6px 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; border-bottom: 1px solid #f3f3f3;">M:</div>
+<div style="grid-column: 5; grid-row: 2; padding: 6px 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: #f0f0f0;">S:</div>
+<div style="grid-column: 6; grid-row: 1; padding: 6px 8px; display: flex; align-items: center; border-right: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3; background: {{a.mBg}}; box-shadow: {{a.mShadow}}; font-weight: {{a.mWeight}};">{{a.mRemarkTxt}}</div>
+<div style="grid-column: 6; grid-row: 2; padding: 6px 8px; display: flex; align-items: center; background: {{a.sBg}}; box-shadow: {{a.sShadow}}; font-weight: {{a.sWeight}}; border-right: 1px solid #f3f3f3;">{{a.sRemarkTxt}}</div>
+<div title="Aircraft ETIC: latest open item that counts toward status" style="grid-column: 7; grid-row: 1; padding: 6px 8px; display: flex; align-items: center; font-weight: 600; border-right: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3;">{{a.etic}}</div>
+<div style="grid-column: 7; grid-row: 2; padding: 0 4px; display: flex; align-items: center; border-right: 1px solid #f3f3f3;"><sc-if value="{{a.hasItems}}" hint-placeholder-val="{{true}}"><button type="button" aria-expanded="{{a.itemsOpen}}" onClick="{{a.toggleItems}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: #2b39cd; cursor: pointer; white-space: nowrap;"><span aria-hidden="true" style="display: inline-block; transform: {{a.itemsRot}};">▾</span>{{a.itemsLabel}}</button></sc-if></div>
+<div style="grid-column: 8; grid-row: 1 / span 2; padding: 8px; display: flex; align-items: center; border-right: 1px solid #f3f3f3;">{{a.dd}}</div>
+<div style="grid-column: 9; grid-row: 1; padding: 6px 8px; display: flex; align-items: center; border-right: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3;">
+<sc-if value="{{a.cat}}" hint-placeholder-val="{{false}}"><span style="padding: 3px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{a.catText}}; background: {{a.catBg}};">{{a.cat}}</span></sc-if>
+</div>
+<div style="grid-column: 9; grid-row: 2; padding: 6px 8px; display: flex; align-items: center; color: #666666; font-weight: 600; border-right: 1px solid #f3f3f3;">{{a.days}}</div>
+<sc-if value="{{a.daysOpen}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{a.week}}" as="w" hint-placeholder-count="3">
+<div style="grid-row: 1 / span 2; padding: 6px 4px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; font-weight: 600; border-right: 1px solid #f3f3f3; grid-column: {{w.col}}; background: {{w.bg}};">{{w.t}}</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{a.daysShut}}" hint-placeholder-val="{{false}}">
+<div style="grid-row: 1 / span 2; grid-column: 10 / span 7; padding: 6px 8px; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #666666; border-right: 1px solid #f3f3f3;">{{a.weekDots}}</div>
+</sc-if>
+<div style="grid-column: 17; grid-row: 1 / span 2; padding: 8px; display: flex; align-items: center; border-right: 1px solid #f3f3f3;">
+<sc-if value="{{a.notes}}" hint-placeholder-val="{{false}}"><span style="padding: 3px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{a.notesText}}; background: {{a.notesBg}};">{{a.notes}}</span></sc-if>
+</div>
+<div style="grid-column: 18; grid-row: 1 / span 2; padding: 8px; display: flex; align-items: center; font-weight: 600; border-right: 1px solid #f3f3f3;">{{a.hq}}</div>
+<div style="grid-column: 19; grid-row: 1 / span 2; padding: 8px; display: flex; align-items: center; font-weight: 600; border-right: 1px solid #f3f3f3;">{{a.lastFly}}</div>
+<div style="grid-column: 20; grid-row: 1; padding: 6px 8px; display: flex; align-items: center; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; border-right: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3;">{{a.mJcn}}</div>
+<div style="grid-column: 20; grid-row: 2; padding: 6px 8px; display: flex; align-items: center; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; background: #f0f0f0; border-right: 1px solid #f3f3f3;">{{a.sJcn}}</div>
+<div style="grid-column: 21; grid-row: 1; padding: 6px 8px; display: flex; align-items: center; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; border-right: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3; background: {{a.mBg}}; box-shadow: {{a.mShadow}}; font-weight: {{a.mWeight}};">{{a.mWucTxt}}</div>
+<div style="grid-column: 21; grid-row: 2; padding: 6px 8px; display: flex; align-items: center; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; background: {{a.sBg}}; box-shadow: {{a.sShadow}}; font-weight: {{a.sWeight}}; border-right: 1px solid #f3f3f3;">{{a.sWucTxt}}</div>
+<div style="grid-column: 22; grid-row: 1 / span 2; padding: 8px; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-weight: 600;">
+<span>{{a.asOf}}</span>
+<sc-if value="{{a.needsUpd}}" hint-placeholder-val="{{false}}"><span title="{{a.needsTip}}" style="align-self: flex-start; font-size: 13px; font-weight: 700; color: #111111; background: #ffce4f; padding: 2px 6px; border-radius: 6px;">NEEDS UPDATE</span></sc-if>
+<sc-if value="{{a.showUpdated}}" hint-placeholder-val="{{false}}"><span title="Entry was updated today" style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #2c6e31; background: #bcd682; padding: 2px 6px; border-radius: 6px;">✓ UPDATED</span></sc-if>
+<sc-if value="{{a.idle}}" hint-placeholder-val="{{true}}">
+<span style="display: flex; align-items: center; gap: 6px;"><a href="Log.html" title="Status is changed on the Log page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border: 1px solid #6a9dff; border-radius: 8px; background: #ffffff; color: #3347ff; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; box-sizing: border-box;">Change on Log</a><button type="button" onClick="{{a.askDelete}}" aria-label="Remove {{a.tail}} from the board" title="Remove aircraft from the board" style="width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; color: #c62828; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">✕</button></span>
+</sc-if>
+<sc-if value="{{a.confirming}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 13px; color: #c62828;">Remove {{a.tail}} from the board?</span>
+<span style="display: flex; gap: 6px;"><button type="button" onClick="{{a.doDelete}}" style="min-height: 44px; flex: 1; border: 0; border-radius: 8px; background: #c62828; color: #ffffff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Remove</button><button type="button" onClick="{{a.keep}}" style="min-height: 44px; flex: 1; border: 1px solid #6a9dff; border-radius: 8px; background: #ffffff; color: #3347ff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Keep</button></span>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{a.itemsOpen}}" hint-placeholder-val="{{false}}">
+<div style="border-bottom: 1px solid #dddddd; background: #f0f0f0;">
+<div style="position: sticky; left: 0; width: 1180px; max-width: calc(100vw - 96px); box-sizing: border-box; padding: 12px 18px 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">ETIC items · {{a.tail}}</span>
+<span style="font-size: 15px; font-weight: 600;">Aircraft ETIC: {{a.etic}}</span>
+<span style="font-size: 13.5px; color: #666666;">{{a.eticWhy}}</span>
+</div>
+<div role="table" aria-label="ETIC items for {{a.tail}}" style="background: #ffffff; border-radius: 10px; font-size: 13.5px;">
+<div role="row" style="display: grid; grid-template-columns: 150px 44px minmax(220px, 1fr) 130px 100px 140px 190px 112px; align-items: center; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase; border-bottom: 1px solid #dddddd;">
+<span style="padding: 10px 12px;">Sets aircraft ETIC</span><span style="padding: 10px 4px;">Type</span><span style="padding: 10px 8px;">Item</span><span style="padding: 10px 8px;">JCN</span><span style="padding: 10px 8px;">WUC</span><span style="padding: 10px 8px;">ETIC</span><span style="padding: 10px 8px;">Actual completion</span><span style="padding: 10px 8px;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Actions</span></span>
+</div>
+<sc-for list="{{a.items}}" as="it" hint-placeholder-count="3">
+<div role="row" style="display: grid; grid-template-columns: 150px 44px minmax(220px, 1fr) 130px 100px 140px 190px 112px; align-items: center; border-top: 1px solid #f3f3f3; box-shadow: {{it.shadow}}; color: {{it.ink}};">
+<span style="padding: 4px 8px;"><button type="button" aria-pressed="{{it.counts}}" onClick="{{it.toggleCounts}}" style="min-height: 44px; width: 100%; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: {{it.cColor}}; background: {{it.cBg}}; border: {{it.cBorder}};">{{it.countsText}}</button></span>
+<span style="padding: 4px;"><span style="display: inline-block; width: 28px; padding: 3px 0; border-radius: 6px; text-align: center; font-size: 13px; font-weight: 600; color: #111111; background: {{it.kindBg}};">{{it.kind}}</span></span>
+<span style="padding: 8px; text-decoration: {{it.strike}};">{{it.text}}</span>
+<span style="padding: 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px;">{{it.jcn}}</span>
+<span style="padding: 8px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px;">{{it.wuc}}</span>
+<span style="padding: 8px; font-weight: 600; white-space: nowrap;">{{it.eticTxt}}</span>
+<span style="padding: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;"><sc-if value="{{it.hasTag}}" hint-placeholder-val="{{false}}"><span style="display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{it.tagText}}; background: {{it.tagBg}}; box-shadow: {{it.tagRing}};">{{it.tag}}</span></sc-if><sc-if value="{{it.done}}" hint-placeholder-val="{{false}}"><span style="font-size: 13.5px; font-weight: 600; color: #111111;">{{it.doneAt}}</span><span style="font-size: 13px; color: {{it.lateColor}};">{{it.doneNote}}</span></sc-if></span>
+<span style="padding: 4px 8px;"><x-import component-from-global-scope="SCTechDesignSystem_9f6dac.RowActionButton" on-click="{{it.toggleDone}}">{{it.doneText}}</x-import></span>
+</div>
+</sc-for>
+</div>
+<span style="font-size: 13.5px; color: #666666;">The aircraft ETIC is the latest ETIC among open items set to count. Items that don't count (for example a PMC write-up on a grounded aircraft) are tracked but never move the aircraft ETIC. Complete records the actual completion date and time; Reopen deletes it. Completing items does not change the aircraft's status; that still needs a signed status entry.</span>
+</div>
+</div>
+</sc-if>
+</sc-for>
+<sc-if value="{{g.hasDraft}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: {{gridCols}}; grid-template-rows: minmax(44px, auto) minmax(44px, auto); border-bottom: 1px solid #dddddd; background: #e9f2ff; box-shadow: inset 3px 0 0 #3347ff;">
+<div style="grid-column: 1; grid-row: 1 / span 2; position: sticky; left: 0; z-index: 1; background: #e9f2ff; padding: 4px; display: flex; flex-direction: column; justify-content: center; gap: 4px;"><input aria-label="tail" value="{{g.draft.tail.value}}" onChange="{{g.draft.tail.set}}" placeholder="A####" style="height: 36px; width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid {{g.draft.tail.border}}; border-radius: 6px; padding: 0 6px; font: inherit; font-size: 13.5px; background: #ffffff;"><span style="font-size: 13px; font-weight: 600; color: #c62828;">{{g.draft.error}}</span></div>
+<div style="grid-column: 2 / span 20; grid-row: 1 / span 2; padding: 8px 12px; display: flex; align-items: center; font-size: 13.5px; color: #666666;">Adds the aircraft to this squadron. Its status, remarks, ETICs and location come from the Log: after saving, log its status there.</div>
+<div style="grid-column: 22; grid-row: 1 / span 2; padding: 6px 8px; display: flex; flex-direction: column; justify-content: center; gap: 6px;">
+<button type="button" onClick="{{g.draft.save}}" style="min-height: 44px; border: 0; border-radius: 8px; background: #3347ff; color: #ffffff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Save</button>
+<button type="button" onClick="{{g.draft.cancel}}" style="min-height: 44px; border: 1px solid #6a9dff; border-radius: 8px; background: #ffffff; color: #3347ff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Cancel</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{g.empty}}" hint-placeholder-val="{{false}}">
+<div style="position: sticky; left: 0; width: max-content; padding: 12px 18px 0; font-size: 15px; color: #666666;">{{g.emptyText}}</div>
+</sc-if>
+<sc-if value="{{g.canAdd}}" hint-placeholder-val="{{true}}">
+<div style="border-bottom: 1px solid #dddddd;">
+<button type="button" onClick="{{g.add}}" style="position: sticky; left: 0; margin: 8px 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px dashed #6a9dff; border-radius: 8px; background: #ffffff; font: inherit; font-size: 15px; font-weight: 600; color: #3347ff; cursor: pointer;">＋ Add Aircraft to {{g.name}}</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-for>
+</div>
+<span style="font-size: 13.5px; color: #666666;">Status, remarks, ETICs and location are changed on the Log page; this page shows the result. NEEDS UPDATE (yellow) = a status change was signed and its remarks and WUC still need to be entered on the Log; UPDATED (green) = the entry was updated and nothing is pending. Non-fly days and hangar queen category update automatically from the last signed sortie: CAT 1 at 30+ days, CAT 2 at 60+, CAT 3 at 90+. Blank for XC. Week columns come from the sortie schedule and daily plan.</span>
+</main>
+<sc-if value="{{modal.open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(16, 18, 35, 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box;">
+<div role="dialog" aria-modal="true" aria-label="{{modal.title}}" style="width: 100%; max-width: 800px; max-height: calc(100vh - 120px); position: sticky; top: 96px; background: #ffffff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column;">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #eeeeee;">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700;">{{modal.title}}</h2>
+<button type="button" onClick="{{modal.cancel}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; background: transparent; font: inherit; font-size: 17px; color: #666666; cursor: pointer;">✕</button>
+</div>
+<div style="padding: 20px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; overflow-y: auto;">
+<sc-for list="{{modal.fields}}" as="f" hint-placeholder-count="6">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; grid-column: {{f.wide}};">{{f.label}}
+<input value="{{f.value}}" onChange="{{f.set}}" placeholder="{{f.hint}}" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid #eeeeee;">
+<button type="button" onClick="{{modal.cancel}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Cancel</button>
+<button type="button" onClick="{{modal.save}}" style="height: 52px; padding: 0 24px; border-radius: 8px; border: 0; background: #3347ff; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">{{modal.saveLabel}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.t0 = Date.now();
+    this.state = { sel: [], query: '', hidden: {}, daysShut: false };
+  }
+  renderVals() {
+    // In-page popup: add or edit a record without leaving the page. Saved changes live in state.store[table].
+    const M = this.state.modal || null;
+    const tbl = (name) => (this.state.store || {})[name] || { edits: {}, added: [] };
+    const openModal = (cfg) => this.setState({ modal: cfg });
+    const modal = M ? {
+      open: true,
+      title: M.title,
+      saveLabel: M.saveLabel || 'Save',
+      fields: M.fields.map((f) => ({
+        label: f.label,
+        hint: f.hint || '',
+        wide: f.wide ? 'span 2' : 'span 1',
+        value: M.values[f.key] === undefined ? '' : M.values[f.key],
+        set: (e) => this.setState({ modal: { ...M, values: { ...M.values, [f.key]: e.target.value } } })
+      })),
+      cancel: () => this.setState({ modal: null }),
+      save: () => {
+        const st = this.state.store || {};
+        const t = st[M.table] || { edits: {}, added: [] };
+        const next = (M.key === null || M.key === undefined)
+          ? { ...t, added: [{ ...M.values, _id: 'n' + Date.now() + '-' + t.added.length }].concat(t.added) }
+          : { ...t, edits: { ...t.edits, [M.key]: { ...(t.edits[M.key] || {}), ...M.values } } };
+        this.setState({ modal: null, store: { ...st, [M.table]: next } });
+      }
+    } : { open: false, fields: [] };
+    // Saved records first (newest on top), then the sample data, with any edits merged in.
+    const merged = (name, list, idOf) => {
+      const t = tbl(name);
+      const all = t.added.map((a) => ({ ...a, _new: true })).concat(list.map((x) => ({ ...x, _id: idOf(x) })));
+      return all.map((x) => t.edits[x._id] ? { ...x, ...t.edits[x._id], _edited: true } : x);
+    };
+    const TAG = (x) => x._new ? 'New' : x._edited ? 'Edited' : '';
+    const PAL = { FMC: ['#2c6e31', '#bcd682'], PMC: ['#7a5200', '#fff3d6'], NMC: ['#c62828', '#fdecea'], NONE: ['#666666', '#f0f0f0'] };
+    const CAT = { 'CAT 1': ['#7a5200', '#fff3d6'], 'CAT 2': ['#8a4a00', '#ffe2c4'], 'CAT 3': ['#c62828', '#fdecea'] };
+    // Week columns: Mon 23 – Sun 29 Nov. A string is one day; {t, span} covers several days.
+    const W = (...cells) => cells;
+    const S = (t, span) => ({ t, span });
+    const groups = [
+      { name: '73rd Phantoms', aircraft: [
+        { tail: '5751', loc: 'E1', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '9 DAYS', week: W('', '', '', '', '/F', '/F', ''), notes: '', hq: '', lastFly: '16 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '16 Nov / 1229' },
+        { tail: '5753', loc: 'E30', pic: 'TF', status: 'NMCMC', dcode: 'RC', mRemark: 'WEIGHT AND BALANCE UPDATE REQUIRED', mEtic: '25 Nov / 1300', sRemark: '', sEtic: '', dd: '6/6/6', cat: '', days: '6 DAYS', week: W('', '', '', '', '', '', ''), notes: 'MICAP: ECBU; JA', hq: '', lastFly: '19 NOV', mJcn: '263252245001', sJcn: '', mWuc: '04150', sWuc: '', asOf: '25 Nov / 1133', updated: true },
+        { tail: '5759', loc: 'E2', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '8 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '17 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '17 Nov / 1230' },
+        { tail: '5763', loc: 'E3', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '5771', loc: 'E4', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '7 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '18 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '18 Nov / 1231' },
+        { tail: '5776', loc: 'E5', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '5789', loc: 'E33', pic: 'TF', status: 'NMCMD', dcode: 'RC', mRemark: 'WEIGHT AND BALANCE UPDATE REQUIRED', mEtic: '3 Dec / 2300', sRemark: '', sEtic: '', dd: '7/8/8', cat: '', days: '12 DAYS', week: W(S('PSP REMOVAL', 4), S('PDM PREP', 3)), notes: '', hq: '', lastFly: '13 NOV', mJcn: '263212145003', sJcn: '', mWuc: '04150', sWuc: '', asOf: '20 Nov / 0005' },
+        { tail: '5795', loc: 'E7', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '7 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '18 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '18 Nov / 1606' },
+        { tail: '5801', loc: 'E8', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '6 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '19 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '19 Nov / 1554' },
+        { tail: '5809', loc: 'E34', pic: 'TF', status: 'PMCMG', dcode: 'RC', mRemark: 'VHF #2 READS INVALID CIK UPON POWER-ON', mEtic: '30 Nov / 2300', sRemark: '', sEtic: '', dd: '16/9/10', cat: '', days: '1 DAYS', week: W('/F', '/F', '/F', '', '', '', ''), notes: '', hq: '', lastFly: '24 NOV', mJcn: '263245698001', sJcn: '', mWuc: '69XA0', sWuc: '', asOf: '24 Nov / 0925' },
+        { tail: '5817', loc: 'E10', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '5 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '20 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 1233' },
+        { tail: '5823', loc: 'E11', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '5831', loc: 'E12', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '4 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '21 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '21 Nov / 1234' },
+        { tail: '5838', loc: 'E13', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '0 DAYS', week: W('', '', '/F', '/F', '', '', ''), notes: '', hq: '', lastFly: '25 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '25 Nov / 1230' },
+        { tail: '5844', loc: 'E29', pic: 'TF', status: 'PMCBF', dcode: 'SU', mRemark: 'WEAPONS PYLONS REMOVED', mEtic: '30 Nov / 1200', sRemark: 'PRD RWR FAIL, HARD AND SOFT PANEL RESET WERE UNSUCCESSFUL', sEtic: 'PTS + 4', dd: '7/6/9', cat: '', days: '1 DAYS', week: W('', '/F', '', '', '/F', '', ''), notes: '', hq: '', lastFly: '24 NOV', mJcn: '263275526001', sJcn: '263293232001', mWuc: '75KA0', sWuc: '76P00', asOf: '25 Nov / 0530', updated: true },
+        { tail: '5850', loc: 'E14', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '/F', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' }
+      ] },
+      { name: '150th Tacos', aircraft: [
+        { tail: '5702', loc: 'E15', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '0 DAYS', week: W('', '/F', '/F', '', '', '', ''), notes: '', hq: '', lastFly: '25 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '25 Nov / 1127' },
+        { tail: '5706', loc: 'E24', pic: 'BQ', status: 'NMCSE', dcode: 'SU', mRemark: '', mEtic: '', sRemark: "ECBU #9 REQ'S R2", sEtic: 'PTS + 5', dd: '', cat: '', days: '9 DAYS', week: W('', '', '', '', '', '', ''), notes: 'MICAP: ECBU; JA', hq: '', lastFly: '16 NOV', mJcn: '', sJcn: '263284514001', mWuc: '', sWuc: '04TAG', asOf: '23 Nov / 1940' },
+        { tail: '5710', loc: 'E16', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '8 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '17 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '17 Nov / 1127' },
+        { tail: '5714', loc: 'E17', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '/F', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '5718', loc: 'E18', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '0 DAYS', week: W('', '', '/F', '', '', '', ''), notes: '', hq: '', lastFly: '25 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '18 Nov / 1128' },
+        { tail: '5722', loc: 'E19', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '/F', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '5726', loc: 'E20', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '6 DAYS', week: W('', '', '', '/F', '', '', ''), notes: '', hq: '', lastFly: '19 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '19 Nov / 1129' },
+        { tail: '5730', loc: 'E21', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '/F', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '5734', loc: 'E22', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '5 DAYS', week: W('', '', '', '', '/F', '', ''), notes: '', hq: '', lastFly: '20 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 1130' },
+        { tail: '5738', loc: 'E23', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '5742', loc: 'E26', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '4 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '21 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '21 Nov / 1126' },
+        { tail: '5746', loc: 'E27', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '2 DAYS', week: W('/F', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '23 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '23 Nov / 1125' },
+        { tail: '5774', loc: 'E28', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '5778', loc: 'E31', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '1 DAYS', week: W('/F', '/F', '', '', '', '', ''), notes: '', hq: '', lastFly: '24 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '24 Nov / 1126' },
+        { tail: '5782', needs: 'm', loc: 'E25', pic: 'TF', status: 'NMCMC', dcode: 'PJ', mRemark: "#2 ENG REQ'S RMVL FOR MOUNT CONE AND TRUSS MOUNT INSP", mEtic: '1 Dec / 2300', sRemark: '', sEtic: '', dd: '', cat: '', days: '22 DAYS', week: W('', '', 'ST', '/F', 'F/', '', ''), notes: 'MICAP: O-RING; 1A', hq: '', lastFly: '3 NOV', mJcn: '263285695001', sJcn: '', mWuc: '22000', sWuc: '', asOf: '24 Nov / 0816' },
+        { tail: '5786', loc: 'E32', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' }
+      ] },
+      { name: '71st Ospreys', aircraft: [
+        { tail: '0041', loc: 'E35', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '9 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '16 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '16 Nov / 1306' },
+        { tail: '0044', loc: 'E36', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '0 DAYS', week: W('', '/F', '/F', '', '', '', ''), notes: '', hq: '', lastFly: '25 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '25 Nov / 1254' },
+        { tail: '0047', needs: 's', loc: 'XC', pic: 'DO', status: 'PMCBF', dcode: 'SU', mRemark: 'TOP IR/LW SENSOR FAIL', mEtic: '27 Nov / 2350', sRemark: 'EW PROCESSOR FAIL T/S TO BAD LRU-2', sEtic: 'PTS + 2', dd: '11/1/13', cat: '', days: '', week: W(S('IMC @ HURLBURT 8 NOV – 14 JAN', 7)), notes: '', hq: '', lastFly: 'TRANS', mJcn: '263160375001', sJcn: '263160377001', mWuc: '991300', sWuc: '991301', asOf: '20 Nov / 2300' },
+        { tail: '0051', loc: 'E37', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '8 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '17 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '17 Nov / 1254' },
+        { tail: '0055', loc: 'E38', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '/F', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '0058', loc: 'E39', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '0 DAYS', week: W('', '', '/F', '', '', '', ''), notes: '', hq: '', lastFly: '25 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '18 Nov / 1255' },
+        { tail: '0062', loc: 'E40', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '/F', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '0066', loc: 'E41', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '6 DAYS', week: W('', '', '', '/F', '', '', ''), notes: '', hq: '', lastFly: '19 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '19 Nov / 1256' },
+        { tail: '0069', loc: 'E42', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '/F', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '0073', loc: 'E43', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '5 DAYS', week: W('', '', '', '', '/F', '', ''), notes: '', hq: '', lastFly: '20 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 1257' },
+        { tail: '0075', loc: 'E44', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '0078', loc: '1000', pic: 'TF', status: 'NMCBB', dcode: 'RC', mRemark: 'PHASE A INSP', mEtic: '2 Dec / 1601', sRemark: "RH SPINNER COVER DAMAGED BEYOND REPAIR REQ'S R2", sEtic: 'PTS + 3', dd: '3/0/2', cat: 'CAT 1', days: '48 DAYS', week: W(S('A PHASE 16 NOV – 2 DEC', 7)), notes: 'MICAP: RIU; 1A', hq: 'TSgt Marrocco', lastFly: '8 OCT', mJcn: '263200900001', sJcn: '263255850001', mWuc: '1320341A054A', sWuc: '625202', asOf: '23 Nov / 0410' },
+        { tail: '0081', loc: 'E1', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '4 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '21 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '21 Nov / 1301' },
+        { tail: '0084', loc: 'E2', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '2 DAYS', week: W('/F', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '23 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '23 Nov / 1305' },
+        { tail: '0088', loc: 'E3', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '0091', loc: 'E4', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '1 DAYS', week: W('/F', '/F', '', '', '', '', ''), notes: '', hq: '', lastFly: '24 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '24 Nov / 1306' }
+      ] },
+      { name: '512th Bandit 6', aircraft: [
+        { tail: '4471', loc: 'E5', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '0 DAYS', week: W('', '/F', '/F', '', '', '', ''), notes: '', hq: '', lastFly: '25 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '25 Nov / 1456' },
+        { tail: '4474', loc: 'E7', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '/F', '/F', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '4477', loc: 'E8', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '8 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '17 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '17 Nov / 0934' },
+        { tail: '4480', loc: 'E10', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '/F', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '4482', loc: 'E6', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '5/3/0', cat: '', days: '6 DAYS', week: W('', '', '', '', '/F', '', ''), notes: '', hq: '', lastFly: '19 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '22 Nov / 0530' },
+        { tail: '4485', loc: 'E9', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '9/1/1', cat: '', days: '0 DAYS', week: W('/F', '', '/F', '', '', '', ''), notes: '', hq: '', lastFly: '25 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '23 Nov / 0001' },
+        { tail: '4488', loc: 'E11', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '4490', loc: 'E12', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '7 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '18 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '18 Nov / 1457' },
+        { tail: '4493', loc: 'E13', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '6 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '19 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '19 Nov / 1458' },
+        { tail: '4496', loc: '1001', pic: 'TF', status: 'NMCBB', dcode: 'RC', mRemark: '720 HOUR INSPECTION IN-PROGRESS', mEtic: '7 Dec / 1800', sRemark: 'TAIL WHEEL LOCK PIN BROKEN', sEtic: 'PTS + 2', dd: '0/1/0', cat: 'CAT 2', days: '62 DAYS', week: W(S('PHASE', 7)), notes: '', hq: 'MSgt Danover', lastFly: '24 SEP', mJcn: '263228138001', sJcn: '263287739001', mWuc: '11A00', sWuc: '13CDC', asOf: '22 Nov / 0930' },
+        { tail: '4499', loc: 'E14', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '5 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '20 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0924' },
+        { tail: '4502', loc: 'E15', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' },
+        { tail: '4505', loc: 'E16', pic: 'DO', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '4 DAYS', week: W('', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '21 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '21 Nov / 0936' },
+        { tail: '4508', loc: 'E17', pic: 'BQ', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '2 DAYS', week: W('/F', '', '', '', '', '', ''), notes: '', hq: '', lastFly: '23 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '23 Nov / 1454' },
+        { tail: '4511', loc: 'E18', pic: 'DM', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '1 DAYS', week: W('', '/F', '', '', '', '', ''), notes: '', hq: '', lastFly: '24 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '24 Nov / 0933' },
+        { tail: '4514', loc: 'E19', pic: 'TF', status: 'FMC', dcode: '', mRemark: '', mEtic: '', sRemark: '', sEtic: '', dd: '', cat: '', days: '11 DAYS', week: W('', '', '', '/F', '', '', ''), notes: '', hq: '', lastFly: '14 NOV', mJcn: '', sJcn: '', mWuc: '', sWuc: '', asOf: '20 Nov / 0600' }
+      ] }
+    ];
+    const kind = (s) => !s ? 'NONE' : s.startsWith('FMC') ? 'FMC' : s.startsWith('PMC') ? 'PMC' : 'NMC';
+    const todayIdx = 2;
+    // Edits from the popup merge into the aircraft row and mark it UPDATED.
+    const FIELDS = [
+      { key: 'loc', label: 'LOC', hint: 'E30' },
+      { key: 'pic', label: 'PIC', hint: 'TF' },
+      { key: 'status', label: 'Status', hint: 'NMCMC' },
+      { key: 'dcode', label: 'Discrepancy Code', hint: 'RC' },
+      { key: 'mRemark', label: 'Maintenance Remarks (M:)', hint: 'Discrepancy or work in progress', wide: true },
+      { key: 'mEtic', label: 'Maintenance ETIC', hint: '25 Nov / 1300' },
+      { key: 'mJcn', label: 'Maintenance JCN', hint: '263252245001' },
+      { key: 'sRemark', label: 'Supply Remarks (S:)', hint: 'Part on order, NSN', wide: true },
+      { key: 'sEtic', label: 'Supply ETIC', hint: 'PTS + 2' },
+      { key: 'sJcn', label: 'Supply JCN', hint: '263293232001' },
+      { key: 'mWuc', label: 'Maintenance WUC', hint: '04150' },
+      { key: 'sWuc', label: 'Supply WUC', hint: '76P00' },
+      { key: 'notes', label: 'Notes', hint: 'MICAP: part; initials', wide: true }
+    ];
+    groups.forEach((g) => {
+      // New entries are saved with their squadron and listed under it; each squadron shows even when empty.
+      const gone = tbl('status').deleted || {};
+      g.aircraft = merged('status', g.aircraft, (a) => a.tail).filter((a) => (!a._new || a.sq === g.name) && !gone[a._id])
+        .sort((x, y) => (x._new ? 1 : 0) - (y._new ? 1 : 0))
+        .map((a) => a._new ? { pic: '', dcode: '', dd: '', cat: '', days: '', hq: '', lastFly: '', mRemark: '', sRemark: '', mEtic: '', sEtic: '', mJcn: '', sJcn: '', mWuc: '', sWuc: '', ...a, week: W('', '', '', '', '', '', ''), status: String(a.status || '').toUpperCase(), notes: a.notes || '', updated: false, asOf: '' } : a)
+        .map((a) => a._edited ? { ...a, status: String(a.status || '').toUpperCase(), notes: a.notes || '', updated: true, asOf: '25 Nov / 1530' } : a);
+    });
+    const all = groups.flatMap((g) => g.aircraft);
+    const sel = this.state.sel || [];
+    const chipCounts = {
+      All: all.length,
+      FMC: all.filter((a) => kind(a.status) === 'FMC').length,
+      PMC: all.filter((a) => kind(a.status) === 'PMC').length,
+      NMC: all.filter((a) => kind(a.status) === 'NMC').length,
+      MICAP: all.filter((a) => a.notes.startsWith('MICAP')).length,
+      'Needs Update': all.filter((a) => a.needs).length,
+      Updated: all.filter((a) => a.updated && !a.needs).length
+    };
+    const mkChips = (opts) => ['All'].concat(opts).map((l) => {
+      const on = l === 'All' ? sel.length === 0 : sel.includes(l);
+      return {
+        text: (on && l !== 'All' ? '✓ ' : '') + l, on, count: chipCounts[l],
+        countColor: on ? '#162188' : '#666666',
+        color: on ? '#3347ff' : '#111111', bg: on ? '#e9f2ff' : '#ffffff', border: on ? '2px solid #3347ff' : '1px solid #dddddd',
+        toggle: () => this.setState({ sel: l === 'All' ? [] : (on ? sel.filter((x) => x !== l) : sel.concat([l])) })
+      };
+    });
+    // Selected chips combine with OR: an aircraft shows if it matches any selected chip.
+    const match = (a, f) => (f === kind(a.status)) || (f === 'Updated' && a.updated && !a.needs) || (f === 'Needs Update' && !!a.needs) || (f === 'MICAP' && a.notes.startsWith('MICAP'));
+    const q = (this.state.query || '').toLowerCase();
+    const keep = (a) => {
+      if (sel.length && !sel.some((f) => match(a, f))) return false;
+      if (q) {
+        const hay = [a.tail, a.loc, a.mRemark, a.sRemark, a.mJcn, a.sJcn, a.mWuc, a.sWuc, a.notes].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    };
+    const daysShut = !!this.state.daysShut;
+    // ETIC items: each discrepancy or part has its own ETIC. The aircraft ETIC is the latest open item that counts toward status.
+    const Mon = (i) => MONS[i].charAt(0) + MONS[i].slice(1).toLowerCase();
+    const MONS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const EXTRA = {
+      '5753': [
+        { id: 'x1', kind: 'M', text: 'FUEL QTY IND ERRATIC #2 TANK', jcn: '263300101001', wuc: '46AB0', etic: '25 Nov / 1800', counts: true },
+        { id: 'x2', kind: 'M', text: 'CARGO FLOOD LIGHT INOP', jcn: '263300117001', wuc: '44BC0', etic: '28 Nov / 1200', counts: false }
+      ],
+      '5706': [{ id: 'x1', kind: 'M', text: 'ECBU R2 INSTALL AND OPS CHECK', jcn: '263284514002', wuc: '04TAG', etic: '1 Dec / 1600', counts: true }],
+      '5782': [{ id: 'x1', kind: 'S', text: 'ENG MOUNT CONE BOLTS (4 EA)', jcn: '263285695002', wuc: '22000', etic: 'PTS + 8', counts: true }],
+      '0078': [{ id: 'x1', kind: 'M', text: 'AFT CARGO DOOR SEAL REPLACEMENT', jcn: '263255851001', wuc: '11DA0', etic: '29 Nov / 1500', counts: false }]
+    };
+    // "25 Nov / 1300" → date; "PTS + n" is read as n days from today (to confirm with the MOC team).
+    const eticDate = (t) => {
+      const s = String(t || '').toUpperCase();
+      const p = s.match(/PTS\s*\+\s*(\d+)/);
+      if (p) return new Date(2026, 10, 25 + parseInt(p[1], 10), 23, 59);
+      const m = s.match(/(\d{1,2})\s*([A-Z]{3})\D*(\d{2})(\d{2})/);
+      if (m && MONS.indexOf(m[2]) >= 0) return new Date(2026, MONS.indexOf(m[2]), +m[1], +m[3], +m[4]);
+      return null;
+    };
+    const eticShow = (t) => {
+      const d = eticDate(t);
+      return /PTS/i.test(String(t)) && d ? t + ' · ' + d.getDate() + ' ' + Mon(d.getMonth()) : (t || '—');
+    };
+    const itemState = this.state.itm || {};
+    const itemsOpen = this.state.itemsOpen || {};
+    const itemsFor = (a) => {
+      const base = [];
+      if (a.mRemark || a.mEtic) base.push({ id: 'm', kind: 'M', text: a.mRemark, jcn: a.mJcn, wuc: a.mWuc, etic: a.mEtic, counts: true });
+      if (a.sRemark || a.sEtic) base.push({ id: 's', kind: 'S', text: a.sRemark, jcn: a.sJcn, wuc: a.sWuc, etic: a.sEtic, counts: true });
+      return base.concat(EXTRA[a.tail] || []).map((it) => ({ ...it, done: false, ...(itemState[a.tail + '|' + it.id] || {}), at: eticDate(it.etic) }));
+    };
+    const decorate = (a) => {
+      const items = itemsFor(a);
+      const live = items.filter((it) => !it.done && it.counts && it.at);
+      const ctrl = live.reduce((best, it) => (!best || it.at > best.at ? it : best), null);
+      const ignored = items.filter((it) => !it.done && !it.counts).length;
+      const done = items.filter((it) => it.done).length;
+      // Mockup clock: starts at 25 Nov 2026 1530 when the page opens and runs in real time.
+      const stamp = () => { const t = new Date(new Date(2026, 10, 25, 15, 30).getTime() + Math.max(0, Date.now() - (this.t0 || Date.now()))); return [t.getFullYear(), t.getMonth(), t.getDate(), t.getHours(), t.getMinutes()]; };
+      const setItem = (it, patch) => this.setState({ itm: { ...itemState, [a.tail + '|' + it.id]: { counts: it.counts, done: it.done, doneAt: it.doneAt || null, ...patch } } });
+      const openN = items.filter((it) => !it.done).length;
+      let col = 10;
+      const week = a.week.map((c) => {
+        const cell = typeof c === 'string' ? { t: c, span: 1 } : c;
+        const start = col;
+        col += cell.span;
+        return { t: cell.t, col: start + ' / span ' + cell.span, bg: cell.span > 1 ? '#e9f2ff' : '#ffffff' };
+      });
+      const k = kind(a.status);
+      const micap = a.notes.startsWith('MICAP');
+      return {
+        ...a,
+        week,
+        daysOpen: !daysShut, daysShut,
+        etic: ctrl ? eticShow(ctrl.etic) : '—',
+        eticWhy: ctrl ? 'Set by ' + (ctrl.kind === 'S' ? 'supply' : 'maintenance') + ' item: ' + ctrl.text + (ignored ? ' · ' + ignored + ' open ' + (ignored === 1 ? 'item doesn\'t' : 'items don\'t') + ' count' : '') + (done ? ' · ' + done + ' complete' : '')
+          : (items.length ? 'No open items count toward status, so there is no aircraft ETIC.' : 'No items.'),
+        hasItems: items.length > 0,
+        itemsLabel: openN + (openN === 1 ? ' item' : ' items') + (done ? ' · ' + done + ' done' : ''),
+        itemsOpen: !!itemsOpen[a.tail],
+        itemsRot: itemsOpen[a.tail] ? 'none' : 'rotate(-90deg)',
+        toggleItems: () => this.setState({ itemsOpen: { ...itemsOpen, [a.tail]: !itemsOpen[a.tail] } }),
+        items: items.map((it) => {
+          const isCtrl = ctrl && ctrl.id === it.id;
+          const tag = it.done ? 'COMPLETE' : isCtrl ? 'CONTROLLING' : !it.counts ? 'NOT COUNTED' : '';
+          return {
+            kind: it.kind, text: it.text || '—', jcn: it.jcn || '', wuc: it.wuc || '', eticTxt: eticShow(it.etic),
+            kindBg: it.kind === 'S' ? '#f0f0f0' : '#e9f2ff',
+            counts: it.counts, done: it.done,
+            countsText: it.counts ? '✓ Counts' : 'Doesn\'t Count',
+            cColor: it.counts ? '#3347ff' : '#666666', cBg: it.counts ? '#e9f2ff' : '#ffffff', cBorder: it.counts ? '2px solid #3347ff' : '1px solid #dddddd',
+            toggleCounts: () => setItem(it, { counts: !it.counts }),
+            doneText: it.done ? 'Reopen' : 'Complete',
+            toggleDone: () => setItem(it, it.done ? { done: false, doneAt: null } : { done: true, doneAt: stamp() }),
+            doneAt: it.done && it.doneAt ? 'Done ' + it.doneAt[2] + ' ' + Mon(it.doneAt[1]) + ' / ' + String(it.doneAt[3]).padStart(2, '0') + String(it.doneAt[4]).padStart(2, '0') : '',
+            doneNote: (() => {
+              if (!it.done || !it.doneAt || !it.at) return '';
+              const late = Math.round((new Date(...it.doneAt) - it.at) / 60000);
+              const span = (m) => m >= 1440 ? Math.floor(m / 1440) + ' d ' + Math.floor((m % 1440) / 60) + ' hr' : Math.floor(m / 60) + ' hr ' + (m % 60) + ' min';
+              return late <= 0 ? 'Met ETIC' : 'Late by ' + span(late);
+            })(),
+            lateColor: it.done && it.doneAt && it.at && new Date(...it.doneAt) > it.at ? '#c62828' : '#2c6e31',
+            tag, hasTag: !!tag,
+            tagText: it.done ? '#2c6e31' : isCtrl ? '#7a5200' : '#666666',
+            tagBg: it.done ? '#bcd682' : isCtrl ? '#ffffff' : '#f0f0f0',
+            tagRing: isCtrl ? 'inset 0 0 0 2px #ffce4f' : 'none',
+            shadow: isCtrl ? 'inset 4px 0 0 #ffce4f' : 'none',
+            ink: it.done ? '#666666' : '#111111',
+            strike: it.done ? 'line-through' : 'none'
+          };
+        }),
+        weekDots: a.week.some((c) => (typeof c === 'string' ? c : c.t)) ? '···' : '',
+        // Two flags, as in the workbook: NEEDS UPDATE (yellow) = a signed status change left remarks and WUC to be filled in;
+        // UPDATED (green) = the entry was updated and nothing is pending.
+        needsUpd: !!a.needs,
+        needsTip: a.needs === 's' ? 'Supply remarks and WUC need updating on the Log' : a.needs === 'ms' ? 'Remarks and WUC need updating on the Log' : 'Maintenance remarks and WUC need updating on the Log',
+        showUpdated: !!a.updated && !a.needs,
+        updated: !!a.updated,
+        mRemarkTxt: /m/.test(a.needs || '') ? '*Update*' : a.mRemark, mWucTxt: /m/.test(a.needs || '') ? '*Update*' : a.mWuc,
+        sRemarkTxt: /s/.test(a.needs || '') ? '*Update*' : a.sRemark, sWucTxt: /s/.test(a.needs || '') ? '*Update*' : a.sWuc,
+        mBg: /m/.test(a.needs || '') ? '#ffce4f' : 'transparent', sBg: /s/.test(a.needs || '') ? '#ffce4f' : '#f0f0f0',
+        mWeight: /m/.test(a.needs || '') ? '700' : '400', sWeight: /s/.test(a.needs || '') ? '700' : '400',
+        mShadow: a.updated && !a.needs ? 'inset 0 0 0 2px #bcd682' : 'none', sShadow: 'none',
+        status: a.status || 'Not logged',
+        badgeText: PAL[k][0], badgeBg: PAL[k][1],
+        catText: a.cat ? CAT[a.cat][0] : '', catBg: a.cat ? CAT[a.cat][1] : '',
+        notesText: micap ? '#8a4a00' : '#111111', notesBg: micap ? '#ffe2c4' : 'transparent',
+        idle: this.state.confirmDel !== a._id,
+        confirming: this.state.confirmDel === a._id,
+        askDelete: () => this.setState({ confirmDel: a._id }),
+        keep: () => this.setState({ confirmDel: null }),
+        doDelete: () => {
+          const st = this.state.store || {};
+          const t = st.status || { edits: {}, added: [] };
+          this.setState({ confirmDel: null, store: { ...st, status: { ...t, deleted: { ...(t.deleted || {}), [a._id]: true } } } });
+        },
+      };
+    };
+    const draft = this.state.draft || null;
+    const DRAFT_KEYS = ['tail', 'loc', 'pic', 'status', 'dcode', 'mRemark', 'sRemark', 'mEtic', 'sEtic', 'dd', 'notes', 'mJcn', 'sJcn', 'mWuc', 'sWuc'];
+    const draftVals = (sq) => {
+      const out = { error: '' };
+      if (!draft || draft.sq !== sq) { DRAFT_KEYS.forEach((k) => { out[k] = { value: '', border: '#dddddd', set: () => {} }; }); return out; }
+      DRAFT_KEYS.forEach((k) => {
+        out[k] = {
+          value: draft.values[k] || '',
+          border: k === 'tail' && draft.error ? '#c62828' : '#6a9dff',
+          set: (e) => this.setState({ draft: { ...draft, error: '', values: { ...draft.values, [k]: e.target.value } } })
+        };
+      });
+      out.error = draft.error;
+      out.cancel = () => this.setState({ draft: null });
+      out.save = () => {
+        const tail = String(draft.values.tail || '').trim();
+        if (!tail) { this.setState({ draft: { ...draft, error: 'Enter a tail' } }); return; }
+        const st = this.state.store || {};
+        const t = st.status || { edits: {}, added: [] };
+        const rec = { tail, sq: sq, _id: 'n' + Date.now() + '-' + t.added.length };
+        this.setState({ draft: null, store: { ...st, status: { ...t, added: t.added.concat([rec]) } } });
+      };
+      return out;
+    };
+    const outGroups = groups.map((g) => {
+      const list = g.aircraft.filter(keep).map(decorate);
+      const n = (s) => g.aircraft.filter((a) => kind(a.status) === s).length;
+      const hidden = this.state.hidden || {};
+      const off = !!hidden[g.name];
+      return {
+        name: g.name, aircraft: list,
+        empty: list.length === 0,
+        emptyText: g.aircraft.length === 0 ? 'No aircraft on the board yet for ' + g.name + '.' : 'No ' + g.name + ' aircraft match these filters.',
+        // Add Entry opens a blank row at the bottom of this squadron, typed into directly.
+        hasDraft: !!(draft && draft.sq === g.name),
+        canAdd: !(draft && draft.sq === g.name),
+        draft: draftVals(g.name),
+        add: () => this.setState({ draft: { sq: g.name, values: {}, error: '' }, hidden: { ...hidden, [g.name]: false } }),
+        summary: g.aircraft.length + ' ACFT - ' + n('FMC') + ' FMC · ' + n('PMC') + ' PMC · ' + n('NMC') + ' NMC' + (off ? ' · hidden' : ''),
+        open: !off,
+        rot: off ? 'rotate(-90deg)' : 'none',
+        toggle: () => this.setState({ hidden: { ...hidden, [g.name]: !off } })
+      };
+    });
+    const DOW = ['M', 'T', 'W', 'T', 'F', 'SAT', 'SUN'];
+    const weekHead = DOW.map((d, i) => ({ dow: d, date: (23 + i) + ' NOV', col: String(10 + i), bg: i === todayIdx ? '#e9f2ff' : '#ffffff' }));
+    const cnt = (s) => all.filter((a) => kind(a.status) === s).length;
+    return {
+      modal,
+      groups: outGroups,
+      weekHead,
+      gridCols: '72px 60px 48px 96px 32px minmax(320px, 1fr) 118px 76px 84px ' + (daysShut ? 'repeat(6, 0px) 88px' : 'repeat(7, 64px)') + ' 170px 110px 76px 132px 96px 156px',
+      daysOpen: !daysShut,
+      daysShut,
+      daysRot: daysShut ? 'rotate(-90deg)' : 'none',
+      daysLabel: daysShut ? 'Week' : 'Week of 23 Nov',
+      toggleDays: () => this.setState({ daysShut: !daysShut }),
+      chipList: mkChips(['FMC', 'PMC', 'NMC', 'MICAP', 'Needs Update', 'Updated']),
+      query: this.state.query,
+      setQuery: (v) => this.setState({ query: v }),
+      counts: {
+        fmc: cnt('FMC'), pmc: cnt('PMC'), nmc: cnt('NMC'),
+        micap: all.filter((a) => a.notes.startsWith('MICAP')).length
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

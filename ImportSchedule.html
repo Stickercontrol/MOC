@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · import schedule</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">SSgt J. Ramirez</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<main style="max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<a href="FlyingSchedule.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none;">‹ Sortie Schedule</a>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600;">Import Squadron Schedule</h1>
+<span style="font-size: 13.5px; color: #666666;">Wed 25 Nov 2026 · Julian 26329 · Week of Mon 23 Nov</span>
+</div>
+
+<section style="background: #ffffff; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">1 · Schedule file</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+<div style="flex: 1 1 320px; border: 1px dashed #6a9dff; border-radius: 10px; background: #e9f2ff; padding: 18px; display: flex; flex-direction: column; gap: 2px;">
+<span style="font-size: 15px; font-weight: 600;">73rd_Wk49_SortieSked.xlsx</span>
+<span style="font-size: 13.5px; color: #666666;">48 KB · Sheet SORTIE SKED · 13 rows</span>
+</div>
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; color: #3347ff; background: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; box-sizing: border-box;">Replace File</button>
+</div>
+<span style="font-size: 13.5px; color: #666666;">Drop an .xlsx or .csv file here, or browse. One squadron per file.</span>
+</section>
+
+<section style="background: #ffffff; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">2 · Template</span>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px;">
+<label style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Read this file with
+<select value="{{tpl}}" onChange="{{setTpl}}" style="height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff;">
+<option value="41">73rd Phantoms</option>
+<option value="40">150th Tacos</option>
+<option value="39">71st Ospreys</option>
+<option value="512">512th Bandit 6</option>
+</select>
+</label>
+<a href="ScheduleTemplate.html" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; color: #3347ff; background: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box;">Go to Template Set Up</a>
+</div>
+<sc-if value="{{matches}}" hint-placeholder-val="{{true}}">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="info" title="Headers match 73rd Phantoms" detail="Picked automatically from the header row. All 9 columns found. Week of Mon 30 Nov – Sun 6 Dec · times read as local Mountain (Z-7)."></x-import>
+</sc-if>
+<sc-if value="{{mismatch}}" hint-placeholder-val="{{false}}">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="warning" title="This file does not match the selected template" detail="Tail Number, Scheduled Takeoff and Scheduled Landing columns not found. Pick another template or edit this one."></x-import>
+</sc-if>
+</section>
+
+<sc-if value="{{matches}}" hint-placeholder-val="{{true}}">
+<section style="background: #ffffff; border-radius: 10px; display: flex; flex-direction: column;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 18px 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">3 · Review</span>
+<span style="font-size: 15px; font-weight: 600;">{{summary}}</span>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600;">Sort by
+<select value="{{sort}}" onChange="{{setSort}}" style="height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff;">
+<option value="row">Row (file order)</option>
+<option value="attention">Status · needs a look first</option>
+<option value="new">Status · new first</option>
+</select>
+</label>
+</div>
+<div role="group" aria-label="Filter by status · select one or more" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px;">
+<sc-for list="{{chipList}}" as="k" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{k.on}}" onClick="{{k.toggle}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; cursor: pointer; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; color: {{k.color}}; background: {{k.bg}}; border: {{k.border}};"><span style="font-weight: 600;">{{k.text}} -</span><span style="font-weight: 600; color: {{k.countColor}};">{{k.count}}</span></button>
+</sc-for>
+</div>
+<div style="overflow: auto; max-height: 520px; border-top: 1px solid #f3f3f3;">
+<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 15px;">
+<thead>
+<tr style="text-align: left; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">
+<th style="padding: 0 0 0 18px; width: 1%; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;"><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; white-space: nowrap;"><input type="checkbox" checked="{{allOn}}" onChange="{{toggleAll}}" aria-label="Select all sorties" style="width: 20px; height: 20px; accent-color: #3347ff;"></label></th>
+<th style="padding: 10px 12px; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;">Row</th>
+<th style="padding: 10px 12px; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;">Date</th>
+<th style="padding: 10px 12px; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;">Sortie</th>
+<th style="padding: 10px 12px; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;">Tail</th>
+<th style="padding: 10px 12px; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;">T/O</th>
+<th style="padding: 10px 12px; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;">Land</th>
+<th style="padding: 10px 12px; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;">Result</th>
+<th style="padding: 10px 18px; position: sticky; top: 0; z-index: 1; background: #ffffff; border-bottom: 1px solid #dddddd;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #f3f3f3;">
+<td style="padding: 0 0 0 18px;"><label style="display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; cursor: pointer;"><input type="checkbox" checked="{{r.on}}" disabled="{{r.skip}}" onChange="{{r.toggle}}" aria-label="Import row {{r.row}}" style="width: 20px; height: 20px; accent-color: #3347ff; opacity: {{r.boxOpacity}};"></label></td>
+<td style="padding: 12px 12px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #666666;">{{r.row}}</td>
+<td style="padding: 6px 12px; white-space: nowrap;"><sc-if value="{{r.editing}}" hint-placeholder-val="{{false}}"><input value="{{r.date.v}}" onChange="{{r.date.set}}" aria-label="Date, row {{r.row}}" style="width: 88px; height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 400; font-family: inherit; box-shadow: {{r.date.hl}};"></sc-if><sc-if value="{{r.viewing}}" hint-placeholder-val="{{true}}"><span style="display: inline-block; padding: 4px 6px; border-radius: 6px; font-weight: 400; font-family: inherit; box-shadow: {{r.date.hl}}; background: {{r.date.bg}};">{{r.date.v}}</span></sc-if></td>
+<td style="padding: 6px 12px; white-space: nowrap;"><sc-if value="{{r.editing}}" hint-placeholder-val="{{false}}"><input value="{{r.sortie.v}}" onChange="{{r.sortie.set}}" aria-label="Sortie, row {{r.row}}" style="width: 88px; height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 600; font-family: inherit; box-shadow: {{r.sortie.hl}};"></sc-if><sc-if value="{{r.viewing}}" hint-placeholder-val="{{true}}"><span style="display: inline-block; padding: 4px 6px; border-radius: 6px; font-weight: 600; font-family: inherit; box-shadow: {{r.sortie.hl}}; background: {{r.sortie.bg}};">{{r.sortie.v}}</span></sc-if></td>
+<td style="padding: 6px 12px; white-space: nowrap;"><sc-if value="{{r.editing}}" hint-placeholder-val="{{false}}"><input value="{{r.tail.v}}" onChange="{{r.tail.set}}" aria-label="Tail, row {{r.row}}" style="width: 72px; height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 600; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; box-shadow: {{r.tail.hl}};"></sc-if><sc-if value="{{r.viewing}}" hint-placeholder-val="{{true}}"><span style="display: inline-block; padding: 4px 6px; border-radius: 6px; font-weight: 600; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; box-shadow: {{r.tail.hl}}; background: {{r.tail.bg}};">{{r.tail.v}}</span></sc-if></td>
+<td style="padding: 6px 12px; white-space: nowrap;"><sc-if value="{{r.editing}}" hint-placeholder-val="{{false}}"><input value="{{r.to.v}}" onChange="{{r.to.set}}" aria-label="Takeoff, row {{r.row}}" style="width: 72px; height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 600; font-family: inherit; box-shadow: {{r.to.hl}};"></sc-if><sc-if value="{{r.viewing}}" hint-placeholder-val="{{true}}"><span style="display: inline-block; padding: 4px 6px; border-radius: 6px; font-weight: 600; font-family: inherit; box-shadow: {{r.to.hl}}; background: {{r.to.bg}};">{{r.to.v}}</span></sc-if></td>
+<td style="padding: 6px 12px; white-space: nowrap;"><sc-if value="{{r.editing}}" hint-placeholder-val="{{false}}"><input value="{{r.land.v}}" onChange="{{r.land.set}}" aria-label="Landing, row {{r.row}}" style="width: 88px; height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 600; font-family: inherit; box-shadow: {{r.land.hl}};"></sc-if><sc-if value="{{r.viewing}}" hint-placeholder-val="{{true}}"><span style="display: inline-block; padding: 4px 6px; border-radius: 6px; font-weight: 600; font-family: inherit; box-shadow: {{r.land.hl}}; background: {{r.land.bg}};">{{r.land.v}}</span></sc-if></td>
+<td style="padding: 12px 12px;"><span style="display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{r.text}}; background: {{r.bg}};">{{r.result}}</span></td>
+<td style="padding: 6px 18px; white-space: nowrap;"><sc-if value="{{r.viewing}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{r.edit}}" aria-label="Edit row {{r.row}}" style="min-height: 44px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #2b39cd; cursor: pointer;">Edit</button></sc-if><sc-if value="{{r.editing}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; gap: 8px;"><button type="button" onClick="{{r.save}}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: #3347ff; color: #ffffff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Save</button><button type="button" onClick="{{r.cancel}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #6a9dff; border-radius: 8px; background: #ffffff; color: #3347ff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">Cancel</button></span></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 16px 18px; border-top: 1px solid #f3f3f3;">
+<label style="flex: 0 1 360px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">If a sortie is already on the schedule
+<select style="height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff;">
+<option>Update it with the new times</option>
+<option>Keep the existing one</option>
+<option>Replace the existing schedule for this squadron and week</option>
+</select>
+</label>
+</div>
+</section>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px;">
+<a href="FlyingSchedule.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; color: #3347ff; background: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box;">Cancel</a>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.PrimaryButton" disabled="{{importOff}}">{{importLabel}}</x-import>
+</div>
+</main>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tpl: '41', sel: [], sort: 'row', off: {}, edits: {}, editRow: null, draft: {} };
+  }
+  renderVals() {
+    const R = {
+      NEW: ['#2c6e31', '#bcd682'],
+      CHANGED: ['#1c3a9e', '#e9f2ff'],
+      WARN: ['#7a5200', '#fff3d6'],
+      SKIP: ['#c62828', '#fdecea']
+    };
+    const rawData = [
+      {'row': '4', 'date': '30 Nov', 'sortie': 'PHTM33', 'tail': '5753', 'to': '1000', 'land': '1230', 'kind': 'NEW', 'result': 'New'},
+      {'row': '5', 'date': '30 Nov', 'sortie': 'PHTM34', 'tail': '5771', 'to': '1300', 'land': '1600', 'kind': 'NEW', 'result': 'New'},
+      {'row': '6', 'date': '30 Nov', 'sortie': 'PHTM99', 'tail': '5999', 'to': '1400', 'land': '1700', 'kind': 'SKIP', 'result': 'Skipped · unknown tail 5999'},
+      {'row': '7', 'date': '1 Dec', 'sortie': 'PHTM35', 'tail': '5763', 'to': '1000', 'land': '1230', 'kind': 'NEW', 'result': 'New'},
+      {'row': '8', 'date': '1 Dec', 'sortie': 'PHTM36', 'tail': '5795', 'to': '1300', 'land': '1600', 'kind': 'NEW', 'result': 'New'},
+      {'row': '9', 'date': '2 Dec', 'sortie': 'PHTM37', 'tail': '5776', 'to': '1000', 'land': '1230', 'kind': 'NEW', 'result': 'New'},
+      {'row': '10', 'date': '2 Dec', 'sortie': 'PHTM38', 'tail': '5809', 'to': '1300', 'land': '1600', 'kind': 'WARN', 'result': '5809 is PMC · ETIC 30 Nov / 2300'},
+      {'row': '11', 'date': '3 Dec', 'sortie': 'PHTM39', 'tail': '5801', 'to': '1000', 'land': '1230', 'kind': 'NEW', 'result': 'New'},
+      {'row': '12', 'date': '3 Dec', 'sortie': 'PHTM40', 'tail': '5823', 'to': '1300', 'land': '1600', 'kind': 'NEW', 'result': 'New'},
+      {'row': '13', 'date': '4 Dec', 'sortie': 'PHTM41', 'tail': '5817', 'to': '1000', 'land': '1230', 'kind': 'NEW', 'result': 'New'},
+      {'row': '14', 'date': '4 Dec', 'sortie': 'PHTM42', 'tail': '5838', 'to': '1300', 'land': '1600', 'kind': 'NEW', 'result': 'New'},
+      {'row': '15', 'date': '5 Dec', 'sortie': 'PHTM43', 'tail': '5831', 'to': '1000', 'land': '1230', 'kind': 'NEW', 'result': 'New'},
+      {'row': '16', 'date': '5 Dec', 'sortie': 'PHTM44', 'tail': '5850', 'to': '2200', 'land': '0100 +1', 'kind': 'NEW', 'result': 'New · lands next day'}
+    ];
+    const KIND = { New: 'NEW', Changed: 'CHANGED', Warning: 'WARN', Skipped: 'SKIP' };
+    // Saved edits per row; edited rows are re-checked (a fixed tail number un-skips the row).
+    const FIELDS = ['date', 'sortie', 'tail', 'to', 'land'];
+    const KNOWN = ['5751', '5753', '5759', '5763', '5771', '5776', '5789', '5795', '5801', '5809', '5817', '5823', '5831', '5838', '5844', '5850', '5702', '5706', '5710', '5714', '5718', '5722', '5726', '5730', '5734', '5738', '5742', '5746', '5774', '5778', '5782', '5786', '0041', '0044', '0047', '0051', '0055', '0058', '0062', '0066', '0069', '0073', '0075', '0078', '0081', '0084', '0088', '0091', '4471', '4474', '4477', '4480', '4482', '4485', '4488', '4490', '4493', '4496', '4499', '4502', '4505', '4508', '4511', '4514'];
+    const edits = this.state.edits || {};
+    const editRow = this.state.editRow;
+    const draft = this.state.draft || {};
+    const eff = rawData.map((r) => {
+      const e = edits[r.row] || {};
+      const cur = {};
+      FIELDS.forEach((f) => { cur[f] = e[f] !== undefined ? e[f] : r[f]; });
+      const changed = FIELDS.some((f) => cur[f] !== r[f]);
+      let kind = r.kind, result = r.result;
+      if (changed) {
+        if (!KNOWN.includes(cur.tail)) { kind = 'SKIP'; result = 'Skipped · unknown tail ' + cur.tail; }
+        else if (r.kind === 'SKIP') { kind = 'NEW'; result = 'New · edited'; }
+        else { result = r.result + ' · edited'; }
+      }
+      return { ...r, ...cur, base: r, kind, result };
+    });
+    const data = eff;
+    const count = (k) => data.filter((r) => r.kind === k).length;
+    const sel = this.state.sel || [];
+    const chipCounts = { All: data.length, New: count('NEW'), Changed: count('CHANGED'), Warning: count('WARN'), Skipped: count('SKIP') };
+    const chipList = ['All', 'New', 'Changed', 'Warning', 'Skipped'].map((l) => {
+      const on = l === 'All' ? sel.length === 0 : sel.includes(l);
+      return {
+        text: (on && l !== 'All' ? '✓ ' : '') + l, on, count: chipCounts[l],
+        countColor: on ? '#162188' : '#666666',
+        color: on ? '#3347ff' : '#111111', bg: on ? '#e9f2ff' : '#ffffff', border: on ? '2px solid #3347ff' : '1px solid #dddddd',
+        toggle: () => this.setState({ sel: l === 'All' ? [] : (on ? sel.filter((x) => x !== l) : sel.concat([l])) })
+      };
+    });
+    const sort = this.state.sort || 'row';
+    const ORDER = {
+      attention: { SKIP: 0, WARN: 1, CHANGED: 2, NEW: 3 },
+      new: { NEW: 0, CHANGED: 1, WARN: 2, SKIP: 3 }
+    };
+    const offMap = this.state.off || {};
+    const rows = data
+      .filter((r) => sel.length === 0 || sel.some((l) => KIND[l] === r.kind))
+      .slice()
+      .sort((a, b) => sort === 'row' ? (+a.row - +b.row) : (ORDER[sort][a.kind] - ORDER[sort][b.kind]) || (+a.row - +b.row))
+      .map((r) => {
+        const skip = r.kind === 'SKIP';
+        const on = !skip && !offMap[r.row];
+        const editing = editRow === r.row;
+        const fields = {};
+        FIELDS.forEach((f) => {
+          const v = editing ? (draft[f] !== undefined ? draft[f] : r[f]) : r[f];
+          const diff = v !== r.base[f];
+          fields[f] = {
+            v,
+            hl: diff ? 'inset 0 0 0 2px #ffce4f' : 'none',
+            bg: diff ? '#fff3d6' : 'transparent',
+            set: (ev) => this.setState({ draft: { ...draft, [f]: ev.target.value } })
+          };
+        });
+        return {
+          ...r, ...fields, text: R[r.kind][0], bg: R[r.kind][1], skip, on,
+          boxOpacity: skip ? 0.4 : 1,
+          editing, viewing: !editing,
+          edit: () => { const d = {}; FIELDS.forEach((f) => { d[f] = r[f]; }); this.setState({ editRow: r.row, draft: d }); },
+          save: () => this.setState({ edits: { ...edits, [r.row]: { ...draft } }, editRow: null, draft: {} }),
+          cancel: () => this.setState({ editRow: null, draft: {} }),
+          toggle: () => this.setState({ off: { ...offMap, [r.row]: on } })
+        };
+      });
+    // "All" applies to the rows currently shown; skipped rows can't be imported.
+    const shownIds = rows.filter((r) => !r.skip).map((r) => r.row);
+    const allOn = shownIds.length > 0 && shownIds.every((id) => !offMap[id]);
+    const toggleAll = () => {
+      const next = { ...offMap };
+      shownIds.forEach((id) => { next[id] = allOn; });
+      this.setState({ off: next });
+    };
+    const picked = data.filter((r) => r.kind !== 'SKIP' && !offMap[r.row]).length;
+    const matches = this.state.tpl === '41';
+    return {
+      rows,
+      allOn,
+      toggleAll,
+      importLabel: 'Import ' + picked + (picked === 1 ? ' Sortie' : ' Sorties'),
+      importOff: !matches || picked === 0,
+      chipList,
+      sort,
+      setSort: (e) => this.setState({ sort: e.target.value }),
+      summary: data.length + ' rows read · ' + count('NEW') + ' new · ' + count('CHANGED') + ' changed · ' + count('WARN') + ' warning · ' + count('SKIP') + ' skipped' + (rows.length < data.length ? ' · showing ' + rows.length : ''),
+      tpl: this.state.tpl,
+      setTpl: (e) => this.setState({ tpl: e.target.value }),
+      matches,
+      mismatch: !matches
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* SC Tech Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --sc-blue-dark: #162188; /* Darkest step of the brand blue ramp (sc_blue_dark); `link-hover`. White text on it 13.07:1. */
+  --sc-blue: #2b39cd; /* Brand base: links and dark accents; `accent-primary-down` (hover and press). As text 8.17:1 on `sc-surface`, 7.17:1 on `sc-bg`. */
+  --sc-blue-light: #3347ff; /* UI primary: primary-button fill, nav bar, section labels, 2px active input border, step dots. White text on it 6.02:1; as text 6.02:1 on `sc-surface`, 5.29:1 on `sc-bg`. */
+  --sc-blue-lighter: #6a9dff; /* Secondary-button and pending-card stroke (`stroke-secondary-button`). 2.67:1 on `sc-surface`, below the 3:1 floor for a control border; source value kept exact. */
+  --sc-blue-tint: #e9f2ff; /* Selected-row background (`surface-selected`), info banner and entity-card tint, icon chip. `sc-info-text` on it 8.66:1. */
+  --sc-gold: #ffce4f; /* Scanner viewfinder status text and highlight outlines only, never buttons. Text on `sc-camera-bg` 11.35:1. */
+  --sc-bg: #f0f0f0; /* App background behind white cards (backgroundLight1). */
+  --sc-surface: #ffffff; /* Card, input and button-footer surface. */
+  --sc-ink: #111111; /* Body text on `sc-surface` (18.88:1) and `sc-bg` (16.57:1). */
+  --sc-ink-2: #666666; /* Secondary and caption text on `sc-surface` (5.74:1) and `sc-bg` (5.04:1). */
+  --sc-ink-3: #999999; /* Tertiary text: placeholders, inactive step numbers, empty-state labels. 2.85:1 on `sc-surface` and 2.50:1 on `sc-bg`, below 4.5:1 for text; source value kept exact, so keep it off text that must be read. */
+  --sc-border: #dddddd; /* 1px input and control stroke (`stroke-input`). 1.36:1 on `sc-surface`, below the 3:1 floor for a control border; source value kept exact. */
+  --sc-border-soft: #f3f3f3; /* Hairline dividers between rows inside cards. */
+  --sc-camera-bg: #1b1d26; /* Scanner viewfinder surround; `sc-gold` text on it 11.35:1. */
+  --sc-success: #2c6e31; /* Pass / IN: IN badge text, done step dot, pass toggle. 6.21:1 on `sc-surface`; 3.87:1 on `sc-success-tint` (badge text, below 4.5:1; source pair kept exact). */
+  --sc-success-tint: #bcd682; /* IN badge background under `sc-success`. */
+  --sc-danger: #c62828; /* Fail / blocked / accident: destructive button fill (white text 5.62:1), blocking banner, danger nav bar, fail toggle, BLOCKED badge text. 5.62:1 on `sc-surface`, 4.92:1 on `sc-danger-tint`. */
+  --sc-danger-tint: #fdecea; /* BLOCKED badge background under `sc-danger`. */
+  --sc-warning: #b26a00; /* Maintenance approaching: safety tag. 4.24:1 on `sc-surface` and 3.84:1 on `sc-warning-tint`, below 4.5:1 for text; source value kept exact. */
+  --sc-warning-tint: #fff3d6; /* Warning banner, MAINT DUE badge and safety-tag background; search-match highlight. */
+  --sc-out-text: #8a4a00; /* OUT badge text on `sc-out-tint` (5.53:1). */
+  --sc-out-tint: #ffe2c4; /* OUT badge background under `sc-out-text`. */
+  --sc-maint-text: #7a5200; /* MAINT DUE badge and warning-banner text on `sc-warning-tint` (6.28:1). */
+  --sc-neutral: #757575; /* N/A state of the checklist toggle; 4.61:1 on `sc-surface`. */
+  --sc-info-text: #1c3a9e; /* Info-banner text on `sc-blue-tint` (8.66:1). */
+  --surface-app: var(--sc-bg); /* Alias: app background. */
+  --surface-card: var(--sc-surface); /* Alias: card, input and footer surface. */
+  --surface-selected: var(--sc-blue-tint); /* Alias: selected-row and pending-card background. */
+  --text-body: var(--sc-ink); /* Alias: body text on `surface-card` and `surface-app`. */
+  --text-secondary: var(--sc-ink-2); /* Alias: caption and secondary text on `surface-card` and `surface-app`. */
+  --text-tertiary: #6d6d6d; /* Alias: placeholders, inactive labels and empty-state text. Now resolves to sc-ink-2 (#666666, 5.74:1 on surface-card, 5.04:1 on surface-app) so it passes 4.5:1. sc-ink-3 is kept for decorative use only. */
+  --text-on-primary: #ffffff; /* White text on `accent-primary` (6.02:1) and on `sc-danger` (5.62:1). */
+  --accent-primary: var(--sc-blue-light); /* Alias: primary actions, section labels, active borders. */
+  --accent-primary-down: var(--sc-blue); /* Alias: hover and press state of primary actions. */
+  --stroke-input: var(--sc-border); /* Alias: 1px input stroke; active input uses 2px `accent-primary`. */
+  --stroke-secondary-button: var(--sc-blue-lighter); /* Alias: outline-button stroke. */
+  --link: var(--sc-blue); /* Alias: link text on `surface-card` and `surface-app`. */
+  --link-hover: var(--sc-blue-dark); /* Alias: link hover. */
+  --overlay-scrim: rgba(16, 18, 35, 0.5); /* Scrim behind web modals, under the `radius-modal` card with `shadow-modal`. */
+  --sc-partial: #ffcc00; /* Partly done (FOM partial count). Dot and stripe only, never text: a 2px stripe or dot, not a label. Keep the label text in `text-body`. */
+  --status-action: var(--sc-blue-light); /* Semantic: a tap goes somewhere or does something. Primary buttons, links to act, the active tab. Same meaning in every module. */
+  --status-confirmed: var(--sc-success); /* Semantic: done and matching what was expected (FOM counted = expected, TNB pass / IN). Badge text, dot or stripe. */
+  --status-partial: var(--sc-partial); /* Semantic: started but not complete (FOM 1 of 2 counted). Dot or stripe only. */
+  --status-attention: #a36000; /* Semantic: due, overdue or unexpected but not failed (FOM inventory required, unexpected item, TNB maintenance approaching). Icon, badge or stripe; text uses `sc-maint-text` on `sc-warning-tint`. */
+  --status-critical: #c62828; /* Semantic: error, failed, blocked, or a destructive action. Only this red means error or critical in any module. Destructive buttons use it with `text-on-primary`. */
+  --status-inactive: var(--sc-neutral); /* Semantic: inactive, disabled or unavailable. Grey in every module. Inactive records, disabled controls, unavailable actions. Never red. */
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.3); /* Modals and the FilterSelect dropdown menu; no other surface has a shadow. */
+}
+:root {
+  --screen-padding-regular: 24px; /* Screen padding on tablet and desktop. */
+  --screen-padding-compact: 14px; /* Screen padding on phone. */
+  --card-gap-regular: 16px; /* Gap between cards on tablet and desktop. */
+  --card-gap-compact: 10px; /* Gap between cards on phone. */
+  --row-padding-v: 13px; /* Vertical padding of a list row. */
+  --row-padding-h: 18px; /* Horizontal padding of a list row. */
+  --min-hit-target: 44px; /* Minimum touch target: toggles, secondary and row-action buttons. */
+  --radius-card: 10px; /* Cards, rows, banners. */
+  --radius-button: 8px; /* Buttons, inputs, photo tiles. */
+  --radius-chip: 6px; /* Chips, badges, toggle segments. */
+  --radius-modal: 14px; /* Web modals. */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-type-display-value: 700 40px/1.1 var(--font-ui); /* Odometer and other big numbers. */
+  --text-type-title-lg: 600 22px/1.2 var(--font-ui); /* Card titles. */
+  --text-type-nav-title: 600 17px/1.2 var(--font-ui); /* Nav bar title. */
+  --text-type-body: 600 15px/1.35 var(--font-ui); /* List rows and body text. */
+  --text-type-caption: 400 13.5px/1.45 var(--font-ui); /* Secondary text in `text-secondary`. */
+  --text-type-section-label: 600 13px/1.2 var(--font-ui); /* Uppercase section labels in `accent-primary`. */
+  --text-type-button: 600 17px/1 var(--font-ui); /* Primary and secondary buttons. */
+  --text-type-button-sm: 600 13px/1 var(--font-ui); /* Compact row actions and status badges. */
+}
+.type-display-value {
+  font-family: var(--font-ui);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.type-title-lg {
+  font-family: var(--font-ui);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-nav-title {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-body {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-caption {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.type-section-label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-button {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.type-button-sm {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0;
+}

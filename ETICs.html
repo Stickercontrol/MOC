@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · ETICs</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">SSgt J. Ramirez</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<main style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600;">ETICs</h1>
+<span style="font-size: 13.5px; color: #666666;">Wed 25 Nov 2026 · Julian 26329 · Week of Mon 23 Nov</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+<a href="EticArchive.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box;">ETIC Archive</a>
+<button type="button" onClick="{{addEtic}}" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; border: 0; background: #3347ff; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">＋ Add ETIC</button>
+</div>
+</div>
+
+<sc-if value="{{hasOverdue}}" hint-placeholder-val="{{true}}">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="warning" title="{{overdueTitle}}" detail="Edit the ETIC, mark the item complete, or log the status change."></x-import>
+</sc-if>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.FilterBar" placeholder="Search tail, item, JCN or LOC" query="{{query}}" on-query-change="{{setQuery}}"></x-import>
+<div role="group" aria-label="Filters · select one or more" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{chipList}}" as="k" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{k.on}}" onClick="{{k.toggle}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; cursor: pointer; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; color: {{k.color}}; background: {{k.bg}}; border: {{k.border}};"><span style="font-weight: 600;">{{k.text}} -</span><span style="font-weight: 600; color: {{k.countColor}};">{{k.count}}</span></button>
+</sc-for>
+</div>
+
+<section style="background: #ffffff; border-radius: 10px; overflow-x: auto;">
+<div style="padding: 14px 18px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Open items</span>
+<span style="font-size: 13.5px; color: #666666;">{{openSummary}}</span>
+<span style="margin-left: auto; display: flex; gap: 12px;"><button type="button" onClick="{{openAll}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #2b39cd; cursor: pointer;">Expand All</button><button type="button" onClick="{{closeAll}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #2b39cd; cursor: pointer;">Collapse All</button></span>
+</div>
+<table style="border-collapse: collapse; font-size: 13.5px; width: 100%; min-width: 1360px;">
+<thead>
+<tr style="text-align: left; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">
+<th style="padding: 13px 12px 13px 18px;">A####</th>
+<th style="padding: 13px 12px;">LOC</th>
+<th style="padding: 13px 12px;">Status</th>
+<th style="padding: 13px 12px;">Type</th>
+<th style="padding: 13px 12px;">Item</th>
+<th style="padding: 13px 12px;">JCN</th>
+<th style="padding: 13px 12px;">ETIC</th>
+<th style="padding: 13px 12px;">Time left</th>
+<th style="padding: 13px 12px;">Sets aircraft ETIC</th>
+<th style="padding: 13px 12px;">Revised</th>
+<th style="padding: 13px 18px 13px 12px;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #dddddd; background: {{g.bg}};">
+<td style="padding: 4px 12px 4px 8px; white-space: nowrap;"><button type="button" aria-expanded="{{g.open}}" onClick="{{g.toggle}}" aria-label="Show items for {{g.tail}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; border: 0; background: transparent; font: inherit; cursor: pointer;"><span aria-hidden="true" style="display: inline-block; width: 18px; font-size: 17px; color: #3347ff; transform: {{g.rot}};">▾</span><span style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; font-weight: 600; color: #2b39cd;">{{g.tail}}</span></button></td>
+<td style="padding: 10px 12px; font-weight: 600;">{{g.loc}}</td>
+<td style="padding: 10px 12px;"><span style="display: inline-block; padding: 3px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{g.badgeText}}; background: {{g.badgeBg}};">{{g.status}}</span></td>
+<td></td>
+<td style="padding: 10px 12px; color: #666666;">{{g.summary}}</td>
+<td></td>
+<td style="padding: 10px 12px; white-space: nowrap;"><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px;"><span style="font-weight: 600;">{{g.eticTxt}}</span><span style="font-size: 13px; color: #666666;">Aircraft ETIC</span></span></td>
+<td style="padding: 10px 12px; white-space: nowrap;"><span style="display: inline-block; padding: 3px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{g.leftText}}; background: {{g.leftBg}};">{{g.left}}</span></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
+<tr style="border-top: 1px solid #f3f3f3; box-shadow: {{r.shadow}};">
+<td></td>
+<td></td>
+<td></td>
+<td style="padding: 10px 12px;"><span style="display: inline-block; width: 28px; padding: 3px 0; border-radius: 6px; text-align: center; font-size: 13px; font-weight: 600; background: {{r.kindBg}};">{{r.kind}}</span></td>
+<td style="padding: 10px 12px; max-width: 320px;">{{r.text}}<sc-if value="{{r.hasTag}}" hint-placeholder-val="{{false}}"><span style="display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #7a5200; background: #fff3d6;">{{r.tag}}</span></sc-if></td>
+<td style="padding: 10px 12px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px;">{{r.jcn}}</td>
+<td style="padding: 10px 12px; white-space: nowrap;"><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 3px;"><span style="font-weight: 600;">{{r.eticTxt}}</span><sc-if value="{{r.ctrl}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #7a5200; box-shadow: inset 0 0 0 2px #ffce4f;">AIRCRAFT ETIC</span></sc-if></span></td>
+<td style="padding: 10px 12px; white-space: nowrap;"><span style="display: inline-block; padding: 3px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{r.leftText}}; background: {{r.leftBg}};">{{r.left}}</span></td>
+<td style="padding: 4px 12px;"><button type="button" aria-pressed="{{r.counts}}" onClick="{{r.toggleCounts}}" style="min-height: 44px; min-width: 132px; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: {{r.cColor}}; background: {{r.cBg}}; border: {{r.cBorder}};">{{r.countsText}}</button></td>
+<td style="padding: 10px 12px; white-space: nowrap; color: #666666;">{{r.revised}}</td>
+<td style="padding: 4px 18px 4px 12px; white-space: nowrap;"><span style="display: flex; gap: 6px;"><x-import component-from-global-scope="SCTechDesignSystem_9f6dac.RowActionButton" on-click="{{r.edit}}">Edit</x-import><x-import component-from-global-scope="SCTechDesignSystem_9f6dac.RowActionButton" on-click="{{r.complete}}">Complete</x-import></span></td>
+</tr>
+</sc-for>
+</sc-if>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 24px 18px; font-size: 15px; color: #666666;">No open ETICs match these filters.</p>
+</sc-if>
+</section>
+
+<section style="background: #ffffff; border-radius: 10px; overflow-x: auto;">
+<button type="button" aria-expanded="{{doneSec.open}}" onClick="{{doneSec.toggle}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px; border: 0; background: transparent; font: inherit; cursor: pointer; text-align: left;">
+<span aria-hidden="true" style="display: inline-block; width: 20px; text-align: center; font-size: 17px; color: #3347ff; transform: {{doneSec.rot}};">▾</span>
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Completed today</span>
+<span style="font-size: 13.5px; color: #666666;">{{doneSec.summary}}</span>
+</button>
+<sc-if value="{{doneSec.open}}" hint-placeholder-val="{{true}}">
+<table style="border-collapse: collapse; font-size: 13.5px; width: 100%; min-width: 1100px;">
+<thead>
+<tr style="text-align: left; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase; border-top: 1px solid #dddddd;">
+<th style="padding: 13px 12px 13px 18px;">A####</th>
+<th style="padding: 13px 12px;">Type</th>
+<th style="padding: 13px 12px;">Item</th>
+<th style="padding: 13px 12px;">ETIC</th>
+<th style="padding: 13px 12px;">Actual completion</th>
+<th style="padding: 13px 12px;">Result</th>
+<th style="padding: 13px 12px;">Completed by</th>
+<th style="padding: 13px 18px 13px 12px;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{doneRows}}" as="d" hint-placeholder-count="2">
+<tr style="border-top: 1px solid #f3f3f3;">
+<td style="padding: 10px 12px 10px 18px;"><a href="AircraftHistory.html" style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; font-weight: 600;">{{d.tail}}</a></td>
+<td style="padding: 10px 12px;"><span style="display: inline-block; width: 28px; padding: 3px 0; border-radius: 6px; text-align: center; font-size: 13px; font-weight: 600; background: {{d.kindBg}};">{{d.kind}}</span></td>
+<td style="padding: 10px 12px; max-width: 360px;">{{d.text}}</td>
+<td style="padding: 10px 12px; white-space: nowrap;">{{d.eticTxt}}</td>
+<td style="padding: 10px 12px; white-space: nowrap; font-weight: 600;">{{d.doneTxt}}</td>
+<td style="padding: 10px 12px; white-space: nowrap;"><span style="display: inline-block; padding: 3px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{d.resText}}; background: {{d.resBg}};">{{d.result}}</span></td>
+<td style="padding: 10px 12px; white-space: nowrap; font-weight: 600;">{{d.by}}</td>
+<td style="padding: 4px 18px 4px 12px;"><x-import component-from-global-scope="SCTechDesignSystem_9f6dac.RowActionButton" on-click="{{d.reopen}}">Reopen</x-import></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{doneEmpty}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 16px 18px 20px; font-size: 15px; color: #666666;">Nothing completed today.</p>
+</sc-if>
+</sc-if>
+</section>
+<span style="font-size: 13.5px; color: #666666;">Each aircraft row shows its aircraft ETIC (the latest open item set to count toward status); select ▾ to show or hide its items. Complete records the actual completion date and time; Reopen deletes it and puts the item back in the open list. Completed items move to the ETIC Archive at the end of the day.</span>
+</main>
+<sc-if value="{{modal.open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(16, 18, 35, 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box;">
+<div role="dialog" aria-modal="true" aria-label="{{modal.title}}" style="width: 100%; max-width: 800px; max-height: calc(100vh - 120px); position: sticky; top: 96px; background: #ffffff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column;">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #eeeeee;">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700;">{{modal.title}}</h2>
+<button type="button" onClick="{{modal.cancel}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; background: transparent; font: inherit; font-size: 17px; color: #666666; cursor: pointer;">✕</button>
+</div>
+<div style="padding: 20px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; overflow-y: auto;">
+<sc-for list="{{modal.fields}}" as="f" hint-placeholder-count="6">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; grid-column: {{f.wide}};">{{f.label}}
+<input value="{{f.value}}" onChange="{{f.set}}" placeholder="{{f.hint}}" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid #eeeeee;">
+<button type="button" onClick="{{modal.cancel}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Cancel</button>
+<button type="button" onClick="{{modal.save}}" style="height: 52px; padding: 0 24px; border-radius: 8px; border: 0; background: #3347ff; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">{{modal.saveLabel}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.t0 = Date.now();
+    this.state = { sel: [], query: '', itm: {} };
+  }
+  renderVals() {
+    // In-page popup: add or edit a record without leaving the page. Saved changes live in state.store[table].
+    const M = this.state.modal || null;
+    const tbl = (name) => (this.state.store || {})[name] || { edits: {}, added: [] };
+    const openModal = (cfg) => this.setState({ modal: cfg });
+    const modal = M ? {
+      open: true,
+      title: M.title,
+      saveLabel: M.saveLabel || 'Save',
+      fields: M.fields.map((f) => ({
+        label: f.label,
+        hint: f.hint || '',
+        wide: f.wide ? 'span 2' : 'span 1',
+        value: M.values[f.key] === undefined ? '' : M.values[f.key],
+        set: (e) => this.setState({ modal: { ...M, values: { ...M.values, [f.key]: e.target.value } } })
+      })),
+      cancel: () => this.setState({ modal: null }),
+      save: () => {
+        const st = this.state.store || {};
+        const t = st[M.table] || { edits: {}, added: [] };
+        const next = (M.key === null || M.key === undefined)
+          ? { ...t, added: [{ ...M.values, _id: 'n' + Date.now() + '-' + t.added.length }].concat(t.added) }
+          : { ...t, edits: { ...t.edits, [M.key]: { ...(t.edits[M.key] || {}), ...M.values } } };
+        this.setState({ modal: null, store: { ...st, [M.table]: next } });
+      }
+    } : { open: false, fields: [] };
+    // Saved records first (newest on top), then the sample data, with any edits merged in.
+    const merged = (name, list, idOf) => {
+      const t = tbl(name);
+      const all = t.added.map((a) => ({ ...a, _new: true })).concat(list.map((x) => ({ ...x, _id: idOf(x) })));
+      return all.map((x) => t.edits[x._id] ? { ...x, ...t.edits[x._id], _edited: true } : x);
+    };
+    const TAG = (x) => x._new ? 'New' : x._edited ? 'Edited' : '';
+    const PAL = { FMC: ['#2c6e31', '#bcd682'], PMC: ['#7a5200', '#fff3d6'], NMC: ['#c62828', '#fdecea'] };
+    const kind = (s) => { const u = String(s).toUpperCase(); return u.startsWith('FMC') ? 'FMC' : u.startsWith('PMC') ? 'PMC' : 'NMC'; };
+    const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const pad = (n) => String(n).padStart(2, '0');
+    // Mockup "now" is Wed 25 Nov 2026 1530 local; the clock runs forward in real time from page open, and a completion is stamped with it.
+    const now = new Date(2026, 10, 25, 15, 30);
+    const stamp = () => { const t = new Date(new Date(2026, 10, 25, 15, 30).getTime() + Math.max(0, Date.now() - (this.t0 || Date.now()))); return [t.getFullYear(), t.getMonth(), t.getDate(), t.getHours(), t.getMinutes()]; };
+    const Mon = (i) => MON[i].charAt(0) + MON[i].slice(1).toLowerCase();
+    const showAt = (a) => a[2] + ' ' + Mon(a[1]) + ' / ' + pad(a[3]) + pad(a[4]);
+    const AC = {
+      '5753': { loc: 'E30', status: 'NMCMC' }, '0047': { loc: 'XC', status: 'PMCBF' }, '5844': { loc: 'E29', status: 'PMCBF' },
+      '5809': { loc: 'E34', status: 'PMCMG' }, '5782': { loc: 'E25', status: 'NMCMC' }, '0078': { loc: '1000', status: 'NMCBB' },
+      '5789': { loc: 'E33', status: 'NMCMD' }, '4496': { loc: '1001', status: 'NMCBB' }, '5706': { loc: 'E24', status: 'NMCSE' },
+      '4485': { loc: 'E9', status: 'FMC' }
+    };
+    // Items: one line per discrepancy or part, each with its own ETIC. "PTS + n" is read as n days from today.
+    const ITEMS = [
+      { id: '5753m', tail: '5753', kind: 'M', text: 'WEIGHT AND BALANCE UPDATE REQUIRED', jcn: '263252245001', etic: '25 Nov / 1300', counts: true, revised: '1200 → 1300 today' },
+      { id: '5753a', tail: '5753', kind: 'M', text: 'FUEL QTY IND ERRATIC #2 TANK', jcn: '263300101001', etic: '25 Nov / 1800', counts: true },
+      { id: '5753b', tail: '5753', kind: 'M', text: 'CARGO FLOOD LIGHT INOP', jcn: '263300117001', etic: '28 Nov / 1200', counts: false },
+      { id: '0047m', tail: '0047', kind: 'M', text: 'TOP IR/LW SENSOR FAIL', jcn: '263160375001', etic: '27 Nov / 2350', counts: true },
+      { id: '0047s', tail: '0047', kind: 'S', text: 'EW PROCESSOR FAIL T/S TO BAD LRU-2', jcn: '263160377001', etic: 'PTS + 2', counts: true },
+      { id: '5844m', tail: '5844', kind: 'M', text: 'WEAPONS PYLONS REMOVED', jcn: '263275526001', etic: '30 Nov / 1200', counts: true },
+      { id: '5844s', tail: '5844', kind: 'S', text: 'PRD RWR FAIL, HARD AND SOFT PANEL RESET WERE UNSUCCESSFUL', jcn: '263293232001', etic: 'PTS + 4', counts: true },
+      { id: '5809m', tail: '5809', kind: 'M', text: 'VHF #2 READS INVALID CIK UPON POWER-ON', jcn: '263245698001', etic: '30 Nov / 2300', counts: true },
+      { id: '5782m', tail: '5782', kind: 'M', text: "#2 ENG REQ'S RMVL FOR MOUNT CONE AND TRUSS MOUNT INSP", jcn: '263285695001', etic: '1 Dec / 2300', counts: true },
+      { id: '5782s', tail: '5782', kind: 'S', text: 'ENG MOUNT CONE BOLTS (4 EA)', jcn: '263285695002', etic: 'PTS + 8', counts: true },
+      { id: '0078m', tail: '0078', kind: 'M', text: 'PHASE A INSP', jcn: '263200900001', etic: '2 Dec / 1601', counts: true },
+      { id: '0078s', tail: '0078', kind: 'S', text: "RH SPINNER COVER DAMAGED BEYOND REPAIR REQ'S R2", jcn: '263255850001', etic: 'PTS + 3', counts: true },
+      { id: '0078a', tail: '0078', kind: 'M', text: 'AFT CARGO DOOR SEAL REPLACEMENT', jcn: '263255851001', etic: '29 Nov / 1500', counts: false },
+      { id: '5789m', tail: '5789', kind: 'M', text: 'WEIGHT AND BALANCE UPDATE REQUIRED', jcn: '263212145003', etic: '3 Dec / 2300', counts: true },
+      { id: '4496m', tail: '4496', kind: 'M', text: '720 HOUR INSPECTION IN-PROGRESS', jcn: '263228138001', etic: '7 Dec / 1800', counts: true },
+      { id: '4496s', tail: '4496', kind: 'S', text: 'TAIL WHEEL LOCK PIN BROKEN', jcn: '263287739001', etic: 'PTS + 2', counts: true },
+      { id: '5706s', tail: '5706', kind: 'S', text: "ECBU #9 REQ'S R2", jcn: '263284514001', etic: 'PTS + 5', counts: true },
+      { id: '5706a', tail: '5706', kind: 'M', text: 'ECBU R2 INSTALL AND OPS CHECK', jcn: '263284514002', etic: '1 Dec / 1600', counts: true },
+      // Completed earlier today
+      { id: '5844c', tail: '5844', kind: 'M', text: 'BORESIGHT CHECK, NOSE SENSOR', jcn: '263290455001', etic: '25 Nov / 1000', counts: true, doneAt: [2026, 10, 25, 9, 40], by: 'KO' },
+      { id: '4485c', tail: '4485', kind: 'M', text: '#3 MLG TIRE CHANGE', jcn: '263290470001', etic: '25 Nov / 0800', counts: true, doneAt: [2026, 10, 25, 9, 15], by: 'MP' }
+    ];
+    const eticAt = (t) => {
+      const u = String(t || '').toUpperCase();
+      const p = u.match(/PTS\s*\+\s*(\d+)/);
+      if (p) return new Date(2026, 10, 25 + parseInt(p[1], 10), 23, 59);
+      const m = u.match(/(\d{1,2})\s*([A-Z]{3})\D*(\d{2})(\d{2})/);
+      if (m && MON.indexOf(m[2]) >= 0) return new Date(2026, MON.indexOf(m[2]), +m[1], +m[3], +m[4]);
+      return null;
+    };
+    const eticTxt = (t) => { const d = eticAt(t); return /PTS/i.test(String(t)) && d ? t + ' · ' + d.getDate() + ' ' + Mon(d.getMonth()) : (t || '—'); };
+    const FIELDS = [
+      { key: 'tail', label: 'Tail (A####)', hint: '5753' },
+      { key: 'kind', label: 'Type (M or S)', hint: 'M = maintenance, S = supply' },
+      { key: 'text', label: 'Item', hint: 'Discrepancy or part', wide: true },
+      { key: 'jcn', label: 'JCN', hint: '263252245001' },
+      { key: 'etic', label: 'ETIC (DD Mon / HHMM or PTS + n)', hint: '27 Nov / 2350' }
+    ];
+    const itm = this.state.itm || {};
+    const setItm = (id, patch) => this.setState({ itm: { ...itm, [id]: { ...(itm[id] || {}), ...patch } } });
+    const span = (mins) => { const a = Math.abs(mins); const d = Math.floor(a / 1440), h = Math.floor((a % 1440) / 60), m = a % 60; return d > 0 ? d + ' d ' + h + ' hr' : h + ' hr ' + m + ' min'; };
+    const all = merged('etic', ITEMS, (x) => x.id).map((x) => {
+      const st = itm[x._id] || {};
+      const kd = String(x.kind || 'M').trim().toUpperCase().startsWith('S') ? 'S' : 'M';
+      const ac = AC[x.tail] || { loc: '', status: 'NMC' };
+      const at = eticAt(x.etic);
+      const origAt = x._orig ? eticAt(x._orig) : null;
+      return {
+        ...x, kind: kd, loc: ac.loc, status: ac.status, at,
+        counts: st.counts === undefined ? x.counts !== false : st.counts,
+        doneAt: st.doneAt !== undefined ? st.doneAt : (x.doneAt || null),
+        by: st.by !== undefined ? st.by : (x.by || ''),
+        revised: x._edited && x._orig && x._orig !== x.etic ? x._orig + ' → ' + x.etic : (x.revised || '')
+      };
+    });
+    // Aircraft ETIC per tail: the latest open item that counts.
+    const ctrlId = {};
+    all.forEach((x) => {
+      if (x.doneAt || !x.counts || !x.at) return;
+      const cur = all.find((y) => y._id === ctrlId[x.tail]);
+      if (!cur || x.at > cur.at) ctrlId[x.tail] = x._id;
+    });
+    const open = all.filter((x) => !x.doneAt).map((x) => {
+      const mins = x.at ? Math.round((x.at - now) / 60000) : 0;
+      const bucket = !x.at ? 'Later' : mins < 0 ? 'Overdue' : mins <= 72 * 60 ? 'Next 72 Hrs' : 'Later';
+      return { ...x, mins, bucket };
+    }).sort((a, b) => (a.at || 0) - (b.at || 0));
+    const sel = this.state.sel || [];
+    const OPTS = ['All', 'Overdue', 'Next 72 Hrs', 'Later', 'Sets Aircraft ETIC'];
+    const match = (x, f) => f === 'Sets Aircraft ETIC' ? ctrlId[x.tail] === x._id : x.bucket === f;
+    const chipList = OPTS.map((l) => {
+      const on = l === 'All' ? sel.length === 0 : sel.includes(l);
+      return {
+        text: (on && l !== 'All' ? '✓ ' : '') + l, on, count: l === 'All' ? open.length : open.filter((x) => match(x, l)).length,
+        countColor: on ? '#162188' : '#666666',
+        color: on ? '#3347ff' : '#111111', bg: on ? '#e9f2ff' : '#ffffff', border: on ? '2px solid #3347ff' : '1px solid #dddddd',
+        toggle: () => this.setState({ sel: l === 'All' ? [] : (on ? sel.filter((x) => x !== l) : sel.concat([l])) })
+      };
+    });
+    const q = (this.state.query || '').toLowerCase();
+    const LEFT = { Overdue: ['#c62828', '#fdecea'], 'Next 72 Hrs': ['#7a5200', '#fff3d6'], Later: ['#111111', '#f0f0f0'] };
+    const pick = (x) => ({ tail: x.tail, kind: x.kind, text: x.text, jcn: x.jcn, etic: x.etic, _orig: x._orig || x.etic });
+    const rows = open
+      .filter((x) => sel.length === 0 || sel.some((f) => match(x, f)))
+      .filter((x) => !q || (x.tail + ' ' + x.loc + ' ' + x.text + ' ' + x.jcn).toLowerCase().includes(q))
+      .map((x) => {
+        const k = kind(x.status);
+        const isCtrl = ctrlId[x.tail] === x._id;
+        return {
+          tail: x.tail, loc: x.loc, status: x.status, kind: x.kind, text: x.text, jcn: x.jcn, revised: x.revised,
+          kindBg: x.kind === 'S' ? '#f0f0f0' : '#e9f2ff',
+          eticTxt: eticTxt(x.etic), ctrl: isCtrl,
+          left: !x.at ? '—' : x.mins < 0 ? 'OVERDUE ' + span(x.mins) : span(x.mins),
+          leftText: LEFT[x.bucket][0], leftBg: LEFT[x.bucket][1],
+          badgeText: PAL[k][0], badgeBg: PAL[k][1],
+          shadow: isCtrl ? 'inset 4px 0 0 #ffce4f' : 'none',
+          counts: x.counts, countsText: x.counts ? '✓ Counts' : 'Doesn\'t Count',
+          cColor: x.counts ? '#3347ff' : '#666666', cBg: x.counts ? '#e9f2ff' : '#ffffff', cBorder: x.counts ? '2px solid #3347ff' : '1px solid #dddddd',
+          toggleCounts: () => setItm(x._id, { counts: !x.counts }),
+          tag: TAG(x), hasTag: !!TAG(x),
+          edit: () => openModal({ title: 'Edit ETIC · ' + x.tail, table: 'etic', key: x._id, fields: FIELDS, values: pick(x), saveLabel: 'Save Changes' }),
+          complete: () => setItm(x._id, { doneAt: stamp(), by: 'JR' })
+        };
+      });
+    // One collapsible row per aircraft (showing its aircraft ETIC), with its items underneath.
+    const shut = this.state.shutAc || {};
+    const tailsShown = [];
+    rows.forEach((r) => { if (!tailsShown.includes(r.tail)) tailsShown.push(r.tail); });
+    const groupOf = (t) => {
+      const items = rows.filter((r) => r.tail === t);
+      const ac = AC[t] || { loc: '', status: 'NMC' };
+      const ctrl = all.find((x) => x._id === ctrlId[t]);
+      const mins = ctrl && ctrl.at ? Math.round((ctrl.at - now) / 60000) : null;
+      const bucket = mins === null ? 'Later' : mins < 0 ? 'Overdue' : mins <= 72 * 60 ? 'Next 72 Hrs' : 'Later';
+      const totalOpen = open.filter((x) => x.tail === t);
+      const notCounted = totalOpen.filter((x) => !x.counts).length;
+      const k = kind(ac.status);
+      const on = !shut[t];
+      return {
+        tail: t, loc: ac.loc, status: ac.status, badgeText: PAL[k][0], badgeBg: PAL[k][1],
+        eticTxt: ctrl ? eticTxt(ctrl.etic) : '—',
+        left: mins === null ? '—' : mins < 0 ? 'OVERDUE ' + span(mins) : span(mins),
+        leftText: LEFT[bucket][0], leftBg: LEFT[bucket][1],
+        summary: totalOpen.length + (totalOpen.length === 1 ? ' open item' : ' open items') + (items.length < totalOpen.length ? ' · ' + items.length + ' shown' : '') + (notCounted ? ' · ' + notCounted + ' doesn\'t count' : ''),
+        open: on, rot: on ? 'none' : 'rotate(-90deg)', bg: on ? '#e9f2ff' : '#ffffff',
+        toggle: () => this.setState({ shutAc: { ...shut, [t]: on } }),
+        rows: items, at: ctrl && ctrl.at ? ctrl.at.getTime() : Infinity
+      };
+    };
+    const groups = tailsShown.map(groupOf).sort((a, b) => a.at - b.at);
+    const RES = { met: ['#2c6e31', '#bcd682'], late: ['#c62828', '#fdecea'] };
+    const done = all.filter((x) => x.doneAt).sort((a, b) => new Date(...b.doneAt) - new Date(...a.doneAt));
+    const doneRows = done.map((x) => {
+      const late = x.at ? Math.round((new Date(...x.doneAt) - x.at) / 60000) : 0;
+      const r = late <= 0 ? 'met' : 'late';
+      return {
+        tail: x.tail, kind: x.kind, text: x.text, kindBg: x.kind === 'S' ? '#f0f0f0' : '#e9f2ff',
+        eticTxt: eticTxt(x.etic), doneTxt: showAt(x.doneAt), by: x.by || '—',
+        result: r === 'met' ? 'Met ETIC' : 'Late by ' + span(late), resText: RES[r][0], resBg: RES[r][1],
+        // Reopen deletes the recorded completion time.
+        reopen: () => setItm(x._id, { doneAt: null, by: '' })
+      };
+    });
+    const hidden = this.state.hidden || {};
+    const overdue = open.filter((x) => x.bucket === 'Overdue');
+    const tails = Object.keys(ctrlId);
+    return {
+      groups,
+      empty: rows.length === 0,
+      openAll: () => this.setState({ shutAc: {} }),
+      closeAll: () => this.setState({ shutAc: Object.fromEntries(tailsShown.map((t) => [t, true])) }),
+      openSummary: open.length + ' open items on ' + new Set(open.map((x) => x.tail)).size + ' aircraft · ' + tails.length + ' aircraft ETICs (gold) · ' + open.filter((x) => !x.counts).length + ' items don\'t count',
+      doneRows,
+      doneEmpty: doneRows.length === 0,
+      doneSec: { open: !hidden.done, rot: hidden.done ? 'rotate(-90deg)' : 'none', summary: done.length + (done.length === 1 ? ' item' : ' items') + (hidden.done ? ' · hidden' : ''), toggle: () => this.setState({ hidden: { ...hidden, done: !hidden.done } }) },
+      addEtic: () => openModal({ title: 'Add ETIC', table: 'etic', key: null, fields: FIELDS, values: { kind: 'M' }, saveLabel: 'Add ETIC' }),
+      chipList,
+      hasOverdue: overdue.length > 0,
+      overdueTitle: overdue.length + (overdue.length === 1 ? ' ETIC is overdue: ' : ' ETICs are overdue: ') + overdue.map((x) => x.tail + ' ' + x.text.toLowerCase()).join('; '),
+      query: this.state.query,
+      setQuery: (v) => this.setState({ query: v }),
+      modal
+    };
+  }
+}
+</script>
+</body>
+</html>

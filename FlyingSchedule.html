@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · sortie schedule</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">SSgt J. Ramirez</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<main style="max-width: 1392px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600;">Sortie Schedule</h1>
+<span style="font-size: 13.5px; color: #666666;">Wed 25 Nov 2026 · Julian 26329 · Week of Mon 23 Nov</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+<a href="ImportSchedule.html" style="display: inline-flex; align-items: center; justify-content: center; min-width: 200px; height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; color: #3347ff; background: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box;">Import Schedule</a>
+<a href="ScheduleTemplate.html" style="display: inline-flex; align-items: center; justify-content: center; min-width: 200px; height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; color: #3347ff; background: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none; box-sizing: border-box;">Template Set Up</a>
+</div>
+</div>
+
+<span style="font-size: 13.5px; color: #666666;">24-hour times in {{tzName}} · week starts {{weekStartName}} · <a href="ScheduleTemplate.html" style="font-weight: 600;">Change Settings in Template Set Up</a></span>
+
+<sc-if value="{{byDay}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;">
+<span style="font-size: 13.5px; color: #666666;">Select one or more days · {{daysSummary}}</span>
+<button type="button" onClick="{{pickWeek}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: {{weekBtn.color}}; background: {{weekBtn.bg}}; border: {{weekBtn.border}};">{{weekBtn.text}}</button>
+<button type="button" onClick="{{pickToday}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: #111111; background: #ffffff; border: 1px solid #dddddd;">Today Only</button>
+</div>
+<div style="display: flex; align-items: stretch; gap: 8px;">
+<button type="button" onClick="{{prevWeek}}" aria-label="Previous week" style="flex: 0 0 auto; width: 56px; border: 1px solid #6a9dff; border-radius: 10px; background: #ffffff; color: #3347ff; font: inherit; font-size: 22px; font-weight: 600; cursor: pointer;">‹</button>
+<div role="group" aria-label="Days · select one or more" style="flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<button type="button" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="min-height: 64px; border-radius: 10px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: {{d.border}}; background: {{d.bg}}; color: #111111;">
+<span style="font-size: 13px; font-weight: 600; text-transform: uppercase; color: {{d.labelColor}};">{{d.check}}{{d.dow}}</span>
+<span style="font-size: 17px; font-weight: 600;">{{d.date}}</span>
+<span style="font-size: 13px; color: #666666;">{{d.count}} sorties</span>
+</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{nextWeek}}" aria-label="Next week" style="flex: 0 0 auto; width: 56px; border: 1px solid #6a9dff; border-radius: 10px; background: #ffffff; color: #3347ff; font: inherit; font-size: 22px; font-weight: 600; cursor: pointer;">›</button>
+</div>
+<sc-if value="{{offWeek}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13.5px; color: #666666;">
+<span>Showing week of {{weekLabel}}</span>
+<button type="button" onClick="{{thisWeek}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #2b39cd; cursor: pointer;">Back to This Week</button>
+</div>
+</sc-if>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="warning" title="5809 is PMC and scheduled to fly Wed 25 Nov" detail="Sortie PHTM27 · 73rd Phantoms · scheduled takeoff 1300 local, held on the ground. Ops notified at 1046 local."></x-import>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.FilterBar" placeholder="Search tail, sortie or squadron"></x-import>
+<div role="group" aria-label="Squadrons · select one or more" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{chipList}}" as="k" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{k.on}}" onClick="{{k.toggle}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: {{k.color}}; background: {{k.bg}}; border: {{k.border}};">{{k.text}}</button>
+</sc-for>
+</div>
+<sc-if value="{{showTails}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+<span style="font-size: 13.5px; font-weight: 600; color: #666666; margin-right: 4px;">Aircraft:</span>
+<div role="group" aria-label="Aircraft · select one or more" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{tailChips}}" as="k" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{k.on}}" onClick="{{k.toggle}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; color: {{k.color}}; background: {{k.bg}}; border: {{k.border}};"><span style="font-family: {{k.font}};">{{k.text}}</span><span style="color: {{k.countColor}};">{{k.count}}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="1">
+<section style="background: #ffffff; border-radius: 10px; overflow-x: auto;">
+<button type="button" aria-expanded="{{g.open}}" onClick="{{g.toggle}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px; border: 0; background: transparent; font: inherit; cursor: pointer; text-align: left;">
+<span aria-hidden="true" style="display: inline-block; width: 20px; text-align: center; font-size: 17px; color: #3347ff; transform: {{g.rot}};">▾</span>
+<span style="font-size: 15px; font-weight: 600; color: {{g.labelColor}};">{{g.label}}</span>
+<span style="font-size: 13.5px; color: #666666;">{{g.summary}}</span>
+</button>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{true}}">
+<table style="width: 100%; min-width: 1100px; table-layout: fixed; border-collapse: collapse; font-size: 15px;">
+<thead>
+<tr style="text-align: left; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">
+<th style="padding: 12px 18px; width: 8%;">Tail</th>
+<th style="padding: 12px 12px; width: 9%;">Sortie</th>
+<th style="padding: 12px 12px; width: 9%;">Squadron</th>
+<th style="padding: 12px 12px; width: 10%;">Sched T/O ({{tzSuffix}})</th>
+<th style="padding: 12px 12px; width: 10%;">Sched land ({{tzSuffix}})</th>
+<th style="padding: 12px 12px; width: 10%;">Actual T/O ({{tzSuffix}})</th>
+<th style="padding: 12px 12px; width: 10%;">Actual land ({{tzSuffix}})</th>
+<th style="padding: 12px 12px; width: 9%;">Aircraft</th>
+<th style="padding: 12px 12px; width: 8%;">Source</th>
+<th style="padding: 12px 18px;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #f3f3f3;">
+<td style="padding: 13px 18px;"><a href="AircraftHistory.html" style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-weight: 600;">{{r.tail}}</a></td>
+<td style="padding: 8px 12px; font-weight: 600;"><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px;"><span>{{r.sortie}}</span><sc-if value="{{r.hasHist}}" hint-placeholder-val="{{false}}"><button type="button" aria-expanded="{{r.histOpen}}" aria-label="Show earlier versions of {{r.sortie}}" title="Show earlier versions" onClick="{{r.toggleHist}}" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #2b39cd; cursor: pointer; white-space: nowrap;"><span aria-hidden="true" style="display: inline-block; transform: {{r.histRot}};">▾</span>{{r.histLabel}}</button></sc-if></span></td>
+<td style="padding: 13px 12px; font-weight: 400;">{{r.sq}}</td>
+<td style="padding: 13px 12px; font-weight: 600;">{{r.to}}</td>
+<td style="padding: 13px 12px; font-weight: 600;">{{r.land}}</td>
+<td style="padding: 13px 12px; font-weight: 400;">{{r.ato}}</td>
+<td style="padding: 13px 12px; font-weight: 400;">{{r.aland}}</td>
+<td style="padding: 13px 12px;"><span style="display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{r.badgeText}}; background: {{r.badgeBg}};">{{r.status}}</span></td>
+<td style="padding: 13px 12px; font-size: 13.5px; color: #666666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.src}}</td>
+<td style="padding: 6px 18px; white-space: nowrap;"><x-import component-from-global-scope="SCTechDesignSystem_9f6dac.RowActionButton" on-click="{{r.edit}}">Edit</x-import><sc-if value="{{r.hasTag}}" hint-placeholder-val="{{false}}"><span style="display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #7a5200; background: #fff3d6;">{{r.tag}}</span></sc-if></td>
+</tr>
+<sc-if value="{{r.histOpen}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{r.history}}" as="h" hint-placeholder-count="1">
+<tr style="background: #f0f0f0; color: #666666;">
+<td style="padding: 10px 18px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; text-decoration: {{h.tailStrike}};">{{h.tail}}</td>
+<td style="padding: 10px 12px; font-size: 13.5px; font-weight: 600;">{{h.label}}</td>
+<td style="padding: 10px 12px; font-size: 13.5px;">{{h.sq}}</td>
+<td style="padding: 10px 12px; text-decoration: {{h.toStrike}};">{{h.to}}</td>
+<td style="padding: 10px 12px; text-decoration: {{h.landStrike}};">{{h.land}}</td>
+<td style="padding: 10px 12px;">{{h.ato}}</td>
+<td style="padding: 10px 12px;">{{h.aland}}</td>
+<td colspan="3" style="padding: 10px 18px 10px 12px; font-size: 13.5px;">{{h.note}}</td>
+</tr>
+</sc-for>
+</sc-if>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{g.empty}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 16px 18px 20px; font-size: 15px; color: #666666;">No sorties scheduled.</p>
+</sc-if>
+</sc-if>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.SectionCard" label="Recent imports">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.ListRow" icon="XLS" title="73rd_Wk48_SortieSked.xlsx" caption="Template 73rd Phantoms · Week of 23 Nov · 11 sorties · 20 Nov / 1520L · SSgt J. Ramirez" trailing="IMPORTED"></x-import>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.ListRow" icon="XLS" title="150th_Wk48.xlsx" caption="Template 150th Tacos · Week of 23 Nov · 11 sorties · 20 Nov / 1745L · TSgt K. Owens" trailing="IMPORTED"></x-import>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.ListRow" icon="XLS" title="71st Ospreys sked.xlsx" caption="Template 71st Ospreys · Week of 23 Nov · 11 sorties · 21 Nov / 0610L · SrA M. Price" trailing="IMPORTED"></x-import>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.ListRow" icon="CSV" title="512 sked v2.csv" caption="Template 512th Bandit 6 · Week of 23 Nov · 11 sorties · 1 row skipped (unknown tail 4999) · 21 Nov / 0640L · SSgt J. Ramirez" trailing="1 WARNING"></x-import>
+</x-import>
+</main>
+<sc-if value="{{modal.open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(16, 18, 35, 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box;">
+<div role="dialog" aria-modal="true" aria-label="{{modal.title}}" style="width: 100%; max-width: 800px; max-height: calc(100vh - 120px); position: sticky; top: 96px; background: #ffffff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column;">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #eeeeee;">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700;">{{modal.title}}</h2>
+<button type="button" onClick="{{modal.cancel}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; background: transparent; font: inherit; font-size: 17px; color: #666666; cursor: pointer;">✕</button>
+</div>
+<div style="padding: 20px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; overflow-y: auto;">
+<sc-for list="{{modal.fields}}" as="f" hint-placeholder-count="6">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; grid-column: {{f.wide}};">{{f.label}}
+<input value="{{f.value}}" onChange="{{f.set}}" placeholder="{{f.hint}}" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid #eeeeee;">
+<button type="button" onClick="{{modal.cancel}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Cancel</button>
+<button type="button" onClick="{{modal.save}}" style="height: 52px; padding: 0 24px; border-radius: 8px; border: 0; background: #3347ff; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">{{modal.saveLabel}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.t0 = Date.now();
+    this.state = { sel: [], tz: 'L', weekStart: '1', days: ['2026-11-25'], view: 'day', tail: '5809', wk: 0 };
+  }
+  renderVals() {
+    // In-page popup: add or edit a record without leaving the page. Saved changes live in state.store[table].
+    const M = this.state.modal || null;
+    const tbl = (name) => (this.state.store || {})[name] || { edits: {}, added: [] };
+    const openModal = (cfg) => this.setState({ modal: cfg });
+    const modal = M ? {
+      open: true,
+      title: M.title,
+      saveLabel: M.saveLabel || 'Save',
+      fields: M.fields.map((f) => ({
+        label: f.label,
+        hint: f.hint || '',
+        wide: f.wide ? 'span 2' : 'span 1',
+        value: M.values[f.key] === undefined ? '' : M.values[f.key],
+        set: (e) => this.setState({ modal: { ...M, values: { ...M.values, [f.key]: e.target.value } } })
+      })),
+      cancel: () => this.setState({ modal: null }),
+      save: () => {
+        const st = this.state.store || {};
+        const t = st[M.table] || { edits: {}, added: [] };
+        const next = (M.key === null || M.key === undefined)
+          ? { ...t, added: [{ ...M.values, _id: 'n' + Date.now() + '-' + t.added.length }].concat(t.added) }
+          : { ...t, edits: { ...t.edits, [M.key]: { ...(t.edits[M.key] || {}), ...M.values } } };
+        this.setState({ modal: null, store: { ...st, [M.table]: next } });
+        if (M.onSave) M.onSave(M.values);
+      }
+    } : { open: false, fields: [] };
+    // Saved records first (newest on top), then the sample data, with any edits merged in.
+    const merged = (name, list, idOf) => {
+      const t = tbl(name);
+      const all = t.added.map((a) => ({ ...a, _new: true })).concat(list.map((x) => ({ ...x, _id: idOf(x) })));
+      return all.map((x) => t.edits[x._id] ? { ...x, ...t.edits[x._id], _edited: true } : x);
+    };
+    const TAG = (x) => x._new ? 'New' : x._edited ? 'Edited' : '';
+    const B = { FMC: ['#2c6e31', '#bcd682'], PMC: ['#7a5200', '#fff3d6'], NMC: ['#c62828', '#fdecea'] };
+    // Times stored in Zulu; offsets in hours from Zulu for late November.
+    const TZ = [
+      { id: 'L', label: 'Local · Mountain (Z-7)', suffix: 'L', name: 'local Mountain time', off: -7 },
+      { id: 'Z', label: 'Zulu (UTC)', suffix: 'Z', name: 'Zulu', off: 0 },
+      { id: 'E', label: 'Eastern (Z-5)', suffix: 'Z-5', name: 'Eastern time', off: -5 },
+      { id: 'C', label: 'Central (Z-6)', suffix: 'Z-6', name: 'Central time', off: -6 },
+      { id: 'P', label: 'Pacific (Z-8)', suffix: 'Z-8', name: 'Pacific time', off: -8 }
+    ];
+    const tz = TZ.find((t) => t.id === this.state.tz) || TZ[0];
+    const fmt = (z) => {
+      if (!z || z === '—' || z === 'N/A') return z || '—';
+      const m = parseInt(z.slice(0, 2), 10) * 60 + parseInt(z.slice(2, 4), 10) + (tz.off + 7) * 60;
+      const dayShift = Math.floor(m / 1440);
+      const mm = ((m % 1440) + 1440) % 1440;
+      const s = String(Math.floor(mm / 60)).padStart(2, '0') + String(mm % 60).padStart(2, '0');
+      return dayShift === 0 ? s : s + (dayShift > 0 ? ' +1' : ' -1');
+    };
+    // Shared sample data (same aircraft and sorties as the Status, Log, ETICs, CANN / Red Ball and ENG-JOAP pages). Times are local.
+    // Each squadron has 16 aircraft; each aircraft belongs to exactly one squadron.
+    const SQUADRONS = {"73rd Phantoms": ["5751", "5753", "5759", "5763", "5771", "5776", "5789", "5795", "5801", "5809", "5817", "5823", "5831", "5838", "5844", "5850"], "150th Tacos": ["5702", "5706", "5710", "5714", "5718", "5722", "5726", "5730", "5734", "5738", "5742", "5746", "5774", "5778", "5782", "5786"], "71st Ospreys": ["0041", "0044", "0047", "0051", "0055", "0058", "0062", "0066", "0069", "0073", "0075", "0078", "0081", "0084", "0088", "0091"], "512th Bandit 6": ["4471", "4474", "4477", "4480", "4482", "4485", "4488", "4490", "4493", "4496", "4499", "4502", "4505", "4508", "4511", "4514"]};
+    const TAIL_SQ = {};
+    Object.keys(SQUADRONS).forEach((q) => SQUADRONS[q].forEach((t) => { TAIL_SQ[t] = q; }));
+    const STATUS = {"5753": "NMC", "5789": "NMC", "5809": "PMC", "5844": "PMC", "5706": "NMC", "5782": "NMC", "0047": "PMC", "0078": "NMC", "4496": "NMC"};
+    const statusOf = (t) => STATUS[t] || 'FMC';
+    const SORTIES = [
+      {"d": "2026-11-16", "tail": "5751", "sq": "73rd Phantoms", "sortie": "PHTM11", "to": "1000", "land": "1230", "ato": "1002", "aland": "1229"},
+      {"d": "2026-11-16", "tail": "5759", "sq": "73rd Phantoms", "sortie": "PHTM12", "to": "1300", "land": "1600", "ato": "1258", "aland": "1604"},
+      {"d": "2026-11-16", "tail": "5706", "sq": "150th Tacos", "sortie": "TACO11", "to": "0900", "land": "1130", "ato": "0905", "aland": "1126"},
+      {"d": "2026-11-16", "tail": "5702", "sq": "150th Tacos", "sortie": "TACO12", "to": "1400", "land": "1700", "ato": "1401", "aland": "1701"},
+      {"d": "2026-11-16", "tail": "0041", "sq": "71st Ospreys", "sortie": "OSPR11", "to": "1030", "land": "1300", "ato": "1027", "aland": "1306"},
+      {"d": "2026-11-16", "tail": "0051", "sq": "71st Ospreys", "sortie": "OSPR12", "to": "1500", "land": "1800", "ato": "1504", "aland": "1758"},
+      {"d": "2026-11-16", "tail": "4471", "sq": "512th Bandit 6", "sortie": "BNDT11", "to": "0800", "land": "0930", "ato": "0800", "aland": "0933"},
+      {"d": "2026-11-16", "tail": "4477", "sq": "512th Bandit 6", "sortie": "BNDT12", "to": "1100", "land": "1500", "ato": "1056", "aland": "1455"},
+      {"d": "2026-11-17", "tail": "5759", "sq": "73rd Phantoms", "sortie": "PHTM13", "to": "1000", "land": "1230", "ato": "1003", "aland": "1230"},
+      {"d": "2026-11-17", "tail": "5771", "sq": "73rd Phantoms", "sortie": "PHTM14", "to": "1300", "land": "1600", "ato": "1259", "aland": "1605"},
+      {"d": "2026-11-17", "tail": "5710", "sq": "150th Tacos", "sortie": "TACO13", "to": "0900", "land": "1130", "ato": "0855", "aland": "1127"},
+      {"d": "2026-11-17", "tail": "5718", "sq": "150th Tacos", "sortie": "TACO14", "to": "1400", "land": "1700", "ato": "1402", "aland": "1702"},
+      {"d": "2026-11-17", "tail": "0051", "sq": "71st Ospreys", "sortie": "OSPR13", "to": "1030", "land": "1300", "ato": "1028", "aland": "1254"},
+      {"d": "2026-11-17", "tail": "0058", "sq": "71st Ospreys", "sortie": "OSPR14", "to": "1500", "land": "1800", "ato": "1505", "aland": "1759"},
+      {"d": "2026-11-17", "tail": "4477", "sq": "512th Bandit 6", "sortie": "BNDT13", "to": "0800", "land": "0930", "ato": "0801", "aland": "0934"},
+      {"d": "2026-11-17", "tail": "4482", "sq": "512th Bandit 6", "sortie": "BNDT14", "to": "1100", "land": "1500", "ato": "1057", "aland": "1456"},
+      {"d": "2026-11-18", "tail": "5771", "sq": "73rd Phantoms", "sortie": "PHTM15", "to": "1000", "land": "1230", "ato": "1004", "aland": "1231"},
+      {"d": "2026-11-18", "tail": "5795", "sq": "73rd Phantoms", "sortie": "PHTM16", "to": "1300", "land": "1600", "ato": "1300", "aland": "1606"},
+      {"d": "2026-11-18", "tail": "5718", "sq": "150th Tacos", "sortie": "TACO15", "to": "0900", "land": "1130", "ato": "0856", "aland": "1128"},
+      {"d": "2026-11-18", "tail": "5726", "sq": "150th Tacos", "sortie": "TACO16", "to": "1400", "land": "1700", "ato": "1403", "aland": "1703"},
+      {"d": "2026-11-18", "tail": "0058", "sq": "71st Ospreys", "sortie": "OSPR15", "to": "1030", "land": "1300", "ato": "1029", "aland": "1255"},
+      {"d": "2026-11-18", "tail": "0066", "sq": "71st Ospreys", "sortie": "OSPR16", "to": "1500", "land": "1800", "ato": "1455", "aland": "1800"},
+      {"d": "2026-11-18", "tail": "4482", "sq": "512th Bandit 6", "sortie": "BNDT15", "to": "0800", "land": "0930", "ato": "0802", "aland": "0935"},
+      {"d": "2026-11-18", "tail": "4490", "sq": "512th Bandit 6", "sortie": "BNDT16", "to": "1100", "land": "1500", "ato": "1058", "aland": "1457"},
+      {"d": "2026-11-19", "tail": "5753", "sq": "73rd Phantoms", "sortie": "PHTM17", "to": "1000", "land": "1230", "ato": "1005", "aland": "1232"},
+      {"d": "2026-11-19", "tail": "5801", "sq": "73rd Phantoms", "sortie": "PHTM18", "to": "1300", "land": "1600", "ato": "1301", "aland": "1554"},
+      {"d": "2026-11-19", "tail": "5726", "sq": "150th Tacos", "sortie": "TACO17", "to": "0900", "land": "1130", "ato": "0857", "aland": "1129"},
+      {"d": "2026-11-19", "tail": "5734", "sq": "150th Tacos", "sortie": "TACO18", "to": "1400", "land": "1700", "ato": "1404", "aland": "1704"},
+      {"d": "2026-11-19", "tail": "0066", "sq": "71st Ospreys", "sortie": "OSPR17", "to": "1030", "land": "1300", "ato": "1030", "aland": "1256"},
+      {"d": "2026-11-19", "tail": "0073", "sq": "71st Ospreys", "sortie": "OSPR18", "to": "1500", "land": "1800", "ato": "1456", "aland": "1801"},
+      {"d": "2026-11-19", "tail": "4482", "sq": "512th Bandit 6", "sortie": "BNDT17", "to": "0800", "land": "0930", "ato": "0803", "aland": "0936"},
+      {"d": "2026-11-19", "tail": "4493", "sq": "512th Bandit 6", "sortie": "BNDT18", "to": "1100", "land": "1500", "ato": "1059", "aland": "1458"},
+      {"d": "2026-11-20", "tail": "5817", "sq": "73rd Phantoms", "sortie": "PHTM19", "to": "1000", "land": "1230", "ato": "0955", "aland": "1233"},
+      {"d": "2026-11-20", "tail": "5831", "sq": "73rd Phantoms", "sortie": "PHTM20", "to": "1300", "land": "1600", "ato": "1302", "aland": "1555"},
+      {"d": "2026-11-20", "tail": "5734", "sq": "150th Tacos", "sortie": "TACO19", "to": "0900", "land": "1130", "ato": "0858", "aland": "1130"},
+      {"d": "2026-11-20", "tail": "5742", "sq": "150th Tacos", "sortie": "TACO20", "to": "1400", "land": "1700", "ato": "1405", "aland": "1705"},
+      {"d": "2026-11-20", "tail": "0073", "sq": "71st Ospreys", "sortie": "OSPR19", "to": "1030", "land": "1300", "ato": "1031", "aland": "1257"},
+      {"d": "2026-11-20", "tail": "0081", "sq": "71st Ospreys", "sortie": "OSPR20", "to": "1500", "land": "1800", "ato": "1457", "aland": "1802"},
+      {"d": "2026-11-20", "tail": "4499", "sq": "512th Bandit 6", "sortie": "BNDT19", "to": "0800", "land": "0930", "ato": "0804", "aland": "0924"},
+      {"d": "2026-11-20", "tail": "4505", "sq": "512th Bandit 6", "sortie": "BNDT20", "to": "1100", "land": "1500", "ato": "1100", "aland": "1459"},
+      {"d": "2026-11-21", "tail": "5831", "sq": "73rd Phantoms", "sortie": "PHTM21", "to": "1000", "land": "1230", "ato": "0956", "aland": "1234"},
+      {"d": "2026-11-21", "tail": "5742", "sq": "150th Tacos", "sortie": "TACO21", "to": "0900", "land": "1130", "ato": "0903", "aland": "1126"},
+      {"d": "2026-11-21", "tail": "0081", "sq": "71st Ospreys", "sortie": "OSPR21", "to": "1030", "land": "1300", "ato": "1029", "aland": "1301"},
+      {"d": "2026-11-21", "tail": "4505", "sq": "512th Bandit 6", "sortie": "BNDT21", "to": "0800", "land": "0930", "ato": "0755", "aland": "0936"},
+      {"d": "2026-11-23", "tail": "5809", "sq": "73rd Phantoms", "sortie": "PHTM22", "to": "1000", "land": "1230", "ato": "1002", "aland": "1228"},
+      {"d": "2026-11-23", "tail": "5844", "sq": "73rd Phantoms", "sortie": "PHTM23", "to": "1300", "land": "1600", "ato": "N/A", "aland": "N/A"},
+      {"d": "2026-11-23", "tail": "5746", "sq": "150th Tacos", "sortie": "TACO22", "to": "0900", "land": "1130", "ato": "0905", "aland": "1125"},
+      {"d": "2026-11-23", "tail": "5778", "sq": "150th Tacos", "sortie": "TACO23", "to": "1400", "land": "1700", "ato": "1401", "aland": "1700"},
+      {"d": "2026-11-23", "tail": "0084", "sq": "71st Ospreys", "sortie": "OSPR22", "to": "1030", "land": "1300", "ato": "1027", "aland": "1305"},
+      {"d": "2026-11-23", "tail": "0091", "sq": "71st Ospreys", "sortie": "OSPR23", "to": "1500", "land": "1800", "ato": "1504", "aland": "1757"},
+      {"d": "2026-11-23", "tail": "4485", "sq": "512th Bandit 6", "sortie": "BNDT22", "to": "0800", "land": "0930", "ato": "0800", "aland": "0932"},
+      {"d": "2026-11-23", "tail": "4508", "sq": "512th Bandit 6", "sortie": "BNDT23", "to": "1100", "land": "1500", "ato": "1056", "aland": "1454"},
+      {"d": "2026-11-24", "tail": "5844", "sq": "73rd Phantoms", "sortie": "PHTM24", "to": "1000", "land": "1230", "ato": "1003", "aland": "1229"},
+      {"d": "2026-11-24", "tail": "5809", "sq": "73rd Phantoms", "sortie": "PHTM25", "to": "1300", "land": "1600", "ato": "1259", "aland": "1604"},
+      {"d": "2026-11-24", "tail": "5778", "sq": "150th Tacos", "sortie": "TACO24", "to": "0900", "land": "1130", "ato": "0855", "aland": "1126"},
+      {"d": "2026-11-24", "tail": "5702", "sq": "150th Tacos", "sortie": "TACO25", "to": "1400", "land": "1700", "ato": "1402", "aland": "1701"},
+      {"d": "2026-11-24", "tail": "0091", "sq": "71st Ospreys", "sortie": "OSPR24", "to": "1030", "land": "1300", "ato": "1028", "aland": "1306"},
+      {"d": "2026-11-24", "tail": "0044", "sq": "71st Ospreys", "sortie": "OSPR25", "to": "1500", "land": "1800", "ato": "1505", "aland": "1758"},
+      {"d": "2026-11-24", "tail": "4511", "sq": "512th Bandit 6", "sortie": "BNDT24", "to": "0800", "land": "0930", "ato": "0801", "aland": "0933"},
+      {"d": "2026-11-24", "tail": "4471", "sq": "512th Bandit 6", "sortie": "BNDT25", "to": "1100", "land": "1500", "ato": "1057", "aland": "1455"},
+      {"d": "2026-11-25", "tail": "5838", "sq": "73rd Phantoms", "sortie": "PHTM26", "to": "1000", "land": "1230", "ato": "1004", "aland": "1230"},
+      {"d": "2026-11-25", "tail": "5809", "sq": "73rd Phantoms", "sortie": "PHTM27", "to": "1300", "land": "1600", "ato": "", "aland": ""},
+      {"d": "2026-11-25", "tail": "5702", "sq": "150th Tacos", "sortie": "TACO26", "to": "0900", "land": "1130", "ato": "0856", "aland": "1127"},
+      {"d": "2026-11-25", "tail": "5718", "sq": "150th Tacos", "sortie": "TACO27", "to": "1400", "land": "1700", "ato": "1403", "aland": ""},
+      {"d": "2026-11-25", "tail": "0044", "sq": "71st Ospreys", "sortie": "OSPR26", "to": "1030", "land": "1300", "ato": "1029", "aland": "1254"},
+      {"d": "2026-11-25", "tail": "0058", "sq": "71st Ospreys", "sortie": "OSPR27", "to": "1500", "land": "1800", "ato": "1455", "aland": ""},
+      {"d": "2026-11-25", "tail": "4485", "sq": "512th Bandit 6", "sortie": "BNDT26", "to": "0800", "land": "0930", "ato": "0802", "aland": "0934"},
+      {"d": "2026-11-25", "tail": "4471", "sq": "512th Bandit 6", "sortie": "BNDT27", "to": "1100", "land": "1500", "ato": "1058", "aland": "1456"},
+      {"d": "2026-11-26", "tail": "5838", "sq": "73rd Phantoms", "sortie": "PHTM28", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-11-26", "tail": "5850", "sq": "73rd Phantoms", "sortie": "PHTM29", "to": "1300", "land": "1600", "ato": "", "aland": ""},
+      {"d": "2026-11-26", "tail": "5714", "sq": "150th Tacos", "sortie": "TACO28", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-11-26", "tail": "5726", "sq": "150th Tacos", "sortie": "TACO29", "to": "1400", "land": "1700", "ato": "", "aland": ""},
+      {"d": "2026-11-26", "tail": "0055", "sq": "71st Ospreys", "sortie": "OSPR28", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-11-26", "tail": "0066", "sq": "71st Ospreys", "sortie": "OSPR29", "to": "1500", "land": "1800", "ato": "", "aland": ""},
+      {"d": "2026-11-26", "tail": "4514", "sq": "512th Bandit 6", "sortie": "BNDT28", "to": "0800", "land": "0930", "ato": "", "aland": ""},
+      {"d": "2026-11-26", "tail": "4474", "sq": "512th Bandit 6", "sortie": "BNDT29", "to": "1100", "land": "1500", "ato": "", "aland": ""},
+      {"d": "2026-11-27", "tail": "5844", "sq": "73rd Phantoms", "sortie": "PHTM30", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-11-27", "tail": "5751", "sq": "73rd Phantoms", "sortie": "PHTM31", "to": "1300", "land": "1600", "ato": "", "aland": ""},
+      {"d": "2026-11-27", "tail": "5722", "sq": "150th Tacos", "sortie": "TACO30", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-11-27", "tail": "5734", "sq": "150th Tacos", "sortie": "TACO31", "to": "1400", "land": "1700", "ato": "", "aland": ""},
+      {"d": "2026-11-27", "tail": "0062", "sq": "71st Ospreys", "sortie": "OSPR30", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-11-27", "tail": "0073", "sq": "71st Ospreys", "sortie": "OSPR31", "to": "1500", "land": "1800", "ato": "", "aland": ""},
+      {"d": "2026-11-27", "tail": "4474", "sq": "512th Bandit 6", "sortie": "BNDT30", "to": "0800", "land": "0930", "ato": "", "aland": ""},
+      {"d": "2026-11-27", "tail": "4482", "sq": "512th Bandit 6", "sortie": "BNDT31", "to": "1100", "land": "1500", "ato": "", "aland": ""},
+      {"d": "2026-11-28", "tail": "5751", "sq": "73rd Phantoms", "sortie": "PHTM32", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-11-28", "tail": "5730", "sq": "150th Tacos", "sortie": "TACO32", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-11-28", "tail": "0069", "sq": "71st Ospreys", "sortie": "OSPR32", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-11-28", "tail": "4480", "sq": "512th Bandit 6", "sortie": "BNDT32", "to": "0800", "land": "0930", "ato": "", "aland": ""},
+      {"d": "2026-11-30", "tail": "5753", "sq": "73rd Phantoms", "sortie": "PHTM33", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-11-30", "tail": "5771", "sq": "73rd Phantoms", "sortie": "PHTM34", "to": "1300", "land": "1600", "ato": "", "aland": ""},
+      {"d": "2026-11-30", "tail": "5734", "sq": "150th Tacos", "sortie": "TACO33", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-11-30", "tail": "5746", "sq": "150th Tacos", "sortie": "TACO34", "to": "1400", "land": "1700", "ato": "", "aland": ""},
+      {"d": "2026-11-30", "tail": "0073", "sq": "71st Ospreys", "sortie": "OSPR33", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-11-30", "tail": "0084", "sq": "71st Ospreys", "sortie": "OSPR34", "to": "1500", "land": "1800", "ato": "", "aland": ""},
+      {"d": "2026-11-30", "tail": "4482", "sq": "512th Bandit 6", "sortie": "BNDT33", "to": "0800", "land": "0930", "ato": "", "aland": ""},
+      {"d": "2026-11-30", "tail": "4490", "sq": "512th Bandit 6", "sortie": "BNDT34", "to": "1100", "land": "1500", "ato": "", "aland": ""},
+      {"d": "2026-12-01", "tail": "5763", "sq": "73rd Phantoms", "sortie": "PHTM35", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-12-01", "tail": "5795", "sq": "73rd Phantoms", "sortie": "PHTM36", "to": "1300", "land": "1600", "ato": "", "aland": ""},
+      {"d": "2026-12-01", "tail": "5742", "sq": "150th Tacos", "sortie": "TACO35", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-12-01", "tail": "5778", "sq": "150th Tacos", "sortie": "TACO36", "to": "1400", "land": "1700", "ato": "", "aland": ""},
+      {"d": "2026-12-01", "tail": "0081", "sq": "71st Ospreys", "sortie": "OSPR35", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-12-01", "tail": "0091", "sq": "71st Ospreys", "sortie": "OSPR36", "to": "1500", "land": "1800", "ato": "", "aland": ""},
+      {"d": "2026-12-01", "tail": "4488", "sq": "512th Bandit 6", "sortie": "BNDT35", "to": "0800", "land": "0930", "ato": "", "aland": ""},
+      {"d": "2026-12-01", "tail": "4499", "sq": "512th Bandit 6", "sortie": "BNDT36", "to": "1100", "land": "1500", "ato": "", "aland": ""},
+      {"d": "2026-12-02", "tail": "5776", "sq": "73rd Phantoms", "sortie": "PHTM37", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-12-02", "tail": "5809", "sq": "73rd Phantoms", "sortie": "PHTM38", "to": "1300", "land": "1600", "ato": "", "aland": ""},
+      {"d": "2026-12-02", "tail": "5774", "sq": "150th Tacos", "sortie": "TACO37", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-12-02", "tail": "5702", "sq": "150th Tacos", "sortie": "TACO38", "to": "1400", "land": "1700", "ato": "", "aland": ""},
+      {"d": "2026-12-02", "tail": "0088", "sq": "71st Ospreys", "sortie": "OSPR37", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-12-02", "tail": "0044", "sq": "71st Ospreys", "sortie": "OSPR38", "to": "1500", "land": "1800", "ato": "", "aland": ""},
+      {"d": "2026-12-02", "tail": "4493", "sq": "512th Bandit 6", "sortie": "BNDT37", "to": "0800", "land": "0930", "ato": "", "aland": ""},
+      {"d": "2026-12-02", "tail": "4505", "sq": "512th Bandit 6", "sortie": "BNDT38", "to": "1100", "land": "1500", "ato": "", "aland": ""},
+      {"d": "2026-12-03", "tail": "5801", "sq": "73rd Phantoms", "sortie": "PHTM39", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-12-03", "tail": "5823", "sq": "73rd Phantoms", "sortie": "PHTM40", "to": "1300", "land": "1600", "ato": "", "aland": ""},
+      {"d": "2026-12-03", "tail": "5786", "sq": "150th Tacos", "sortie": "TACO39", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-12-03", "tail": "5714", "sq": "150th Tacos", "sortie": "TACO40", "to": "1400", "land": "1700", "ato": "", "aland": ""},
+      {"d": "2026-12-03", "tail": "0041", "sq": "71st Ospreys", "sortie": "OSPR39", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-12-03", "tail": "0058", "sq": "71st Ospreys", "sortie": "OSPR40", "to": "1500", "land": "1800", "ato": "", "aland": ""},
+      {"d": "2026-12-03", "tail": "4502", "sq": "512th Bandit 6", "sortie": "BNDT39", "to": "0800", "land": "0930", "ato": "", "aland": ""},
+      {"d": "2026-12-03", "tail": "4511", "sq": "512th Bandit 6", "sortie": "BNDT40", "to": "1100", "land": "1500", "ato": "", "aland": ""},
+      {"d": "2026-12-04", "tail": "5817", "sq": "73rd Phantoms", "sortie": "PHTM41", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-12-04", "tail": "5838", "sq": "73rd Phantoms", "sortie": "PHTM42", "to": "1300", "land": "1600", "ato": "", "aland": ""},
+      {"d": "2026-12-04", "tail": "5710", "sq": "150th Tacos", "sortie": "TACO41", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-12-04", "tail": "5726", "sq": "150th Tacos", "sortie": "TACO42", "to": "1400", "land": "1700", "ato": "", "aland": ""},
+      {"d": "2026-12-04", "tail": "0051", "sq": "71st Ospreys", "sortie": "OSPR41", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-12-04", "tail": "0066", "sq": "71st Ospreys", "sortie": "OSPR42", "to": "1500", "land": "1800", "ato": "", "aland": ""},
+      {"d": "2026-12-04", "tail": "4508", "sq": "512th Bandit 6", "sortie": "BNDT41", "to": "0800", "land": "0930", "ato": "", "aland": ""},
+      {"d": "2026-12-04", "tail": "4471", "sq": "512th Bandit 6", "sortie": "BNDT42", "to": "1100", "land": "1500", "ato": "", "aland": ""},
+      {"d": "2026-12-05", "tail": "5831", "sq": "73rd Phantoms", "sortie": "PHTM43", "to": "1000", "land": "1230", "ato": "", "aland": ""},
+      {"d": "2026-12-05", "tail": "5718", "sq": "150th Tacos", "sortie": "TACO43", "to": "0900", "land": "1130", "ato": "", "aland": ""},
+      {"d": "2026-12-05", "tail": "0058", "sq": "71st Ospreys", "sortie": "OSPR43", "to": "1030", "land": "1300", "ato": "", "aland": ""},
+      {"d": "2026-12-05", "tail": "4514", "sq": "512th Bandit 6", "sortie": "BNDT43", "to": "0800", "land": "0930", "ato": "", "aland": ""}
+    ];
+    const ws = parseInt(this.state.weekStart, 10);
+    const today = new Date(2026, 10, 25);
+    const back = (today.getDay() - ws + 7) % 7;
+    const wk = this.state.wk || 0;
+    const start = new Date(2026, 10, 25 - back + 7 * wk);
+    const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    // The 73rd Phantoms' week of 30 Nov is not imported yet: it is the file shown on the Import Schedule page.
+    const week = SORTIES.filter((w) => !(w.sq === '73rd Phantoms' && w.d >= '2026-11-30'));
+    const data = week.filter((w) => w.d === '2026-11-25').map((w) => ({ ...w, status: statusOf(w.tail), src: w.sq }));
+    const countFor = (id) => week.filter((w) => w.d === id).length;
+    const selDays = this.state.days || ['2026-11-25'];
+    const weekIds = [];
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const id = iso(d);
+      const on = selDays.includes(id);
+      weekIds.push({ id, d });
+      days.push({
+        on,
+        check: on ? '✓ ' : '',
+        dow: DOW[d.getDay()] + (id === '2026-11-25' ? ' · today' : ''),
+        date: d.getDate() + ' ' + MON[d.getMonth()],
+        count: countFor(id),
+        bg: on ? '#e9f2ff' : '#ffffff',
+        border: on ? '2px solid #3347ff' : '1px solid #dddddd',
+        labelColor: on ? '#3347ff' : '#666666',
+        pick: () => this.setState({ days: on ? (selDays.length > 1 ? selDays.filter((x) => x !== id) : selDays) : selDays.concat([id]) })
+      });
+    }
+    const tails = SQUADRONS['73rd Phantoms'];
+    const tail = this.state.tail;
+    const st = (data.find((r) => r.tail === tail) || { status: 'FMC' }).status;
+    let tailCount = 0;
+    const tailWeek = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const id = iso(d);
+      const items = week.filter((w) => w.d === id && w.tail === tail)
+        .sort((a, b) => a.to.localeCompare(b.to))
+        .map((w) => ({ sortie: w.sortie, sq: w.sq, to: fmt(w.to), land: fmt(w.land) }));
+      tailCount += items.length;
+      const isToday = id === '2026-11-25';
+      tailWeek.push({
+        dow: DOW[d.getDay()] + (isToday ? ' · today' : ''),
+        date: d.getDate() + ' ' + MON[d.getMonth()],
+        items,
+        none: items.length === 0,
+        border: isToday ? '2px solid #3347ff' : '1px solid #ffffff',
+        labelColor: isToday ? '#3347ff' : '#666666'
+      });
+    }
+    const view = this.state.view;
+    const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+    const weekLabel = start.getDate() + ' ' + MON[start.getMonth()] + ' – ' + end.getDate() + ' ' + MON[end.getMonth()] + ' 2026';
+    const sel = this.state.sel || [];
+    const mkChips = (opts) => ['All'].concat(opts).map((l) => {
+      const on = l === 'All' ? sel.length === 0 : sel.includes(l);
+      return {
+        text: (on && l !== 'All' ? '✓ ' : '') + l, on,
+        color: on ? '#3347ff' : '#111111', bg: on ? '#e9f2ff' : '#ffffff', border: on ? '2px solid #3347ff' : '1px solid #dddddd',
+        toggle: () => this.setState({ sel: l === 'All' ? [] : (on ? sel.filter((x) => x !== l) : sel.concat([l])) })
+      };
+    });
+    // Status by tail (from today's sorties); past days show actual times, future days none.
+    // Aircraft chips appear once one or more squadrons are picked; they list tails flying for those squadrons this week.
+    const weekSet = weekIds.map((x) => x.id);
+    const inWeek = week.filter((w) => weekSet.includes(w.d) && (sel.length === 0 || sel.includes(w.sq)));
+    const tailList = sel.flatMap((q) => SQUADRONS[q] || []).sort();
+    const selTails = (this.state.tails || []).filter((t) => tailList.includes(t));
+    const tailChips = ['All'].concat(tailList).map((t) => {
+      const on = t === 'All' ? selTails.length === 0 : selTails.includes(t);
+      return {
+        text: (on && t !== 'All' ? '✓ ' : '') + t, on,
+        count: t === 'All' ? '' : '- ' + inWeek.filter((w) => w.tail === t).length,
+        countColor: on ? '#162188' : '#666666',
+        font: t === 'All' ? 'inherit' : "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+        color: on ? '#3347ff' : '#111111', bg: on ? '#e9f2ff' : '#ffffff', border: on ? '2px solid #3347ff' : '1px solid #dddddd',
+        toggle: () => this.setState({ tails: t === 'All' ? [] : (on ? selTails.filter((x) => x !== t) : selTails.concat([t])) })
+      };
+    });
+    const shownDays = weekIds.filter((x) => selDays.includes(x.id));
+    const toZ = (v, off) => {
+      const d = String(v || '').replace(/\D/g, '').slice(0, 4);
+      if (d.length < 4) return '—';
+      const m = ((parseInt(d.slice(0, 2), 10) * 60 + parseInt(d.slice(2), 10) - ((off === undefined ? -7 : off) + 7) * 60) % 1440 + 1440) % 1440;
+      return String(Math.floor(m / 60)).padStart(2, '0') + String(m % 60).padStart(2, '0');
+    };
+    const skedFields = [
+      { key: 'tail', label: 'Tail', hint: '5809' },
+      { key: 'sortie', label: 'Sortie', hint: 'PHTM27' },
+      { key: 'to', label: 'Scheduled T/O (' + tz.suffix + ')', hint: 'HHMM' },
+      { key: 'land', label: 'Scheduled Land (' + tz.suffix + ')', hint: 'HHMM' },
+      { key: 'ato', label: 'Actual T/O (' + tz.suffix + ')', hint: 'HHMM or leave blank' },
+      { key: 'aland', label: 'Actual Land (' + tz.suffix + ')', hint: 'HHMM or leave blank' },
+      { key: 'poc', label: 'Requested By (Update POC)', hint: 'Capt L. Nguyen' },
+      { key: 'reason', label: 'Reason', hint: 'Crew swap, maintenance, weather…' }
+    ];
+    const shutDays = this.state.shut || {};
+    // Earlier versions of a sortie, newest last. Who asked for each change is kept with the Sortie Update on ENG-JOAP.
+    const HIST = {
+      '2026-11-25|PHTM27': [{ tail: '5809', sortie: 'PHTM27', to: '1200', land: '1500', ato: '', aland: '', at: '24 Nov / 1500', reason: 'Takeoff moved to 1300' }],
+      '2026-11-23|PHTM23': [{ tail: '5844', sortie: 'PHTM23', to: '1300', land: '1600', ato: '', aland: '', at: '23 Nov / 1240', reason: 'Cancelled: aircraft PMC' }]
+    };
+    const vers = this.state.vers || {};
+    const histOpen = this.state.histOpen || {};
+    const clock = () => { const t = new Date(new Date(2026, 10, 25, 15, 30).getTime() + Math.max(0, Date.now() - (this.t0 || Date.now()))); return t.getDate() + ' ' + MON[t.getMonth()] + ' / ' + String(t.getHours()).padStart(2, '0') + String(t.getMinutes()).padStart(2, '0'); };
+    const groups = shownDays.map((x) => {
+      const src = x.id === '2026-11-25'
+        ? data
+        : week.filter((w) => w.d === x.id).map((w) => ({ ...w, status: statusOf(w.tail), src: w.sq, ato: w.ato || '—', aland: w.aland || '—' }));
+      // Edits are typed in the displayed time zone and stored back in local time.
+      const rows = merged('sked', src, (r) => x.id + '|' + r.sortie)
+        .map((r) => r._edited ? { ...r, sq: TAIL_SQ[r.tail] || r.sq, src: TAIL_SQ[r.tail] || r.src, status: r.status || statusOf(r.tail), to: toZ(r.to, r._off), land: toZ(r.land, r._off), ato: toZ(r.ato, r._off), aland: toZ(r.aland, r._off) } : r)
+        .filter((r) => sel.length === 0 || sel.includes(r.sq))
+        .filter((r) => selTails.length === 0 || selTails.includes(r.tail))
+        .slice().sort((a, b) => a.to.localeCompare(b.to))
+        .map((r) => {
+          const shown = { tail: r.tail, sortie: r.sortie, to: fmt(r.to), land: fmt(r.land), ato: fmt(r.ato), aland: fmt(r.aland) };
+          const past = (HIST[r._id] || []).concat(vers[r._id] || []);
+          const vNow = past.length + 1;
+          const hOpen = !!histOpen[r._id];
+          // Each earlier version is a row; a value that later changed is struck through.
+          const history = past.map((h, i) => {
+            const next = i + 1 < past.length ? past[i + 1] : r;
+            return {
+              label: 'v' + (i + 1) + ' · until ' + h.at,
+              tail: h.tail, sq: TAIL_SQ[h.tail] || '', to: fmt(h.to), land: fmt(h.land), ato: fmt(h.ato || '—'), aland: fmt(h.aland || '—'),
+              note: (h.reason ? h.reason + ' · ' : '') + 'who asked: see Sortie Updates on ENG-JOAP',
+              tailStrike: next.tail !== h.tail ? 'line-through' : 'none',
+              toStrike: next.to !== h.to ? 'line-through' : 'none',
+              landStrike: next.land !== h.land ? 'line-through' : 'none'
+            };
+          }).reverse();
+          const snapshot = { tail: r.tail, sortie: r.sortie, to: r.to, land: r.land, ato: r.ato === '—' ? '' : r.ato, aland: r.aland === '—' ? '' : r.aland };
+          return {
+            hasHist: past.length > 0,
+            histLabel: 'v' + vNow,
+            histOpen: hOpen, histRot: hOpen ? 'none' : 'rotate(-90deg)',
+            toggleHist: () => this.setState({ histOpen: { ...histOpen, [r._id]: !hOpen } }),
+            history,
+            ...r, ...shown, badgeText: B[r.status][0], badgeBg: B[r.status][1],
+            tag: TAG(r), hasTag: !!TAG(r),
+            edit: () => openModal({ title: 'Edit Sortie · ' + r.sortie + ' · ' + DOW[x.d.getDay()] + ' ' + x.d.getDate() + ' ' + MON[x.d.getMonth()], table: 'sked', key: r._id, fields: skedFields, values: { ...shown, ato: shown.ato === '—' ? '' : shown.ato, aland: shown.aland === '—' ? '' : shown.aland, poc: '', reason: '', _off: tz.off }, saveLabel: 'Save Changes', onSave: (vals) => { const st = this.state.vers || {}; this.setState({ vers: { ...st, [r._id]: (st[r._id] || []).concat([{ ...snapshot, at: clock(), reason: vals.reason || '' }]) } }); } })
+          };
+        });
+      const isToday = x.id === '2026-11-25';
+      const off = !!shutDays[x.id];
+      return {
+        label: DOW[x.d.getDay()] + ' ' + x.d.getDate() + ' ' + MON[x.d.getMonth()] + ' 2026' + (isToday ? ' · Today' : ''),
+        labelColor: isToday ? '#3347ff' : '#111111',
+        summary: rows.length + (rows.length === 1 ? ' sortie' : ' sorties') + (off ? ' · hidden' : ''),
+        open: !off,
+        rot: off ? 'rotate(-90deg)' : 'none',
+        toggle: () => this.setState({ shut: { ...shutDays, [x.id]: !off } }),
+        rows,
+        empty: rows.length === 0
+      };
+    });
+    const allWeek = weekIds.every((x) => selDays.includes(x.id));
+    return {
+      modal,
+      views: [['day', 'By Day'], ['tail', 'By Aircraft']].map((v) => ({
+        label: v[1],
+        color: v[0] === view ? '#ffffff' : '#111111',
+        bg: v[0] === view ? '#3347ff' : 'transparent',
+        pick: () => this.setState({ view: v[0] })
+      })),
+      byDay: true,
+      byTail: view === 'tail',
+      tails,
+      tail,
+      setTail: (e) => this.setState({ tail: e.target.value }),
+      tailBadge: { label: st, text: B[st][0], bg: B[st][1] },
+      tailCount,
+      tailWeek,
+      groups,
+      days,
+      daysSummary: allWeek ? 'whole week' : (shownDays.length + (shownDays.length === 1 ? ' day' : ' days') + ' selected'),
+      weekBtn: { text: (allWeek ? '✓ ' : '') + 'Whole Week', color: allWeek ? '#3347ff' : '#111111', bg: allWeek ? '#e9f2ff' : '#ffffff', border: allWeek ? '2px solid #3347ff' : '1px solid #dddddd' },
+      pickWeek: () => this.setState({ days: allWeek ? ['2026-11-25'] : weekIds.map((x) => x.id) }),
+      pickToday: () => this.setState({ wk: 0, days: ['2026-11-25'] }),
+      weekLabel,
+      offWeek: wk !== 0,
+      prevWeek: () => this.setState({ wk: wk - 1, days: [iso(new Date(2026, 10, 25 + 7 * (wk - 1)))] }),
+      nextWeek: () => this.setState({ wk: wk + 1, days: [iso(new Date(2026, 10, 25 + 7 * (wk + 1)))] }),
+      thisWeek: () => this.setState({ wk: 0, days: ['2026-11-25'] }),
+      weekTotal: weekIds.reduce((n, x) => n + countFor(x.id), 0),
+      tz: tz.id,
+      tzName: tz.name,
+      tzSuffix: tz.suffix,
+      tzOptions: TZ.map((t) => ({ id: t.id, label: t.label })),
+      setTz: (e) => this.setState({ tz: e.target.value }),
+      weekStart: this.state.weekStart,
+      weekStartName: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][parseInt(this.state.weekStart, 10)],
+      setWeekStart: (e) => this.setState({ weekStart: e.target.value }),
+      tailChips,
+      showTails: sel.length > 0,
+      chipList: mkChips(Object.keys(SQUADRONS))
+    };
+  }
+}
+</script>
+</body>
+</html>

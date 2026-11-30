@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · ENG-JOAP</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">SSgt J. Ramirez</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<main style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600;">ENG-JOAP</h1>
+<span style="font-size: 13.5px; color: #666666;">Wed 25 Nov 2026 · Julian 26329 · Week of Mon 23 Nov</span>
+</div>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.FilterBar" placeholder="Search tail, spot, JOAP code or remarks" query="{{query}}" on-query-change="{{setQuery}}"></x-import>
+
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="3">
+<section style="background: #ffffff; border-radius: 10px; display: flex; flex-direction: column;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px;">
+<button type="button" aria-expanded="{{s.open}}" onClick="{{s.toggle}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; text-align: left; color: #111111;">
+<span aria-hidden="true" style="display: inline-block; width: 20px; text-align: center; font-size: 17px; color: #3347ff; transform: {{s.rot}};">▾</span>
+<span style="display: flex; flex-direction: column; gap: 2px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">{{s.title}}</span>
+<span style="font-size: 13.5px; color: #666666;">{{s.caption}}</span>
+</span>
+</button>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.SecondaryButton" on-click="{{s.add}}">{{s.action}}</x-import>
+</div>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{true}}">
+<div style="overflow-x: auto; border-top: 1px solid #dddddd;">
+<table style="border-collapse: collapse; font-size: 13.5px; width: max-content; min-width: 100%;">
+<thead>
+<tr>
+<sc-for list="{{s.cols}}" as="c" hint-placeholder-count="8">
+<th style="text-align: left; padding: 13px 18px; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase; white-space: pre-line; vertical-align: bottom; border-bottom: 1px solid #dddddd;">{{c}}</th>
+</sc-for>
+<th style="padding: 13px 18px; border-bottom: 1px solid #dddddd;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #f3f3f3;">
+<sc-for list="{{r.cells}}" as="x" hint-placeholder-count="8">
+<td style="padding: 13px 18px; white-space: nowrap; font-family: {{x.font}}; font-weight: {{x.weight}}; color: {{x.color}}; background: {{x.bg}};">{{x.v}}</td>
+</sc-for>
+<td style="padding: 6px 18px; white-space: nowrap;"><x-import component-from-global-scope="SCTechDesignSystem_9f6dac.RowActionButton" on-click="{{r.edit}}">Edit</x-import><sc-if value="{{r.hasTag}}" hint-placeholder-val="{{false}}"><span style="display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #7a5200; background: #fff3d6;">{{r.tag}}</span></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{s.empty}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 16px 18px; font-size: 15px; color: #666666;">No matching entries.</p>
+</sc-if>
+</div>
+</sc-if>
+</section>
+</sc-for>
+<span style="font-size: 13.5px; color: #666666;">JOAP codes are listed per item in the order of the ENG 1/2 GB column (engine 1 / engine 2 / gearbox). An empty Init is shown as UNSIGNED.</span>
+</main>
+<sc-if value="{{modal.open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(16, 18, 35, 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box;">
+<div role="dialog" aria-modal="true" aria-label="{{modal.title}}" style="width: 100%; max-width: 800px; max-height: calc(100vh - 120px); position: sticky; top: 96px; background: #ffffff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column;">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #eeeeee;">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700;">{{modal.title}}</h2>
+<button type="button" onClick="{{modal.cancel}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; background: transparent; font: inherit; font-size: 17px; color: #666666; cursor: pointer;">✕</button>
+</div>
+<div style="padding: 20px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; overflow-y: auto;">
+<sc-for list="{{modal.fields}}" as="f" hint-placeholder-count="6">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; grid-column: {{f.wide}};">{{f.label}}
+<input value="{{f.value}}" onChange="{{f.set}}" placeholder="{{f.hint}}" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid #eeeeee;">
+<button type="button" onClick="{{modal.cancel}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Cancel</button>
+<button type="button" onClick="{{modal.save}}" style="height: {{modal.saveH}}; padding: 0 24px; border-radius: 8px; border: {{modal.saveBorder}}; background: {{modal.saveBg}}; color: {{modal.saveInk}}; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">{{modal.saveLabel}}</button>
+<sc-if value="{{modal.canSign}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{modal.saveSign}}" title="Saves and signs as {{modal.signer}}" style="height: 52px; padding: 0 24px; border-radius: 8px; border: 0; background: #3347ff; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Save and Sign</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{confirm.open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(16, 18, 35, 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box;">
+<div role="alertdialog" aria-modal="true" aria-label="{{confirm.title}}" style="position: sticky; top: 96px; width: 100%; max-width: 520px; background: #ffffff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column;">
+<div style="padding: 20px 24px 8px; display: flex; flex-direction: column; gap: 10px;">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700;">{{confirm.title}}</h2>
+<span style="font-size: 15px; line-height: 1.5;">{{confirm.message}}</span>
+<span style="font-size: 13.5px; color: #666666; line-height: 1.5;">{{confirm.detail}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 16px 24px 20px;">
+<button type="button" onClick="{{confirm.cancel}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">No, Cancel</button>
+<button type="button" onClick="{{confirm.ok}}" style="height: 44px; padding: 0 20px; border-radius: 8px; border: 0; background: #3347ff; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Yes, Continue</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { query: '', hidden: {} };
+  }
+  renderVals() {
+    // Signed entry warning (card 14): ask before editing a signed entry; No leaves it unchanged.
+    const C = this.state.confirm || null;
+    const askConfirm = (cfg) => this.setState({ confirm: cfg });
+    const confirm = C ? {
+      open: true, title: C.title, message: C.message, detail: C.detail || '',
+      cancel: () => this.setState({ confirm: null }),
+      ok: () => { this.setState({ confirm: null }); C.then(); }
+    } : { open: false };
+    const signedWarn = (then) => askConfirm({
+      title: 'Signed entry',
+      message: 'You are about to modify a signed entry. Would you like to continue?',
+      detail: 'If you save a change, the sign-off is cleared and the entry must be signed again. The original stays on record.',
+      then
+    });
+    // In-page popup: add or edit a record without leaving the page. Saved changes live in state.store[table].
+    const M = this.state.modal || null;
+    const tbl = (name) => (this.state.store || {})[name] || { edits: {}, added: [] };
+    const openModal = (cfg) => this.setState({ modal: cfg });
+    const modal = M ? {
+      open: true,
+      title: M.title,
+      saveLabel: M.saveLabel || 'Save',
+      fields: M.fields.map((f) => ({
+        label: f.label,
+        hint: f.hint || '',
+        wide: f.wide ? 'span 2' : 'span 1',
+        value: M.values[f.key] === undefined ? '' : M.values[f.key],
+        set: (e) => this.setState({ modal: { ...M, values: { ...M.values, [f.key]: e.target.value } } })
+      })),
+      cancel: () => this.setState({ modal: null }),
+      // Optional Save and Sign: same save, plus the signed-in user's initials (M.sign holds the extra values).
+      canSign: !!M.sign, signer: M.signer || '',
+      saveH: '52px', saveBorder: M.sign ? '1px solid #6a9dff' : '0', saveBg: M.sign ? '#ffffff' : '#3347ff', saveInk: M.sign ? '#3347ff' : '#ffffff',
+      save: () => this.saveModal(M, M.values),
+      saveSign: () => this.saveModal(M, { ...M.values, ...(M.sign || {}) })
+    } : { open: false, fields: [] };
+    this.saveModal = (Mx, vals) => {
+        const st = this.state.store || {};
+        const t = st[Mx.table] || { edits: {}, added: [] };
+        const next = (Mx.key === null || Mx.key === undefined)
+          ? { ...t, added: [{ ...vals, _id: 'n' + Date.now() + '-' + t.added.length }].concat(t.added) }
+          : { ...t, edits: { ...t.edits, [Mx.key]: { ...(t.edits[Mx.key] || {}), ...vals } } };
+        this.setState({ modal: null, store: { ...st, [Mx.table]: next } });
+    };
+    // Saved records first (newest on top), then the sample data, with any edits merged in.
+    const merged = (name, list, idOf) => {
+      const t = tbl(name);
+      const all = t.added.map((a) => ({ ...a, _new: true })).concat(list.map((x) => ({ ...x, _id: idOf(x) })));
+      return all.map((x) => t.edits[x._id] ? { ...x, ...t.edits[x._id], _edited: true } : x);
+    };
+    const TAG = (x) => x._new ? 'New' : x._edited ? 'Edited' : '';
+    // Sheet-style tables (rows are arrays matching the column headers): add and edit through the popup.
+    const ME = { name: 'SSgt J. Ramirez', initials: 'JR' };
+    const colFields = (cols) => cols.map((c, j) => ({ key: 'c' + j, label: c.replace(/\n/g, ' '), wide: /REMARK|DISCREPANCY/.test(c) }));
+    const arrRows = (name, title, cols, data, q, cell) => {
+      const objs = data.map((r, i) => { const o = {}; r.forEach((v, j) => { o['c' + j] = v; }); o._key = name + '|' + i; return o; });
+      return merged(name, objs, (o) => o._key)
+        .map((o) => ({ o, arr: cols.map((c, j) => o['c' + j] === undefined ? '' : String(o['c' + j])) }))
+        .filter((x) => !q || x.arr.join(' ').toLowerCase().includes(q))
+        .map((x) => ({
+          cells: x.arr.map((v, j) => cell(v, cols[j])),
+          tag: TAG(x.o), hasTag: !!TAG(x.o),
+          edit: () => {
+            const initIdx = cols.findIndex((c) => /^init$/i.test(c));
+            const signed = initIdx >= 0 && String(x.arr[initIdx] || '').trim().length >= 2 && x.arr.filter((v) => String(v || '').trim()).length >= 2;
+            // Editing a signed entry asks first, hides Init and clears it on save so the change is signed again.
+            const values = Object.fromEntries(x.arr.map((v, j) => ['c' + j, j === initIdx ? '' : v]));
+            const fields = colFields(cols).filter((fl) => fl.key !== 'c' + initIdx);
+            const go = () => openModal({ title: 'Edit ' + title, table: name, key: x.o._id, fields, values, saveLabel: 'Save Changes', sign: { ['c' + initIdx]: ME.initials }, signer: ME.name });
+            if (signed) signedWarn(go); else go();
+          }
+        }));
+    };
+    const arrAdd = (name, title, cols, values) => () => { const initIdx = cols.findIndex((c) => /^init$/i.test(c)); openModal({ title, table: name, key: null, fields: colFields(cols).filter((fl) => fl.key !== 'c' + initIdx), values, saveLabel: 'Save', sign: { ['c' + initIdx]: ME.initials }, signer: ME.name }); };
+    const MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    const defs = [
+      {
+        title: 'Engine runs', table: 'run', one: 'Engine Run', today: { c0: '25 NOV 2026' },
+        action: '＋ New Engine Run',
+        cols: ['DATE', 'A####', 'SPOT', 'MAN#', 'MAN#2', 'REASON', 'Init'],
+        rows: [
+          ["25 NOV 2026", "5789", "E28", "00881", "", "OPS CHK", "MP"],
+          ["24 NOV 2026", "5753", "E26", "1501", "", "MX OPS CHK", "MP"],
+          ["23 NOV 2026", "5844", "E30", "018014", "", "OPS CHK", ""],
+          ["23 NOV 2026", "5844", "E4", "1128", "", "COMP WASH", "MP"]
+        ]
+      },
+      {
+        title: 'JOAP', table: 'joap', one: 'JOAP Entry', today: { c0: '25 NOV 2026' },
+        action: '＋ New JOAP Entry',
+        cols: ['DATE', 'A####', 'ENG 1/2 GB\nOIL CART', 'JOAP\nCODE', 'REASON', 'HRS REQ /\nHOURS REMAINING', 'NOTIFIED\nBY', 'EXPEDITER\nNOTIFIED', 'ENGINE MANAGER\nNOTIFIED', 'RESTRICTION', 'Init'],
+        rows: [
+          ['25 NOV 2026', '5789', '1/2/GB', 'B/EX3/EX3', 'Resample', '10 HRS', 'SrA M. Price', 'Yes', 'Notified', 'No flight until resample', 'MP'],
+          ['25 NOV 2026', '5753', '1/2/GB', 'A/A/A', 'Routine', '', '', '', '', '', 'KO'],
+          ['24 NOV 2026', '4485', '1/2/GB', 'A/A/A', 'Routine', '', '', '', '', '', 'KO']
+        ]
+      },
+      {
+        title: 'Sortie updates', table: 'upd', one: 'Sortie Update', today: { c0: '25 NOV 2026', c6: 'SSgt J. Ramirez' },
+        action: '＋ New Update',
+        cols: ['DATE', 'TIME', 'UNIT', 'SORTIE', 'A####', 'UPDATE POC', 'CONTROLLER', 'REMARKS'],
+        rows: [
+          ["25 NOV 2026", "1046", "73rd Phantoms", "PHTM27", "5809", "Capt L. Nguyen", "SSgt J. Ramirez", "Ops notified of PMC status before 1300 takeoff; sortie held"],
+          ["24 NOV 2026", "1500", "73rd Phantoms", "PHTM27", "5809", "Capt L. Nguyen", "TSgt K. Owens", "25 Nov takeoff moved 1200 → 1300"],
+          ["24 NOV 2026", "1150", "512th Bandit 6", "BNDT25", "4471", "Maj D. Shaw", "TSgt K. Owens", "Crew swap; took off at 1057"],
+          ["23 NOV 2026", "1240", "73rd Phantoms", "PHTM23", "5844", "Capt L. Nguyen", "Maj T. Cole", "Sortie cancelled: aircraft PMC"]
+        ]
+      }
+    ];
+    const q = (this.state.query || '').toLowerCase();
+    const sections = defs.map((d) => {
+      const rows = arrRows(d.table, d.one, d.cols, d.rows, q, (v, label) => {
+          if (label === 'Init' && !v) return { v: 'UNSIGNED', font: 'inherit', weight: '600', color: '#7a5200', bg: '#fff3d6' };
+          if (label === 'RESTRICTION' && v) return { v, font: 'inherit', weight: '600', color: '#c62828', bg: '#fdecea' };
+          if (label.startsWith('JOAP') && v && v !== 'A/A/A') return { v, font: MONO, weight: '600', color: '#7a5200', bg: '#fff3d6' };
+          const mono = /MAN#|JOAP|ENG 1\/2/.test(label);
+          const bold = label === 'A####' || label === 'Init' || label === 'SORTIE';
+          return { v, font: mono ? MONO : 'inherit', weight: bold ? '600' : '400', color: '#111111', bg: 'transparent' };
+        });
+      const hidden = this.state.hidden || {};
+      const off = !!hidden[d.title];
+      return {
+        title: d.title, action: d.action, add: arrAdd(d.table, 'New ' + d.one, d.cols, d.today), cols: d.cols, rows, empty: rows.length === 0,
+        caption: rows.length + (rows.length === 1 ? ' entry' : ' entries') + (off ? ' · hidden' : ''),
+        open: !off,
+        rot: off ? 'rotate(-90deg)' : 'none',
+        toggle: () => this.setState({ hidden: { ...hidden, [d.title]: !off } })
+      };
+    });
+    return {
+      confirm,
+      modal,
+      sections,
+      query: this.state.query,
+      setQuery: (v) => this.setState({ query: v })
+    };
+  }
+}
+</script>
+</body>
+</html>

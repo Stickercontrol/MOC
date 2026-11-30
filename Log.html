@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · log</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">Maj T. Cole</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<main style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600;">Log</h1>
+<span style="font-size: 13.5px; color: #666666;">Wed 25 Nov 2026 · Julian 26329 · Week of Mon 23 Nov</span>
+<div role="group" aria-label="Log view" style="display: inline-flex; padding: 4px; gap: 4px; background: #ffffff; border: 1px solid #dddddd; border-radius: 8px; align-self: flex-start;">
+<a href="DailyLog.html" aria-current="false" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 6px; font-size: 15px; font-weight: 600; text-decoration: none; color: #3347ff; background: transparent;">List</a>
+<a href="Log.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 6px; font-size: 15px; font-weight: 600; text-decoration: none; color: #ffffff; background: #3347ff;">Grid</a>
+</div>
+</div>
+<a href="NewStatusEntry.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; background: #3347ff; color: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none;">＋ New Entry</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;">
+<span style="font-size: 13.5px; color: #666666;">Select one or more days · {{daysSummary}}</span>
+<button type="button" onClick="{{pickWeek}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: {{weekBtn.color}}; background: {{weekBtn.bg}}; border: {{weekBtn.border}};">{{weekBtn.text}}</button>
+<button type="button" onClick="{{pickToday}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: #111111; background: #ffffff; border: 1px solid #dddddd;">Today Only</button>
+</div>
+<div style="display: flex; align-items: stretch; gap: 8px;">
+<button type="button" onClick="{{prevWeek}}" aria-label="Previous week" style="flex: 0 0 auto; width: 56px; border: 1px solid #6a9dff; border-radius: 10px; background: #ffffff; color: #3347ff; font: inherit; font-size: 22px; font-weight: 600; cursor: pointer;">‹</button>
+<div role="group" aria-label="Days · select one or more" style="flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<button type="button" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="min-height: 64px; border-radius: 10px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: {{d.border}}; background: {{d.bg}}; color: #111111;">
+<span style="font-size: 13px; font-weight: 600; text-transform: uppercase; color: {{d.labelColor}};">{{d.check}}{{d.dow}}</span>
+<span style="font-size: 17px; font-weight: 600;">{{d.date}}</span>
+<span style="font-size: 13px; color: #666666;">{{d.count}} rows</span>
+</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{nextWeek}}" aria-label="Next week" style="flex: 0 0 auto; width: 56px; border: 1px solid #6a9dff; border-radius: 10px; background: #ffffff; color: #3347ff; font: inherit; font-size: 22px; font-weight: 600; cursor: pointer;">›</button>
+</div>
+<sc-if value="{{offWeek}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13.5px; color: #666666;">
+<span>Showing week of {{weekLabel}}</span>
+<button type="button" onClick="{{thisWeek}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #2b39cd; cursor: pointer;">Back to This Week</button>
+</div>
+</sc-if>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.FilterBar" placeholder="Search tail, JCN, WUC or initials" query="{{query}}" on-query-change="{{setQuery}}"></x-import>
+<div role="group" aria-label="Blocks · select one or more" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{chipList}}" as="k" hint-placeholder-count="8">
+<button type="button" aria-pressed="{{k.on}}" onClick="{{k.toggle}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: {{k.color}}; background: {{k.bg}}; border: {{k.border}};">{{k.text}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+<span style="font-size: 13.5px; font-weight: 600; color: #666666; margin-right: 4px;">Within each day:</span>
+<div role="radiogroup" aria-label="Order within each day" style="display: inline-flex; padding: 4px; gap: 4px; background: #ffffff; border: 1px solid #dddddd; border-radius: 8px;">
+<sc-for list="{{orderOpts}}" as="o" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; color: {{o.color}}; background: {{o.bg}};">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<section aria-label="Log" style="background: #ffffff; border-radius: 10px; overflow-x: auto;">
+<div style="font-size: 13.5px; width: max-content; min-width: 100%;">
+<div style="display: grid; grid-template-columns: {{grid}};">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="7">
+<div style="background: #e9f2ff; border-left: 2px solid #ffffff; grid-column: {{g.span}};">
+<button type="button" aria-expanded="{{g.open}}" onClick="{{g.toggle}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #1c3a9e; text-transform: uppercase; cursor: pointer; white-space: nowrap;">
+<span aria-hidden="true" style="display: inline-block; width: 16px; text-align: center; font-size: 15px; transform: {{g.rot}};">▾</span>{{g.label}}
+</button>
+</div>
+</sc-for>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="10">
+<div style="padding: 8px; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase; border-bottom: 1px solid #dddddd; white-space: pre-line; display: flex; align-items: flex-end; border-left: {{c.edge}};">{{c.label}}</div>
+</sc-for>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+<sc-if value="{{r.isDate}}" hint-placeholder-val="{{false}}">
+<div style="background: #f0f0f0; border-bottom: 1px solid #dddddd;">
+<button type="button" aria-expanded="{{r.open}}" onClick="{{r.toggle}}" style="position: sticky; left: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; background: transparent; font: inherit; cursor: pointer; color: #111111;">
+<span aria-hidden="true" style="display: inline-block; width: 20px; text-align: center; font-size: 17px; color: #3347ff; transform: {{r.rot}};">▾</span>
+<span style="font-size: 15px; font-weight: 600;">{{r.date}}</span>
+<span style="font-size: 13.5px; color: #666666;">{{r.summary}}</span>
+</button>
+</div>
+</sc-if>
+<sc-if value="{{r.isAc}}" hint-placeholder-val="{{false}}">
+<div style="background: #ffffff; border-bottom: 1px solid #f3f3f3; border-top: 1px solid #dddddd;">
+<span style="position: sticky; left: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px;"><span style="font-family: {{r.acFont}}; font-size: 15px; font-weight: 600; color: #1c3a9e;">{{r.tail}}</span><span style="font-size: 13.5px; color: #666666;">{{r.acSummary}}</span></span>
+</div>
+</sc-if>
+<sc-if value="{{r.isRow}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: {{grid}}; border-bottom: 1px solid #f3f3f3;">
+<sc-for list="{{r.cells}}" as="x" hint-placeholder-count="10">
+<sc-if value="{{x.isText}}" hint-placeholder-val="{{true}}">
+<div style="padding: 7px 8px; display: flex; align-items: center; min-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: {{x.edge}}; font-family: {{x.font}}; font-weight: {{x.weight}}; color: {{x.color}}; background: {{x.bg}}; box-shadow: {{x.shadow}};">{{x.v}}</div>
+</sc-if>
+<sc-if value="{{x.isBtn}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 4px; display: flex; align-items: center; justify-content: center; gap: 6px;"><sc-if value="{{x.has}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="SCTechDesignSystem_9f6dac.RowActionButton" on-click="{{x.edit}}">Edit</x-import></sc-if></div>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</section>
+<span style="font-size: 13.5px; color: #666666;">Each block is independent, as in the workbook: a row can hold a status change, a tow and a sortie for different aircraft. Edit changes one block of a row; to sign a block, open Edit and choose Save and Sign; editing a signed block first asks you to confirm; each changed cell is outlined in gold and the block needs a new Init. Rows with a number in A#### / UNIT (71, 73, 512) are unit-level entries. An empty Init on a filled block is shown as UNSIGNED.</span>
+</main>
+<sc-if value="{{modal.open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(16, 18, 35, 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box;">
+<div role="dialog" aria-modal="true" aria-label="{{modal.title}}" style="width: 100%; max-width: 800px; background: #ffffff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column;">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #eeeeee;">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700;">{{modal.title}}</h2>
+<button type="button" onClick="{{modal.cancel}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; background: transparent; font: inherit; font-size: 17px; color: #666666; cursor: pointer;">✕</button>
+</div>
+<div style="padding: 20px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px;">
+<sc-for list="{{modal.fields}}" as="f" hint-placeholder-count="6">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; grid-column: {{f.wide}};">{{f.label}}
+<input value="{{f.value}}" onChange="{{f.set}}" placeholder="{{f.hint}}" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid #eeeeee;">
+<button type="button" onClick="{{modal.cancel}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Cancel</button>
+<button type="button" onClick="{{modal.save}}" style="height: {{modal.saveH}}; padding: 0 24px; border-radius: 8px; border: {{modal.saveBorder}}; background: {{modal.saveBg}}; color: {{modal.saveInk}}; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">{{modal.saveLabel}}</button>
+<sc-if value="{{modal.canSign}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{modal.saveSign}}" title="Saves and signs as {{modal.signer}}" style="height: 52px; padding: 0 24px; border-radius: 8px; border: 0; background: #3347ff; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Save and Sign</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{confirm.open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(16, 18, 35, 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box;">
+<div role="alertdialog" aria-modal="true" aria-label="{{confirm.title}}" style="position: sticky; top: 96px; width: 100%; max-width: 520px; background: #ffffff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column;">
+<div style="padding: 20px 24px 8px; display: flex; flex-direction: column; gap: 10px;">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700;">{{confirm.title}}</h2>
+<span style="font-size: 15px; line-height: 1.5;">{{confirm.message}}</span>
+<span style="font-size: 13.5px; color: #666666; line-height: 1.5;">{{confirm.detail}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 16px 24px 20px;">
+<button type="button" onClick="{{confirm.cancel}}" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #6a9dff; background: #ffffff; color: #3347ff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">No, Cancel</button>
+<button type="button" onClick="{{confirm.ok}}" style="height: 44px; padding: 0 20px; border-radius: 8px; border: 0; background: #3347ff; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;">Yes, Continue</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: [], query: '', hidden: {}, shut: {}, wk: 0, days: ['2026-11-25'] };
+  }
+  renderVals() {
+    // Signed entry warning (card 14): ask before editing a signed entry; No leaves it unchanged.
+    const C = this.state.confirm || null;
+    const askConfirm = (cfg) => this.setState({ confirm: cfg });
+    const confirm = C ? {
+      open: true, title: C.title, message: C.message, detail: C.detail || '',
+      cancel: () => this.setState({ confirm: null }),
+      ok: () => { this.setState({ confirm: null }); C.then(); }
+    } : { open: false };
+    const signedWarn = (then) => askConfirm({
+      title: 'Signed entry',
+      message: 'You are about to modify a signed entry. Would you like to continue?',
+      detail: 'If you save a change, the sign-off is cleared and the entry must be signed again. The original stays on record.',
+      then
+    });
+    // In-page popup: add or edit a record without leaving the page. Saved changes live in state.store[table].
+    const M = this.state.modal || null;
+    const tbl = (name) => (this.state.store || {})[name] || { edits: {}, added: [] };
+    const openModal = (cfg) => this.setState({ modal: cfg });
+    const modal = M ? {
+      open: true,
+      title: M.title,
+      saveLabel: M.saveLabel || 'Save',
+      fields: M.fields.map((f) => ({
+        label: f.label,
+        hint: f.hint || '',
+        wide: f.wide ? 'span 2' : 'span 1',
+        value: M.values[f.key] === undefined ? '' : M.values[f.key],
+        set: (e) => this.setState({ modal: { ...M, values: { ...M.values, [f.key]: e.target.value } } })
+      })),
+      cancel: () => this.setState({ modal: null }),
+      // Optional Save and Sign: same save, plus the signed-in user's initials (M.sign holds the extra values).
+      canSign: !!M.sign, signer: M.signer || '',
+      saveH: '52px', saveBorder: M.sign ? '1px solid #6a9dff' : '0', saveBg: M.sign ? '#ffffff' : '#3347ff', saveInk: M.sign ? '#3347ff' : '#ffffff',
+      save: () => this.saveModal(M, M.values),
+      saveSign: () => this.saveModal(M, { ...M.values, ...(M.sign || {}) })
+    } : { open: false, fields: [] };
+    this.saveModal = (Mx, vals) => {
+        const st = this.state.store || {};
+        const t = st[Mx.table] || { edits: {}, added: [] };
+        const next = (Mx.key === null || Mx.key === undefined)
+          ? { ...t, added: [{ ...vals, _id: 'n' + Date.now() + '-' + t.added.length }].concat(t.added) }
+          : { ...t, edits: { ...t.edits, [Mx.key]: { ...(t.edits[Mx.key] || {}), ...vals } } };
+        this.setState({ modal: null, store: { ...st, [Mx.table]: next } });
+    };
+    // Saved records first (newest on top), then the sample data, with any edits merged in.
+    const merged = (name, list, idOf) => {
+      const t = tbl(name);
+      const all = t.added.map((a) => ({ ...a, _new: true })).concat(list.map((x) => ({ ...x, _id: idOf(x) })));
+      return all.map((x) => t.edits[x._id] ? { ...x, ...t.edits[x._id], _edited: true } : x);
+    };
+    const TAG = (x) => x._new ? 'New' : x._edited ? 'Edited' : '';
+    const BLOCKS = [
+      { key: 's', label: 'Status', cols: [['A#### / UNIT', 96], ['STATUS', 80], ['SDC', 50], ['(M) JCN', 124], ['ETIC / BB', 110], ['(S) JCN', 124], ['PTS +', 60], ['AS OF', 70], ['NOTIFIED BY', 110], ['Init', 64]] },
+      { key: 't', label: 'Tow', cols: [['A####', 70], ['LOC', 56], ['FUEL (lbs)\nTOW', 90], ['DEFUEL CERT\n/ PRIO', 100], ['Init', 64]] },
+      { key: 'f', label: 'Sortie', cols: [['SORTIE', 76], ['A####', 70], ['C/R', 56], ['380\nCHK', 56], ['SHOW', 56], ['FULL', 56], ['ENG', 56], ['TAXI', 56], ['R/B', 56], ['SCH\nT/O', 60], ['SCH\nLND', 60], ['ACT\nT/O', 60], ['ACT\nLND', 60], ['Init', 64]] },
+      { key: 'e', label: 'ETIC', cols: [['A####', 70], ['ETIC @', 80], ['ETIC (NEW)', 96], ['NOTIFIER', 120], ['Init', 64]] },
+      { key: 'n', label: 'Engine Run', cols: [['A####', 70], ['SPOT', 56], ['MAN#', 76], ['MAN#2', 76], ['REASON', 150], ['Init', 64]] },
+      { key: 'rb', label: 'Red Ball', cols: [['A####', 70], ['SYM', 48], ['WUC', 70], ['SHOP', 70], ['COMP\nPOS', 56], ['RB JCN', 124], ['ETIC', 60], ['AS OF', 60], ['DISCREPANCY *R/B*', 330], ['Init', 64]] },
+      { key: 'c', label: 'CANN', cols: [['CANN AUTH', 96], ['EMP #', 64], ['FROM', 60], ['TO', 60], ['SYM', 48], ['JCN', 124], ['DOC# 499', 150], ['WUC', 84], ['PWC', 70], ['NSN', 130], ['NOMENCLATURE', 130], ['POS*', 52], ['CANN# 83', 100], ['Init', 64]] }
+    ];
+    const D = (date, iso) => ({ date, iso });
+    const data = [
+      D("MON 16 NOV 2026", "2026-11-16"),
+      { f: ["BNDT11", "4471", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0800", "0933", "MP"] },
+      { f: ["TACO11", "5706", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0905", "1126", "RD"] },
+      { f: ["PHTM11", "5751", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "1002", "1229", "KO"] },
+      { f: ["OSPR11", "0041", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1027", "1306", "JR"] },
+      { f: ["BNDT12", "4477", "", "", "0945", "1000", "1035", "1048", "", "1100", "1500", "1056", "1455", "RD"] },
+      { f: ["PHTM12", "5759", "", "", "1145", "1200", "1235", "1248", "", "1300", "1600", "1258", "1604", "MP"] },
+      { f: ["TACO12", "5702", "", "", "1245", "1300", "1335", "1348", "", "1400", "1700", "1401", "1701", "TC"] },
+      { f: ["OSPR12", "0051", "", "", "1345", "1400", "1435", "1448", "", "1500", "1800", "1504", "1758", "KO"] },
+      D("TUE 17 NOV 2026", "2026-11-17"),
+      { f: ["BNDT13", "4477", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0801", "0934", "JR"] },
+      { f: ["TACO13", "5710", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0855", "1127", "KO"] },
+      { f: ["PHTM13", "5759", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "1003", "1230", "TC"] },
+      { f: ["OSPR13", "0051", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1028", "1254", "RD"] },
+      { f: ["BNDT14", "4482", "", "", "0945", "1000", "1035", "1048", "", "1100", "1500", "1057", "1456", "KO"] },
+      { f: ["PHTM14", "5771", "", "", "1145", "1200", "1235", "1248", "", "1300", "1600", "1259", "1605", "JR"] },
+      { f: ["TACO14", "5718", "", "", "1245", "1300", "1335", "1348", "", "1400", "1700", "1402", "1702", "MP"] },
+      { f: ["OSPR14", "0058", "", "", "1345", "1400", "1435", "1448", "", "1500", "1800", "1505", "1759", "TC"] },
+      D("WED 18 NOV 2026", "2026-11-18"),
+      { f: ["BNDT15", "4482", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0802", "0935", "RD"] },
+      { f: ["TACO15", "5718", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0856", "1128", "TC"] },
+      { f: ["PHTM15", "5771", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "1004", "1231", "MP"] },
+      { f: ["OSPR15", "0058", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1029", "1255", "KO"] },
+      { f: ["BNDT16", "4490", "", "", "0945", "1000", "1035", "1048", "", "1100", "1500", "1058", "1457", "TC"] },
+      { f: ["PHTM16", "5795", "", "", "1145", "1200", "1235", "1248", "", "1300", "1600", "1300", "1606", "RD"] },
+      { f: ["TACO16", "5726", "", "", "1245", "1300", "1335", "1348", "", "1400", "1700", "1403", "1703", "JR"] },
+      { f: ["OSPR16", "0066", "", "", "1345", "1400", "1435", "1448", "", "1500", "1800", "1455", "1800", "MP"] },
+      D("THU 19 NOV 2026", "2026-11-19"),
+      { f: ["BNDT17", "4482", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0803", "0936", "KO"] },
+      { f: ["TACO17", "5726", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0857", "1129", "MP"] },
+      { f: ["PHTM17", "5753", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "1005", "1232", "JR"] },
+      { f: ["OSPR17", "0066", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1030", "1256", "TC"] },
+      { f: ["BNDT18", "4493", "", "", "0945", "1000", "1035", "1048", "", "1100", "1500", "1059", "1458", "MP"] },
+      { f: ["PHTM18", "5801", "", "", "1145", "1200", "1235", "1248", "", "1300", "1600", "1301", "1554", "KO"] },
+      { f: ["TACO18", "5734", "", "", "1245", "1300", "1335", "1348", "", "1400", "1700", "1404", "1704", "RD"] },
+      { f: ["OSPR18", "0073", "", "", "1345", "1400", "1435", "1448", "", "1500", "1800", "1456", "1801", "JR"] },
+      D("FRI 20 NOV 2026", "2026-11-20"),
+      { s: ["5789", "NMCMD", "RC", "263212145003", "3 Dec / 2300", "", "", "0005", "", "MP"], f: ["BNDT19", "4499", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0804", "0924", "TC"] },
+      { s: ["5753", "NMCMC", "RC", "263240266001", "23 Nov / 2200", "", "", "0800", "", "KO"], f: ["TACO19", "5734", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0858", "1130", "JR"] },
+      { s: ["0047", "PMCBF", "SU", "263160375001", "27 Nov / 2350", "263160377001", "0020", "2300", "", "JR"], f: ["PHTM19", "5817", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "0955", "1233", "RD"] },
+      { f: ["OSPR19", "0073", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1031", "1257", "MP"] },
+      { f: ["BNDT20", "4505", "", "", "0945", "1000", "1035", "1048", "", "1100", "1500", "1100", "1459", "JR"] },
+      { f: ["PHTM20", "5831", "", "", "1145", "1200", "1235", "1248", "", "1300", "1600", "1302", "1555", "TC"] },
+      { f: ["TACO20", "5742", "", "", "1245", "1300", "1335", "1348", "", "1400", "1700", "1405", "1705", "KO"] },
+      { f: ["OSPR20", "0081", "", "", "1345", "1400", "1435", "1448", "", "1500", "1800", "1457", "1802", "RD"] },
+      D("SAT 21 NOV 2026", "2026-11-21"),
+      { f: ["BNDT21", "4505", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0755", "0936", "TC"] },
+      { f: ["TACO21", "5742", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0903", "1126", "MP"] },
+      { f: ["PHTM21", "5831", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "0956", "1234", "KO"] },
+      { f: ["OSPR21", "0081", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1029", "1301", "RD"] },
+      D("SUN 22 NOV 2026", "2026-11-22"),
+      { s: ["4482", "FMC", "", "", "", "", "", "0530", "", "KO"], t: ["4496", "1001", "TOW", "", "RD"] },
+      { s: ["4496", "NMCBB", "RC", "263228138001", "7 Dec / 1800", "263287739001", "0020", "0930", "", "MP"] },
+      D("MON 23 NOV 2026", "2026-11-23"),
+      { s: ["4485", "FMC", "", "", "", "", "", "0001", "", "RD"], n: ["5844", "E4", "1128", "", "COMP WASH", "MP"], t: ["5753", "E30", "TOW", "", "RD"], f: ["BNDT22", "4485", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0800", "0932", "KO"], rb: ["5809", "X", "64AK0", "ALLAV", "0", "263270301001", "1500", "1410", "*R/B* PILOT ICS WILL NOT TRANSMIT", "MP"], e: ["5844", "1800", "2300", "TSgt K. Owens", "KO"] },
+      { s: ["0078", "NMCBB", "RC", "263200900001", "2 Dec / 1601", "263255850001", "0030", "0410", "", "JR"], n: ["5844", "E30", "018014", "", "OPS CHK", ""], t: ["5706", "E24", "TOW", "", "RD"], f: ["TACO22", "5746", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0905", "1125", "MP"] },
+      { s: ["5706", "NMCSE", "SU", "", "", "263284514001", "0050", "1940", "", "KO"], t: ["5782", "E25", "TOW", "", "MP"], f: ["PHTM22", "5809", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "1002", "1228", "JR"] },
+      { s: ["71", "", "", "", "X", "", "", "2010", "", "TC"], f: ["PHTM23", "5844", "", "", "", "", "", "", "", "1300", "1600", "N/A", "N/A", "KO"] },
+      { f: ["OSPR22", "0084", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1027", "1305", "TC"] },
+      { f: ["BNDT23", "4508", "", "", "0945", "1000", "1035", "1048", "", "1100", "1500", "1056", "1454", "MP"] },
+      { f: ["TACO23", "5778", "", "", "1245", "1300", "1335", "1348", "", "1400", "1700", "1401", "1700", "RD"] },
+      { f: ["OSPR23", "0091", "", "", "1345", "1400", "1435", "1448", "", "1500", "1800", "1504", "1757", "JR"] },
+      D("TUE 24 NOV 2026", "2026-11-24"),
+      { t: ["4485", "E9", "TOW", "", "RD"], s: ["5782", "NMCMC", "PJ", "263285695001", "1 Dec / 2300", "", "", "0816", "", "MP"], c: ["593-113", "1031", "4496", "0078", "", "263280158001", "J411SP63288412", "311002", "AVAPG", "6610015338250", "SFI DISPLAY", "NO", "263280171", "JR"], f: ["BNDT24", "4511", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0801", "0933", "TC"], rb: ["5782", "X", "28000", "AVAPG", "0", "263280511001", "2HR", "1230", "*R/B* LEFT SUCTION LIFT PUMP FAILED TO TEST", "MP"], n: ["5753", "E26", "1501", "", "MX OPS CHK", "MP"], e: ["5789", "2300", "0300 +1", "Maj T. Cole", "TC"] },
+      { t: ["4482", "E6", "5K", "P2", "MP"], s: ["5809", "PMCMG", "RC", "263245698001", "30 Nov / 2300", "", "", "0925", "", "JR"], c: ["593-114", "1047", "5782", "5706", "X", "263280162001", "J411SP63288600", "27502004", "AVAPG", "1650014744638", "LH HPDU #1", "NO", "263280185", "KO"], f: ["TACO24", "5778", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0855", "1126", "JR"] },
+      { s: ["73", "", "", "", "X", "", "", "2015", "", "TC"], f: ["PHTM24", "5844", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "1003", "1229", "RD"] },
+      { f: ["OSPR24", "0091", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1028", "1306", "MP"] },
+      { f: ["BNDT25", "4471", "", "", "0945", "1000", "1035", "1048", "", "1100", "1500", "1057", "1455", "JR"] },
+      { f: ["PHTM25", "5809", "", "", "1145", "1200", "1235", "1248", "", "1300", "1600", "1259", "1604", "TC"] },
+      { f: ["TACO25", "5702", "", "", "1245", "1300", "1335", "1348", "", "1400", "1700", "1402", "1701", "KO"] },
+      { f: ["OSPR25", "0044", "", "", "1345", "1400", "1435", "1448", "", "1500", "1800", "1505", "1758", "RD"] },
+      D("WED 25 NOV 2026 \u00b7 TODAY", "2026-11-25"),
+      { s: ["5844", "PMCBF", "SU", "263275526001", "30 Nov / 1200", "263293232001", "0040", "0530", "", "TC"], t: ["5809", "E34", "20K", "P2", "KO"], n: ["5789", "E28", "00881", "", "OPS CHK", "MP"], f: ["BNDT26", "4485", "", "", "0645", "0700", "0735", "0748", "", "0800", "0930", "0802", "0934", "KO"], rb: ["0078", "X", "22CBV", "ALLTP", "1", "263290412001", "1100", "1019", "*R/B* #1 ENG BEEPS LOW AT 93/98% NF", "MP"], e: ["5753", "1200", "1300", "SSgt J. Ramirez", "JR"], c: ["593-117", "1052", "5844", "5753", "", "263290266001", "J447EE63298301", "42DLA", "AVAPG", "1680015521873", "ECBU", "NO", "263290190", ""] },
+      { s: ["512", "", "", "", "X", "", "", "0600", "", "TC"], t: ["5844", "E29", "TOW", "", "RD"], f: ["TACO26", "5702", "", "", "0745", "0800", "0835", "0848", "", "0900", "1130", "0856", "1127", "RD"], rb: ["4485", "X", "15AAH", "AUH01", "0", "263290431001", "1500", "1403", "*R/B* RED DAMPER L/O/O/L", "RD"] },
+      { s: ["5753", "NMCMC", "RC", "263252245001", "25 Nov / 1800", "", "", "1133", "SSgt J. Ramirez", "JR"], f: ["PHTM26", "5838", "", "", "0845", "0900", "0935", "0948", "", "1000", "1230", "1004", "1230", "KO"] },
+      { f: ["OSPR26", "0044", "", "", "0915", "0930", "1005", "1018", "", "1030", "1300", "1029", "1254", "JR"] },
+      { f: ["PHTM27", "5809", "", "", "", "", "", "", "", "1300", "1600", "", "", ""] },
+      { f: ["TACO27", "5718", "", "", "1245", "1300", "1335", "1348", "", "1400", "1700", "1403", "", ""] },
+      { f: ["BNDT27", "4471", "", "", "0945", "1000", "1035", "1048", "", "1100", "1500", "1058", "1456", "RD"] },
+      { f: ["OSPR27", "0058", "", "", "1345", "1400", "1435", "1448", "", "1500", "1800", "1455", "", ""] }
+    ];
+    // Each block in a row is edited on its own. Saving clears Init so the change gets signed again.
+    const ME = { name: 'Maj T. Cole', initials: 'TC' };
+    const logEdits = tbl('log').edits;
+    data.forEach((d, i) => {
+      if (d.date) return;
+      d._i = i;
+      BLOCKS.forEach((b) => {
+        const e = logEdits[i + '|' + b.key];
+        if (!e) return;
+        d['_was_' + b.key] = d[b.key] || [];
+        d[b.key] = b.cols.map((c, j) => c[0] === 'Init' ? (e._signedBy || '') : (e['c' + j] === undefined ? '' : String(e['c' + j])));
+      });
+    });
+    const sel = this.state.sel || [];
+    const mkChips = (opts) => ['All'].concat(opts).map((l) => {
+      const on = l === 'All' ? sel.length === 0 : sel.includes(l);
+      return {
+        text: (on && l !== 'All' ? '✓ ' : '') + l, on,
+        color: on ? '#3347ff' : '#111111', bg: on ? '#e9f2ff' : '#ffffff', border: on ? '2px solid #3347ff' : '1px solid #dddddd',
+        toggle: () => this.setState({ sel: l === 'All' ? [] : (on ? sel.filter((x) => x !== l) : sel.concat([l])) })
+      };
+    });
+    const q = (this.state.query || '').toLowerCase();
+    const shown = sel.length === 0 ? BLOCKS : BLOCKS.filter((b) => sel.includes(b.label));
+    const PAL = { FMC: ['#2c6e31', '#bcd682'], PMC: ['#7a5200', '#fff3d6'], NMC: ['#c62828', '#fdecea'] };
+    const groups = [];
+    const cols = [];
+    const widths = [];
+    let colNo = 1;
+    const shut = this.state.shut || {};
+    shown.forEach((b) => {
+      const off = !!shut[b.key];
+      const span = off ? 1 : b.cols.length + 1;
+      groups.push({
+        label: b.label, span: colNo + ' / span ' + span, open: !off,
+        rot: off ? 'rotate(-90deg)' : 'none',
+        toggle: () => this.setState({ shut: { ...shut, [b.key]: !off } })
+      });
+      if (off) {
+        cols.push({ label: 'Hidden', edge: '2px solid #dddddd' });
+        widths.push('120px');
+      } else {
+        b.cols.forEach((c, i) => {
+          cols.push({ label: c[0], edge: i === 0 ? '2px solid #dddddd' : '0' });
+          widths.push(c[1] + 'px');
+        });
+        cols.push({ label: '', edge: '0' });
+        widths.push('76px');
+      }
+      colNo += span;
+    });
+    const mono = (label) => /JCN|DOC#|NSN|CANN#|MAN#/.test(label);
+    const countFor = (id) => { let cur = null, n = 0; data.forEach((d) => { if (d.date) cur = d.iso; else if (cur === id) n += 1; }); return n; };
+    // Week strip (weeks start Monday; "today" in this mockup is Wed 25 Nov 2026).
+    const TODAY = '2026-11-25';
+    const isoOf = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const DOWS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const wk = this.state.wk || 0;
+    const wStart = new Date(2026, 10, 23 + 7 * wk);
+    const selDays = this.state.days || [TODAY];
+    const weekIds = [];
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(wStart.getFullYear(), wStart.getMonth(), wStart.getDate() + i);
+      const id = isoOf(d);
+      const on = selDays.includes(id);
+      weekIds.push({ id, d });
+      days.push({
+        on, check: on ? '✓ ' : '',
+        dow: DOWS[d.getDay()] + (id === TODAY ? ' · today' : ''),
+        date: d.getDate() + ' ' + MONS[d.getMonth()],
+        count: countFor(id),
+        bg: on ? '#e9f2ff' : '#ffffff',
+        border: on ? '2px solid #3347ff' : '1px solid #dddddd',
+        labelColor: on ? '#3347ff' : '#666666',
+        pick: () => this.setState({ days: on ? (selDays.length > 1 ? selDays.filter((x) => x !== id) : selDays) : selDays.concat([id]) })
+      });
+    }
+    const wEnd = new Date(wStart.getFullYear(), wStart.getMonth(), wStart.getDate() + 6);
+    const allWeek = weekIds.every((x) => selDays.includes(x.id));
+    const shownDays = weekIds.filter((x) => selDays.includes(x.id)).slice().reverse();
+    const dayLabel = (x) => DOWS[x.d.getDay()] + ' ' + x.d.getDate() + ' ' + MONS[x.d.getMonth()] + ' 2026' + (x.id === TODAY ? ' · Today' : '');
+    const sameDay = (off) => isoOf(new Date(2026, 10, 25 + 7 * off));
+    const dayVals = {
+      days,
+      daysSummary: allWeek ? 'whole week' : (shownDays.length + (shownDays.length === 1 ? ' day' : ' days') + ' selected'),
+      weekBtn: { text: (allWeek ? '✓ ' : '') + 'Whole Week', color: allWeek ? '#3347ff' : '#111111', bg: allWeek ? '#e9f2ff' : '#ffffff', border: allWeek ? '2px solid #3347ff' : '1px solid #dddddd' },
+      pickWeek: () => this.setState({ days: allWeek ? [TODAY] : weekIds.map((x) => x.id) }),
+      pickToday: () => this.setState({ wk: 0, days: [TODAY] }),
+      prevWeek: () => this.setState({ wk: wk - 1, days: [sameDay(wk - 1)] }),
+      nextWeek: () => this.setState({ wk: wk + 1, days: [sameDay(wk + 1)] }),
+      thisWeek: () => this.setState({ wk: 0, days: [TODAY] }),
+      offWeek: wk !== 0,
+      weekLabel: wStart.getDate() + ' ' + MONS[wStart.getMonth()] + ' – ' + wEnd.getDate() + ' ' + MONS[wEnd.getMonth()] + ' 2026'
+    };
+    const order = this.state.order || 'time';
+    const orderOpts = [['time', 'Chronological'], ['ac', 'By Aircraft']].map((o) => ({ label: o[1], on: o[0] === order, color: o[0] === order ? '#ffffff' : '#3347ff', bg: o[0] === order ? '#3347ff' : 'transparent', pick: () => this.setState({ order: o[0] }) }));
+    const rows = [];
+    const hidden = this.state.hidden || {};
+    let rowCount = 0;
+    // Newest day first: regroup the sheet by date header and reverse the day order.
+    const chunks = [];
+    data.forEach((d) => { if (d.date) chunks.push([d]); else if (chunks.length) chunks[chunks.length - 1].push(d); });
+    chunks.reverse();
+    const MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+    const buildCells = (d, dayName) => {
+      const cells = [];
+      shown.forEach((b) => {
+        const vals = d[b.key];
+        if (shut[b.key]) {
+          cells.push({ isText: true, isBtn: false, v: vals ? '···' : '', color: '#666666', bg: 'transparent', weight: '600', edge: '2px solid #dddddd', font: 'inherit', shadow: 'none' });
+          return;
+        }
+        b.cols.forEach((c, i) => {
+          const isInit = c[0] === 'Init';
+          let v = vals ? vals[i] : '';
+          let color = '#111111', bg = 'transparent', weight = '400';
+          if (vals && isInit && !v) { v = 'UNSIGNED'; color = '#7a5200'; bg = '#fff3d6'; weight = '600'; }
+          else if (isInit) { weight = '600'; }
+          if (b.key === 's' && i === 1 && v) {
+            const k = v.startsWith('FMC') ? 'FMC' : v.startsWith('PMC') ? 'PMC' : v.startsWith('NMC') ? 'NMC' : '';
+            if (k) { color = PAL[k][0]; bg = PAL[k][1]; weight = '600'; }
+          }
+          if (/A####/.test(c[0]) && v) weight = '600';
+          cells.push({ isText: true, isBtn: false, v, color, bg, weight, edge: i === 0 ? '2px solid #dddddd' : '0', shadow: vals && d['_was_' + b.key] && !isInit && String(d['_was_' + b.key][i] || '') !== String(vals[i] || '') ? 'inset 0 0 0 2px #ffce4f' : 'none', font: mono(c[0]) ? MONO : 'inherit' });
+        });
+        const fields = b.cols.filter((c) => c[0] !== 'Init').map((c) => ({ key: 'c' + b.cols.indexOf(c), label: c[0].replace(/\n/g, ' '), wide: /DISCREPANCY|REASON|NOMENCLATURE/.test(c[0]) }));
+        cells.push({
+          isText: false, isBtn: true, has: !!vals,
+          edit: () => {
+            const go = () => openModal({
+              title: 'Edit ' + b.label + ' · ' + dayName, table: 'log', key: d._i + '|' + b.key, fields,
+              values: { ...Object.fromEntries(b.cols.map((c, j) => ['c' + j, vals ? String(vals[j] || '') : ''])), _signedBy: '' },
+              saveLabel: 'Save Changes', sign: { _signedBy: ME.initials }, signer: ME.name
+            });
+            // Signed = Init has 2+ characters and the block has 2+ filled cells (same test as the workbook).
+            const initIdx = b.cols.findIndex((c) => c[0] === 'Init');
+            const signed = vals && String(vals[initIdx] || '').trim().length >= 2 && vals.filter((v) => String(v || '').trim()).length >= 2;
+            if (signed) signedWarn(go); else go();
+          }
+
+        });
+      });
+      return cells;
+    };
+    // Which aircraft a block belongs to (Sortie keeps the tail in its second column; CANN uses the receiving aircraft).
+    const TAILCOL = { s: 0, t: 0, f: 1, e: 0, n: 0, rb: 0, c: 3 };
+    const tailOf = (b, vals) => {
+      const t = String(vals[TAILCOL[b.key]] || '').trim();
+      return /^\d{4}$/.test(t) ? t : (t ? 'Unit ' + t : 'No aircraft');
+    };
+    chunks.forEach((chunk) => {
+      const head = chunk[0];
+      if (!selDays.includes(head.iso)) return;
+      const dayName = head.date.replace(' · TODAY', '');
+      const off = !!hidden[head.date];
+      const list = chunk.slice(1).filter((d) => shown.some((b) => d[b.key]))
+        .filter((d) => !q || shown.map((b) => (d[b.key] || []).join(' ')).join(' ').toLowerCase().includes(q));
+      if (!list.length) return;
+      // By aircraft: each filled block becomes its own row under its aircraft, since blocks in one sheet row can belong to different aircraft.
+      const entries = [];
+      if (order === 'ac') list.forEach((d) => shown.forEach((b) => { if (d[b.key]) entries.push({ tail: tailOf(b, d[b.key]), d: { _i: d._i, [b.key]: d[b.key], ['_was_' + b.key]: d['_was_' + b.key] }, block: b.label }); }));
+      const n = order === 'ac' ? entries.length : list.length;
+      rowCount += n;
+      rows.push({ isDate: true, isRow: false, isAc: false, date: head.date, cells: [], open: !off, rot: off ? 'rotate(-90deg)' : 'none',
+        summary: n + (order === 'ac' ? (n === 1 ? ' entry' : ' entries') : (n === 1 ? ' row' : ' rows')) + (off ? ' · hidden' : ''),
+        toggle: () => this.setState({ hidden: { ...hidden, [head.date]: !off } }) });
+      if (off) return;
+      if (order === 'ac') {
+        const tails = [...new Set(entries.map((e) => e.tail))].sort((a, b) => (/^\d/.test(b) - /^\d/.test(a)) || a.localeCompare(b));
+        tails.forEach((t) => {
+          const mine = entries.filter((e) => e.tail === t);
+          rows.push({ isDate: false, isRow: false, isAc: true, tail: t, acFont: /^\d/.test(t) ? MONO : 'inherit', acSummary: mine.length + (mine.length === 1 ? ' entry' : ' entries') + ' · ' + [...new Set(mine.map((e) => e.block))].join(', '), cells: [] });
+          mine.forEach((e) => rows.push({ isDate: false, isRow: true, isAc: false, cells: buildCells(e.d, dayName) }));
+        });
+      } else {
+        list.forEach((d) => rows.push({ isDate: false, isRow: true, isAc: false, cells: buildCells(d, dayName) }));
+      }
+    });
+    return {
+      confirm,
+      modal,
+      orderOpts,
+      grid: widths.join(' '),
+      groups,
+      cols,
+      rows,
+      rowCount,
+      ...dayVals,
+      chipList: mkChips(BLOCKS.map((b) => b.label)),
+      query: this.state.query,
+      setQuery: (v) => this.setState({ query: v })
+    };
+  }
+}
+</script>
+</body>
+</html>

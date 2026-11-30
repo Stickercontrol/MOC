@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · aircraft 5809</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">SSgt J. Ramirez</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<main style="max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<nav aria-label="Back to" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;">
+<a href="StatusBoard.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none;">‹ Status</a>
+<a href="FlyingSchedule.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none;">‹ Sortie Schedule</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600;">Aircraft History</h1>
+<span style="font-size: 13.5px; color: #666666;">Wed 25 Nov 2026 · Julian 26329 · Week of Mon 23 Nov</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+<div style="display: flex; align-items: center; gap: 12px;">
+<h2 style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 700; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;">5809</h2>
+<span style="display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #7a5200; background: #fff3d6;">PMC</span>
+</div>
+<a href="NewStatusEntry.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 8px; background: #3347ff; color: #ffffff; font-size: 17px; font-weight: 600; text-decoration: none;">＋ New Entry for 5809</a>
+</div>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="warning" title="Scheduled to fly at 1300 today" detail="Sortie PHTM27 · 73rd Phantoms · Status is PMCMG. Held on the ground; Ops notified at 1046."></x-import>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+<div style="background: #ffffff; border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Discrepancy</span>
+<span style="font-size: 15px; font-weight: 600;">VHF #2 reads invalid CIK on power-on</span>
+<span style="font-size: 13.5px; color: #666666;">PMCMG · D code RC · As of 24 Nov / 0925</span>
+</div>
+<div style="background: #ffffff; border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">ETIC</span>
+<span style="font-size: 15px; font-weight: 600;">30 Nov / 2300</span>
+<span style="font-size: 13.5px; color: #666666;">1 open item · JCN 263245698001</span>
+</div>
+<div style="background: #ffffff; border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Spot and flying</span>
+<span style="font-size: 15px; font-weight: 600;">E34 · Last flown 24 Nov</span>
+<span style="font-size: 13.5px; color: #666666;">73rd Phantoms · 1 non-fly day · no category</span>
+</div>
+</div>
+
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.FilterBar" placeholder="Search this aircraft's history"></x-import>
+<div role="group" aria-label="Filters · select one or more" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{chipList}}" as="k" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{k.on}}" onClick="{{k.toggle}}" style="min-height: 44px; padding: 0 14px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-sizing: border-box; color: {{k.color}}; background: {{k.bg}}; border: {{k.border}};">{{k.text}}</button>
+</sc-for>
+</div>
+
+<sc-for list="{{days}}" as="d" hint-placeholder-count="3">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.SectionCard" label="{{d.label}}">
+<sc-for list="{{d.items}}" as="e" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 0;">
+<span style="flex: 0 0 auto; width: 52px; margin-left: 18px; padding: 6px 0; border-radius: 6px; text-align: center; font-size: 13px; font-weight: 600; color: {{e.codeText}}; background: {{e.codeBg}};">{{e.code}}</span>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.ListRow" title="{{e.title}}" caption="{{e.caption}}" trailing="{{e.trailing}}" style="flex-grow: 1; min-width: 0;"></x-import>
+</div>
+</sc-for>
+</x-import>
+</sc-for>
+</main>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: [] };
+  }
+  renderVals() {
+    const CODE = { Status: ['STS', '#ffffff', '#3347ff', '#111111'], Tow: ['TOW', '#ffffff', '#162188', '#111111'], Sortie: ['FLY', '#2c6e31', '#bcd682', '#2c6e31'], ETIC: ['ETIC', '#7a5200', '#fff3d6', '#7a5200'], 'Engine Run': ['ENG', '#8a4a00', '#ffe2c4', '#8a4a00'], 'Red Ball': ['RB', '#ffffff', '#c62828', '#111111'], CANN: ['CANN', '#1c3a9e', '#e9f2ff', '#1c3a9e'] };
+    const codeOf = (b) => ({ code: CODE[b][0], codeText: CODE[b][1], codeBg: CODE[b][2] });
+    const raw = [
+      { day: "25 NOV 2026 · TODAY", block: "Sortie", title: "Sortie PHTM27 · Scheduled T/O 1300", caption: "1300 · not signed yet", trailing: "UNSIGNED" },
+      { day: "25 NOV 2026 · TODAY", block: "Tow", title: "Fuel 20K at E34", caption: "0640 · TSgt K. Owens / SSgt J. Ramirez", trailing: "✓ SIGNED" },
+      { day: "24 NOV 2026", block: "Sortie", title: "Sortie PHTM25 · T/O 1259 · Land 1604", caption: "1604 · Maj T. Cole / SSgt J. Ramirez", trailing: "✓ SIGNED" },
+      { day: "24 NOV 2026", block: "Status", title: "PMCMG · VHF #2 reads invalid CIK on power-on", caption: "0925 · SSgt J. Ramirez / Maj T. Cole", trailing: "✓ SIGNED" },
+      { day: "23 NOV 2026", block: "Red Ball", title: "Red Ball · PILOT ICS WILL NOT TRANSMIT", caption: "1410 · SrA M. Price / TSgt K. Owens", trailing: "✓ SIGNED" },
+      { day: "23 NOV 2026", block: "Sortie", title: "Sortie PHTM22 · T/O 1002 · Land 1228", caption: "1228 · SSgt J. Ramirez / TSgt K. Owens", trailing: "✓ SIGNED" }
+    ];
+    const sel = this.state.sel || [];
+    const mkChips = (opts) => ['All'].concat(opts).map((l) => {
+      const on = l === 'All' ? sel.length === 0 : sel.includes(l);
+      return {
+        text: (on && l !== 'All' ? '✓ ' : '') + l, on,
+        color: CODE[l] ? CODE[l][1] : (on ? '#3347ff' : '#111111'),
+        bg: CODE[l] ? CODE[l][2] : (on ? '#e9f2ff' : '#ffffff'),
+        border: CODE[l] ? (on ? '2px solid ' + CODE[l][3] : '2px solid ' + CODE[l][2]) : (on ? '2px solid #3347ff' : '1px solid #dddddd'),
+        toggle: () => this.setState({ sel: l === 'All' ? [] : (on ? sel.filter((x) => x !== l) : sel.concat([l])) })
+      };
+    });
+    const list = raw.filter((e) => sel.length === 0 || sel.includes(e.block));
+    const order = [];
+    const byDay = {};
+    list.forEach((e) => {
+      if (!byDay[e.day]) { byDay[e.day] = []; order.push(e.day); }
+      byDay[e.day].push({ ...codeOf(e.block), title: e.title, caption: e.block + ' · ' + e.caption, trailing: e.trailing });
+    });
+    return {
+      days: order.map((d) => ({ label: d, items: byDay[d] })),
+      chipList: mkChips(['Status', 'Tow', 'Sortie', 'ETIC', 'Engine Run', 'Red Ball', 'CANN'])
+    };
+  }
+}
+</script>
+</body>
+</html>

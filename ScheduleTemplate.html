@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Ops Center · schedule templates</title>
+<link rel="icon" href="assets/sctech-logo.png">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/bundle.css">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="ds/bundle.js"></script>
+<script src="js/dc-lite.js" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0}
+a{color:#2b39cd}a:hover{color:#162188}
+</style>
+</helmet>
+<div style="min-height: 1300px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
+<header style="background: #3347ff; color: #ffffff; min-height: 72px; display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 4px 24px; box-sizing: border-box; overflow-x: auto;">
+<span style="display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; flex-shrink: 0;"><img src="assets/sctech-logo.png" alt="SC Tech" style="height: 64px; width: auto; border-radius: 10px; display: block;"><span style="max-width: 72px; line-height: 1.2; text-align: center; padding: 5px 10px; border: 2px solid #ffce4f; border-radius: 8px;">Mission Ops Center</span></span>
+<nav style="display: flex; flex-wrap: nowrap; gap: 4px; flex: 1 0 auto; white-space: nowrap;" aria-label="Main">
+<a href="StatusBoard.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Status</a>
+<a href="DailyLog.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">Log</a>
+<a href="ETICs.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ETICs</a>
+<a href="FlyingSchedule.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px; background: #2b39cd;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">Sortie<br>Schedule</span></a>
+<a href="CannBall.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;"><span style="display: inline-block; text-align: center; line-height: 1.2; vertical-align: middle;">CANN /<br>Red Ball</span></a>
+<a href="EngJoap.html" style="color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 12px; border-radius: 8px;">ENG-JOAP</a>
+</nav>
+<span aria-hidden="true" style="margin-left: auto; width: 1px; height: 36px; flex-shrink: 0; background: #ffffff; opacity: 0.6;"></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: 13.5px; line-height: 1.3; flex-shrink: 0;"><span style="font-weight: 600;">SSgt J. Ramirez</span><span>Signed in</span><a href="StatusBoard.html" title="Sign-in and sign-out are not part of this prototype" style="color: #ffffff; font-weight: 600;">Sign Out</a></span>
+</header>
+<main style="max-width: 1392px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+<a href="FlyingSchedule.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none;">‹ Sortie Schedule</a>
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600;">Template Set Up</h1>
+<span style="font-size: 13.5px; color: #666666;">Wed 25 Nov 2026 · Julian 26329 · Week of Mon 23 Nov</span>
+</div>
+
+<section style="background: #ffffff; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Sortie Schedule Display</span>
+<span style="font-size: 13.5px; color: #666666;">How the Sortie Schedule page shows every squadron's sorties. Times are always 24-hour.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;">
+<label style="flex: 0 1 280px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Show Times In
+<select style="height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff;">
+<option>Local · Mountain (Z-7)</option>
+<option>Zulu (UTC)</option>
+<option>Eastern (Z-5)</option>
+<option>Central (Z-6)</option>
+<option>Pacific (Z-8)</option>
+</select>
+</label>
+<label style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Week Starts On
+<select style="height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff;">
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+<option>Sunday</option>
+</select>
+</label>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+
+<aside style="flex: 1 1 280px; max-width: 340px; background: #ffffff; border-radius: 10px; display: flex; flex-direction: column;">
+<span style="padding: 16px 18px 8px; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Templates</span>
+<sc-for list="{{templates}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" style="text-align: left; border: 0; border-top: 1px solid #f3f3f3; padding: 13px 18px; min-height: 64px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 2px; background: {{t.bg}};">
+<span style="font-size: 15px; font-weight: 600; color: #111111;">{{t.name}}</span>
+<span style="font-size: 13.5px; color: #666666;">{{t.caption}}</span>
+</button>
+</sc-for>
+<div style="border-top: 1px solid #f3f3f3; padding: 12px 18px;">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.TextLink">＋ New Template</x-import>
+</div>
+</aside>
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+
+<section style="background: #ffffff; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Template Details</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Template Name
+<input value="{{cur.name}}" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Squadron / Unit
+<input value="{{cur.unit}}" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Sheet Name
+<input value="{{cur.sheet}}" placeholder="First sheet" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Header Row
+<input value="{{cur.headerRow}}" inputmode="numeric" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Time Zone in the File
+<select value="{{tz}}" onChange="{{setTz}}" style="height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff;">
+<option value="L">Local · Mountain (Z-7)</option>
+<option value="Z">Zulu (UTC)</option>
+<option value="E">Eastern (Z-5)</option>
+<option value="C">Central (Z-6)</option>
+<option value="P">Pacific (Z-8)</option>
+</select>
+<span style="font-weight: 400; color: #666666;">24-hour times, HHMM</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600;">Week Starts On
+<select value="{{weekStart}}" onChange="{{setWeekStart}}" style="height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff;">
+<option value="1">Monday</option>
+<option value="2">Tuesday</option>
+<option value="3">Wednesday</option>
+<option value="4">Thursday</option>
+<option value="5">Friday</option>
+<option value="6">Saturday</option>
+<option value="0">Sunday</option>
+</select>
+<span style="font-weight: 400; color: #666666;">Each file covers one week</span>
+</label>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600;">
+<input type="checkbox" checked="{{yes}}" style="width: 20px; height: 20px; accent-color: #3347ff;">
+A landing time earlier than takeoff lands the next day
+</label>
+</section>
+
+<section style="background: #ffffff; border-radius: 10px; display: flex; flex-direction: column;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 18px 10px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Column layout</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+<span style="font-size: 13.5px; font-weight: 600; color: #666666; margin-right: 2px;">Required Fields:</span>
+<sc-for list="{{required}}" as="q" hint-placeholder-count="4">
+<span style="padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; color: {{q.text}}; background: {{q.bg}};">{{q.label}}</span>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr) 152px; gap: 10px; padding: 8px 18px; font-size: 13px; font-weight: 600; color: #666666; text-transform: uppercase; border-top: 1px solid #f3f3f3;">
+<span>Col</span><span>Header in Their File</span><span>Maps To</span><span>Arrange</span>
+</div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr) 152px; gap: 10px; align-items: center; padding: 8px 18px; border-top: 1px solid #f3f3f3; background: {{c.rowBg}};">
+<span style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; font-weight: 600; color: #3347ff;">{{c.letter}}</span>
+<input value="{{c.header}}" onChange="{{c.setHeader}}" aria-label="Header text for column {{c.letter}}" style="height: 44px; box-sizing: border-box; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 600;">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+<select value="{{c.field}}" onChange="{{c.setField}}" aria-label="Field for column {{c.letter}}" style="flex: 1 1 auto; min-width: 0; height: 44px; border: 1px solid #dddddd; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; background: #ffffff; color: {{c.fieldColor}};">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="10">
+<option value="{{f}}">{{f}}</option>
+</sc-for>
+</select>
+<sc-if value="{{c.isReq}}" hint-placeholder-val="{{false}}">
+<span style="flex: 0 0 auto; padding: 3px 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #2c6e31; background: #bcd682;">✓ REQUIRED</span>
+</sc-if>
+</div>
+<div style="display: flex; gap: 4px;">
+<button type="button" onClick="{{c.up}}" disabled="{{c.isFirst}}" aria-label="Move column {{c.letter}} left" style="width: 44px; height: 44px; border: 1px solid #6a9dff; border-radius: 8px; background: #ffffff; color: #3347ff; font-size: 17px; font-weight: 600; cursor: pointer; opacity: {{c.upOpacity}};">↑</button>
+<button type="button" onClick="{{c.down}}" disabled="{{c.isLast}}" aria-label="Move column {{c.letter}} right" style="width: 44px; height: 44px; border: 1px solid #6a9dff; border-radius: 8px; background: #ffffff; color: #3347ff; font-size: 17px; font-weight: 600; cursor: pointer; opacity: {{c.downOpacity}};">↓</button>
+<button type="button" onClick="{{c.remove}}" aria-label="Remove column {{c.letter}}" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: #666666; font-size: 17px; cursor: pointer;">✕</button>
+</div>
+</div>
+</sc-for>
+<div style="border-top: 1px solid #f3f3f3; padding: 12px 18px;">
+<button type="button" onClick="{{addCol}}" style="min-height: 44px; padding: 0 16px; border: 1px dashed #6a9dff; border-radius: 8px; background: #ffffff; color: #3347ff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">＋ Add Column</button>
+</div>
+</section>
+
+<section style="background: #ffffff; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; padding: 18px;">
+<span style="font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase;">Preview · how a file in this layout will read</span>
+<div style="overflow-x: auto; border: 1px solid #dddddd; border-radius: 8px;">
+<table style="border-collapse: collapse; font-size: 13.5px; min-width: 100%;">
+<thead>
+<tr>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="8">
+<th style="text-align: left; padding: 8px 12px; background: #f0f0f0; border-right: 1px solid #dddddd; white-space: nowrap; vertical-align: top;">
+<div style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #666666; font-weight: 600;">{{c.letter}} · {{c.header}}</div>
+<div style="font-size: 13px; font-weight: 600; text-transform: uppercase; color: {{c.fieldColor}};">→ {{c.field}}</div>
+</th>
+</sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{sampleRows}}" as="row" hint-placeholder-count="2">
+<tr>
+<sc-for list="{{row}}" as="cell" hint-placeholder-count="8">
+<td style="padding: 8px 12px; border-top: 1px solid #dddddd; border-right: 1px solid #dddddd; white-space: nowrap; color: {{cell.color}};">{{cell.v}}</td>
+</sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<sc-if value="{{missing}}" hint-placeholder-val="{{false}}">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.AlertBanner" kind="warning" title="Map every required field to save" detail="{{missingText}}"></x-import>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px;">
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.SecondaryButton">Test With a File</x-import>
+<x-import component-from-global-scope="SCTechDesignSystem_9f6dac.PrimaryButton" disabled="{{missing}}">Save Template</x-import>
+</div>
+</div>
+</div>
+</main>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 0, cols: null, tz: null, weekStart: null, nextId: 100 };
+  }
+  tpl() {
+    return [
+      { name: '73rd Phantoms', unit: '73rd Phantoms', sheet: 'SORTIE SKED', headerRow: '3', tz: 'L', weekStart: '1', used: 'Used 20 Nov',
+        cols: [['DAY', 'Date'], ['MSN #', 'Sortie / Mission #'], ['CALLSIGN', 'Callsign'], ['ACFT', 'Tail Number'], ['T/O', 'Scheduled Takeoff'], ['LAND', 'Scheduled Landing'], ['AC', 'Aircrew'], ['NOTES', 'Remarks'], ['CREW BUS', 'Ignore']] },
+      { name: '150th Tacos', unit: '150th Tacos', sheet: '', headerRow: '2', tz: 'Z', weekStart: '1', used: 'Used 20 Nov',
+        cols: [['TAIL', 'Tail Number'], ['DATE', 'Date'], ['LINE', 'Sortie / Mission #'], ['TKOF Z', 'Scheduled Takeoff'], ['LAND Z', 'Scheduled Landing'], ['MSN', 'Remarks']] },
+      { name: '71st Ospreys', unit: '71st Ospreys', sheet: '', headerRow: '1', tz: 'L', weekStart: '0', used: 'Used 21 Nov',
+        cols: [['Date', 'Date'], ['Callsign', 'Callsign'], ['Tail No', 'Tail Number'], ['ETD', 'Scheduled Takeoff'], ['ETA', 'Scheduled Landing'], ['Crew', 'Aircrew']] },
+      { name: '512th Bandit 6', unit: '512th Bandit 6', sheet: '', headerRow: '1', tz: 'L', weekStart: '1', used: 'Used 21 Nov',
+        cols: [['Date', 'Date'], ['Sortie', 'Sortie / Mission #'], ['Tail', 'Tail Number'], ['T/O', 'Scheduled Takeoff'], ['Land', 'Scheduled Landing']] }
+    ];
+  }
+  load(i) {
+    const t = this.tpl()[i];
+    this.setState({ sel: i, tz: t.tz, weekStart: t.weekStart, cols: t.cols.map((c, k) => ({ id: i * 20 + k, header: c[0], field: c[1] })) });
+  }
+  renderVals() {
+    const T = this.tpl();
+    const sel = this.state.sel;
+    const cur = T[sel];
+    const cols = this.state.cols || cur.cols.map((c, k) => ({ id: sel * 20 + k, header: c[0], field: c[1] }));
+    const tz = this.state.tz || cur.tz;
+    const weekStart = this.state.weekStart || cur.weekStart;
+    const setCols = (next) => this.setState({ cols: next, tz, weekStart });
+    const fields = ['Ignore', 'Date', 'Tail Number', 'Sortie / Mission #', 'Callsign', 'Scheduled Takeoff', 'Scheduled Landing', 'Squadron', 'Aircrew', 'Configuration', 'Remarks'];
+    const sample = {
+      'Date': ['25 Nov', '25 Nov'], 'Tail Number': ['5838', '5809'], 'Sortie / Mission #': ['PHTM26', 'PHTM27'],
+      'Callsign': ['REACH 24', 'REACH 25'], 'Scheduled Takeoff': ['1300', '1400'], 'Scheduled Landing': ['1600', '1700'],
+      'Squadron': ['73rd Phantoms', '73rd Phantoms'], 'Aircrew': ['Capt L. Nguyen', 'Maj D. Shaw'], 'Configuration': ['AE', 'Cargo'],
+      'Remarks': ['Local', 'Pattern only'], 'Ignore': ['0930', '1030']
+    };
+    const letter = (i) => String.fromCharCode(65 + i);
+    const n = cols.length;
+    const view = cols.map((c, i) => {
+      const ign = c.field === 'Ignore';
+      const move = (d) => {
+        const j = i + d;
+        if (j < 0 || j >= n) return;
+        const next = cols.slice();
+        const tmp = next[i]; next[i] = next[j]; next[j] = tmp;
+        setCols(next);
+      };
+      return {
+        letter: letter(i), header: c.header, field: c.field,
+        fieldColor: ign ? '#666666' : '#3347ff',
+        isReq: ['Date', 'Tail Number', 'Scheduled Takeoff', 'Scheduled Landing'].includes(c.field),
+        rowBg: ign ? '#f0f0f0' : '#ffffff',
+        isFirst: i === 0, isLast: i === n - 1,
+        upOpacity: i === 0 ? 0.4 : 1, downOpacity: i === n - 1 ? 0.4 : 1,
+        up: () => move(-1), down: () => move(1),
+        remove: () => setCols(cols.filter((x) => x.id !== c.id)),
+        setField: (e) => setCols(cols.map((x) => x.id === c.id ? { ...x, field: e.target.value } : x)),
+        setHeader: (e) => setCols(cols.map((x) => x.id === c.id ? { ...x, header: e.target.value } : x))
+      };
+    });
+    const sampleRows = [0, 1].map((r) => cols.map((c) => ({
+      v: (sample[c.field] || ['', ''])[r],
+      color: c.field === 'Ignore' ? '#666666' : '#111111'
+    })));
+    const req = ['Date', 'Tail Number', 'Scheduled Takeoff', 'Scheduled Landing'];
+    const mapped = cols.map((c) => c.field);
+    const required = req.map((r) => {
+      const ok = mapped.includes(r);
+      return { label: (ok ? '✓ ' : '✕ ') + r, text: ok ? '#2c6e31' : '#c62828', bg: ok ? '#bcd682' : '#fdecea' };
+    });
+    const miss = req.filter((r) => !mapped.includes(r));
+    return {
+      templates: T.map((t, i) => ({
+        name: t.name,
+        caption: t.cols.length + ' columns · ' + t.used,
+        bg: i === sel ? '#e9f2ff' : '#ffffff',
+        pick: () => this.load(i)
+      })),
+      cur,
+      cols: view,
+      fields,
+      sampleRows,
+      required,
+      missing: miss.length > 0,
+      missingText: 'Missing: ' + miss.join(', '),
+      tz,
+      setTz: (e) => this.setState({ tz: e.target.value, weekStart, cols }),
+      weekStart,
+      setWeekStart: (e) => this.setState({ weekStart: e.target.value, tz, cols }),
+      addCol: () => {
+        const id = this.state.nextId;
+        this.setState({ nextId: id + 1, tz, weekStart, cols: cols.concat([{ id, header: 'New column', field: 'Ignore' }]) });
+      },
+      yes: true
+    };
+  }
+}
+</script>
+</body>
+</html>

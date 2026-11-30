@@ -1,0 +1,12 @@
+/* SC Tech Design System — component stylesheet. Loaded after tokens.css. */
+/* Composite type shorthands the components read as `font: var(--type-…)`; tokens.json lists the same styles as `.type-…` classes. */
+:root {
+  --type-display-value: 700 40px/1.1 var(--font-ui);   /* odometer, big numbers */
+  --type-title-lg: 600 22px/1.2 var(--font-ui);        /* card titles */
+  --type-nav-title: 600 17px/1.2 var(--font-ui);       /* nav bar */
+  --type-body: 600 15px/1.35 var(--font-ui);           /* list rows */
+  --type-caption: 400 13.5px/1.45 var(--font-ui);      /* secondary, --text-secondary */
+  --type-section-label: 600 13px/1.2 var(--font-ui);   /* uppercase, --accent-primary */
+  --type-button: 600 17px/1 var(--font-ui);
+  --type-button-sm: 600 13px/1 var(--font-ui);
+}
