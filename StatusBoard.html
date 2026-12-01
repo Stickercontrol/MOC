@@ -19,6 +19,11 @@
 <style>
 body{margin:0}
 a{color:#2b39cd}a:hover{color:#162188}
+.sq-scroll{scrollbar-width:auto;scrollbar-color:#6a9dff #f0f0f0}
+.sq-scroll::-webkit-scrollbar{width:12px;height:14px}
+.sq-scroll::-webkit-scrollbar-track{background:#f0f0f0}
+.sq-scroll::-webkit-scrollbar-thumb{background:#6a9dff;border-radius:7px;border:3px solid #f0f0f0}
+.sq-scroll::-webkit-scrollbar-corner{background:#f0f0f0}
 </style>
 </helmet>
 <div style="position: relative; min-height: 1180px; background: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; color: #111111;">
@@ -63,12 +68,13 @@ a{color:#2b39cd}a:hover{color:#162188}
 <span aria-hidden="true" style="display: inline-block; width: 20px; text-align: center; font-size: 17px; transform: {{g.rot}};">▾</span>
 <span style="font-size: 15px; font-weight: 600; text-transform: uppercase;">{{g.name}}</span>
 <span style="font-size: 13.5px;">{{g.summary}}</span>
+<span style="font-size: 13.5px; color: #666666;">· {{g.windowNote}}</span>
 </button>
 </div>
 <sc-if value="{{g.open}}" hint-placeholder-val="{{true}}">
-<div style="overflow-x: auto;">
+<div class="sq-scroll" tabindex="0" aria-label="{{g.name}} aircraft · scroll to see all" style="overflow-x: scroll; overflow-y: scroll; height: 614px; border-bottom: 1px solid #dddddd;">
 <div style="min-width: 2080px; font-size: 13.5px;">
-<div style="display: grid; grid-template-columns: {{gridCols}}; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase; border-bottom: 1px solid #dddddd;">
+<div style="position: sticky; top: 0; z-index: 3; background: #ffffff; display: grid; grid-template-columns: {{gridCols}}; font-size: 13px; font-weight: 600; color: #3347ff; text-transform: uppercase; border-bottom: 1px solid #dddddd;">
 <div style="grid-column: 1; grid-row: 1 / span 2; position: sticky; left: 0; background: #ffffff; padding: 10px 8px; display: flex; align-items: flex-end;">ACFT</div>
 <div style="grid-column: 2; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">LOC</div>
 <div style="grid-column: 3; grid-row: 1 / span 2; padding: 10px 8px; display: flex; align-items: flex-end;">PIC</div>
@@ -199,7 +205,7 @@ a{color:#2b39cd}a:hover{color:#162188}
 </section>
 </sc-for>
 </div>
-<span style="font-size: 13.5px; color: #666666;">Status, remarks, ETICs and location are changed on the Log page; this page shows the result. NEEDS UPDATE (yellow) = a status change was signed and its remarks and WUC still need to be entered on the Log; UPDATED (green) = the entry was updated and nothing is pending. Non-fly days and hangar queen category update automatically from the last signed sortie: CAT 1 at 30+ days, CAT 2 at 60+, CAT 3 at 90+. Blank for XC. Week columns come from the sortie schedule and daily plan.</span>
+<span style="font-size: 13.5px; color: #666666;">Each squadron shows about 6 aircraft in its own window; scroll down for more and sideways for more columns. The tail and the column headings stay in view. Status, remarks, ETICs and location are changed on the Log page; this page shows the result. NEEDS UPDATE (yellow) = a status change was signed and its remarks and WUC still need to be entered on the Log; UPDATED (green) = the entry was updated and nothing is pending. Non-fly days and hangar queen category update automatically from the last signed sortie: CAT 1 at 30+ days, CAT 2 at 60+, CAT 3 at 90+. Blank for XC. Week columns come from the sortie schedule and daily plan.</span>
 </main>
 <sc-if value="{{modal.open}}" hint-placeholder-val="{{false}}">
 <div style="position: absolute; top: 72px; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(16, 18, 35, 0.5); display: flex; justify-content: center; align-items: flex-start; padding: 48px 24px; box-sizing: border-box;">
@@ -552,6 +558,7 @@ class Component extends DCLogic {
       const off = !!hidden[g.name];
       return {
         name: g.name, aircraft: list,
+        windowNote: list.length > 6 ? 'Showing about 6 of ' + list.length + ' · scroll for more' : list.length + (list.length === 1 ? ' aircraft' : ' aircraft') + ' shown',
         empty: list.length === 0,
         emptyText: g.aircraft.length === 0 ? 'No aircraft on the board yet for ' + g.name + '.' : 'No ' + g.name + ' aircraft match these filters.',
         // Add Entry opens a blank row at the bottom of this squadron, typed into directly.
